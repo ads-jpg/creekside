@@ -1,0 +1,153 @@
+{
+  "week": {
+    "start": "2026-11-23",
+    "end": "2026-11-29"
+  },
+  "source": "AdKit (Meta Ads)",
+  "accountId": "act_1228742844209195",
+  "updatedAt": "2026-11-30T12:45:49Z",
+  "ads": [
+    {
+      "id": "120249554361820767",
+      "name": "Leads | Print Shop Exhibit Version 2",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 167.95,
+      "impressions": 3809,
+      "link_clicks": 61,
+      "landing_page_views": 55,
+      "form_fills": 0,
+      "leads": 5,
+      "schedule_cost_per": 83.975
+    },
+    {
+      "id": "120249027331370767",
+      "name": "Print Van",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 142.29,
+      "impressions": 3236,
+      "link_clicks": 97,
+      "landing_page_views": 88,
+      "form_fills": 12,
+      "leads": 3,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249027331380767",
+      "name": "Print United",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 50.13,
+      "impressions": 1138,
+      "link_clicks": 26,
+      "landing_page_views": 22,
+      "form_fills": 2,
+      "leads": 0,
+      "schedule_cost_per": 12.5325
+    },
+    {
+      "id": "120249554428810767",
+      "name": "Testimonial Video",
+      "adset": "Broad | Men 50 + Excluding Dallas/KC",
+      "campaign": "A | Video Views | 11/16",
+      "spend": 34.72,
+      "impressions": 4020,
+      "link_clicks": 6,
+      "landing_page_views": 2,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249352027550767",
+      "name": "Leads | Print Shop Exhibit Original",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 14.13,
+      "impressions": 253,
+      "link_clicks": 2,
+      "landing_page_views": 2,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": 14.13
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-23",
+      "spend": 130.08,
+      "form_fills": 4,
+      "leads": 1,
+      "schedule_cost_per": 18.582857
+    },
+    {
+      "date": "2026-11-24",
+      "spend": 122.66,
+      "form_fills": 2,
+      "leads": 2,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-11-25",
+      "spend": 124.84,
+      "form_fills": 7,
+      "leads": 5,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-11-26",
+      "spend": 16.43,
+      "form_fills": 1,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-11-27",
+      "spend": 5.11,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-11-28",
+      "spend": 4.38,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-11-29",
+      "spend": 5.72,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    }
+  ],
+  "notes": {
+    "date": "2026-11-30",
+    "performanceSnapshot": [
+      "Nov 23 to Nov 29: 14 form fills, 8 leads and 7 booked appointments on $409 spent. That's $29.23 per form fill, $51.15 per lead and $58.46 per appointment.",
+      "The prior week (Nov 16 to 22) was 31 form fills, 39 leads and 4 appointments on $875 spent: $28.22 per form fill, $22.43 per lead and $218.68 per appointment. Spend fell 53% because both lead campaigns stopped on Nov 26, so leads fell, but appointments rose and cost per appointment fell 73%.",
+      "Several of this week's appointments likely came from people who first responded the week before. Meta credits a booking to the ad the person clicked, even when they became a lead earlier."
+    ],
+    "whatWeChanged": [
+      "Both lead campaigns, Leads | Print Shop | 11/4 and CS | Form Start | Updated 10/23, are paused. They spent until Nov 26 and nothing after, so only the testimonial video campaign ran from Nov 27 to 29.",
+      "Budgets and targeting are unchanged: $60 a day on the Exhibit ad set, $55 a day on the Print Shop ad set and $5 a day on the testimonial video."
+    ],
+    "workingNotWorking": [
+      "Print Shop Exhibit ad set: 5 leads at $36.42 each and 3 appointments ($60.69 each) on $182. Exhibit Version 2 brought in all 5 leads ($33.59 each) and 2 appointments; Exhibit Original spent $14 and was credited with 1 appointment.",
+      "Print Shop ad set (original campaign): 14 form fills at $13.74 each, 3 leads at $64.14 each and 4 appointments ($48.11 each) on $192. Print Van had the 3 leads ($47.43 each); Print United had no new leads but was credited with all 4 appointments.",
+      "Testimonial video: 1,305 completed views at about 3 cents each on $35."
+    ],
+    "nextSteps": [
+      "Restart the Print Shop Exhibit campaign with Exhibit Version 2, which has brought in 27 leads at $15.65 each over the last two weeks.",
+      "Restart the original Print Shop ad set with Print Van and Print United, which together were credited with 6 appointments over the last two weeks.",
+      "Once the lead campaigns are back on, show Exhibit Version 2 to the people who watched the testimonial video (2,597 completed views so far)."
+    ],
+    "clientNeeds": [
+      "Please confirm whether the lead campaigns should stay paused, and if not, when to restart them.",
+      "Please tell us how many of the last two weeks' leads booked an appointment, so we can check the counts Meta recorded."
+    ]
+  }
+}
