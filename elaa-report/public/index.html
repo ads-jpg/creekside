@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elaa Organic Skincare — Meta Ads Purchase Report</title>
+<style>
+  :root {
+    --fg: #1f1d1a; --muted: #6b6760; --bg: #faf9f7; --panel: #ffffff; --line: #e6e3de;
+    --ok: #2f7d4f; --bad: #b3412e; --c1: #5b7fb4; --c2: #d08a3b; --shade: #ece6dc; --grid: #ece9e4;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #ece9e4; --muted: #a29d95; --bg: #1b1a18; --panel: #24231f; --line: #3a3833; --ok: #6cc08e; --bad: #e0806e; --c1: #7fa2d6; --c2: #e3a45c; --shade: #34302a; --grid: #2f2d29; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-direction: column; gap: 28px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .lede { font-size: 18px; line-height: 1.5; margin: 14px 0 0; max-width: 60em; }
+  .lede b { font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+  .k-label { font-size: 13px; color: var(--muted); margin: 0; }
+  .k-val { font-family: var(--serif); font-size: 28px; font-variant-numeric: tabular-nums; margin: 4px 0 0; white-space: nowrap; }
+  .k-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+  .desc { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; line-height: 1.55; }
+  .list b { font-weight: 600; }
+  .chart { position: relative; min-height: 300px; }
+  .chart svg { display: block; }
+  .chart text { font-size: 12px; fill: var(--muted); font-family: var(--sans); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.5; white-space: nowrap; z-index: 2; }
+  .tip b { font-weight: 600; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: right; font-weight: 600; font-size: 12px; color: var(--muted); padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child, .l { text-align: left; }
+  td.name { white-space: normal; min-width: 12em; }
+  .small { color: var(--muted); font-size: 12px; }
+  .good { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details ul { line-height: 1.55; color: var(--muted); }
+  .error { color: var(--bad); }
+  footer { color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="page" id="app">
+  <header>
+    <h1>Elaa Organic Skincare — Meta Ads Purchase Report</h1>
+    <p class="sub" id="sub">Loading…</p>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="card">
+    <h2>What the purchase data says</h2>
+    <ul class="list" id="findings"></ul>
+  </section>
+
+  <section class="card" id="strategy-card" hidden>
+    <h2>Strategy notes and next steps</h2>
+    <ul class="list" id="strategy"></ul>
+  </section>
+
+  <section>
+    <h2>Spend vs. purchase value by day</h2>
+    <p class="desc">The number above each day is its purchase count. Shading marks Black Friday – Cyber Monday.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--c1)"></i>Ad spend</span><span><i class="sw" style="background:var(--c2)"></i>Purchase value</span></div>
+    <div class="chart" id="daily"></div>
+  </section>
+
+  <section>
+    <h2>Before, during and after Black Friday – Cyber Monday</h2>
+    <p class="desc">The same account, split into three stretches.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Period</th><th class="l">Dates</th><th>Spend</th><th>Purchases</th><th>Purchase value</th><th>ROAS</th><th>Cost / purchase</th></tr></thead>
+      <tbody id="phases"></tbody>
+    </table></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Purchase funnel</h2>
+      <p class="desc">Ad clicks to purchases, all campaigns. Each step shows its share of the step before.</p>
+      <div class="chart" id="funnel" style="min-height:220px"></div>
+    </section>
+    <section>
+      <h2>Results by ad set</h2>
+      <p class="desc">Ad sets that spent money, sorted by purchases.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Ad set</th><th>Spend</th><th>Purch.</th><th>ROAS</th><th>Cost / purch.</th></tr></thead>
+        <tbody id="adsets"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Results by ad</h2>
+    <p class="desc">Every ad that spent money, sorted by purchases, then spend. ROAS of 1× or more is green; spend with no purchases is red.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Ad</th><th>Spend</th><th>CTR</th><th>Add to cart</th><th>Checkouts</th><th>Purchases</th><th>Value</th><th>ROAS</th><th>Cost / purch.</th></tr></thead>
+      <tbody id="ads"></tbody>
+    </table></div>
+  </section>
+
+  <details>
+    <summary>Definitions and caveats</summary>
+    <ul>
+      <li>Purchases and purchase value are what Meta’s pixel reports for these ads under the account’s default attribution setting (usually 7-day click, 1-day view). They will not match Shopify exactly: view-through purchases are included and orders from other channels are not.</li>
+      <li>ROAS = purchase value ÷ spend. Cost per purchase = spend ÷ purchases.</li>
+      <li>Nov 30 includes one large order day (4 purchases, $1,649.82 from the Broad carousel), which lifts the BFCM ROAS.</li>
+      <li>The campaigns launched Nov 20, so there is no earlier period to compare with.</li>
+    </ul>
+  </details>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const num = (v, d) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const usd = (v) => v == null || isNaN(v) ? '—' : '$' + num(v, 2);
+  const int = (v) => num(v, 0);
+  const x = (v) => v == null || isNaN(v) ? '—' : num(v, 2) + '×';
+  const pct = (v) => v == null || isNaN(v) ? '—' : num(v, 2) + '%';
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dateOf = (s) => new Date(s + 'T00:00:00Z');
+  const md = (s) => { const d = dateOf(s); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+  const wmd = (s) => DAYS[dateOf(s).getUTCDay()] + ' ' + md(s);
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function svg(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  // A paragraph or list item from parts: strings, or [text] for a bold number.
+  function rich(tag, parts) {
+    const e = el(tag);
+    for (const p of parts) e.append(Array.isArray(p) ? el('b', {}, p[0]) : p);
+    return e;
+  }
+  const roasClass = (r) => r.spend > 0 && !r.purchases ? 'bad' : r.roas >= 1 ? 'good' : r.roas != null ? 'bad' : '';
+  function row(cells) {
+    const tr = el('tr');
+    for (const c of cells) {
+      const td = el('td', c.cls ? { class: c.cls } : {}, c.text);
+      if (c.small) td.append(el('div', { class: 'small' }, c.small));
+      tr.append(td);
+    }
+    return tr;
+  }
+  // Rounds a chart maximum up to a tidy number.
+  function niceMax(v) {
+    if (!v) return 1;
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+    return 10 * p;
+  }
+
+  function render(r) {
+    const t = r.totals;
+    const ph = Object.fromEntries(r.phases.map((p) => [p.phase, p]));
+    const ad = Object.fromEntries(r.ads.map((a) => [a.ad_id, a]));
+
+    $('sub').textContent = 'Meta ad account “' + r.account + '” · ' + md(r.range.from) + ' – ' + md(r.range.to) + ', 2026 · Meta-reported purchases, account default attribution';
+    const lede = rich('p', [
+      'Since launch, Meta ads spent ', [usd(t.spend)], ' and drove ', [int(t.purchases)], ' purchases worth ', [usd(t.revenue)],
+      ', a return of ', [x(t.roas)], ' on ad spend. ', [int(ph.BFCM.purchases)],
+      ' of those purchases came over Black Friday – Cyber Monday (Nov 27 – Dec 1); since Dec 2 the account has spent ',
+      [usd(ph.After.spend)], ' for ', [int(ph.After.purchases)], ' purchase(s).',
+    ]);
+    lede.id = 'lede'; lede.className = 'lede';
+    $('lede').replaceWith(lede);
+
+    const kpis = [
+      ['Purchases', int(t.purchases), md(r.range.from) + ' – ' + md(r.range.to)],
+      ['Purchase value', usd(t.revenue), 'Revenue Meta attributes to ads'],
+      ['ROAS', x(t.roas), 'Purchase value ÷ spend'],
+      ['Cost per purchase', usd(t.cpa), 'Spend ÷ purchases'],
+      ['Avg. order value', usd(t.aov), 'Purchase value ÷ purchases'],
+      ['Ad spend', usd(t.spend), 'All campaigns'],
+    ];
+    $('kpis').replaceChildren(...kpis.map(([l, v, n]) => {
+      const c = el('div', { class: 'card' });
+      c.append(el('p', { class: 'k-label' }, l), el('p', { class: 'k-val' }, v), el('p', { class: 'k-note' }, n));
+      return c;
+    }));
+
+    const CAR = ad['120255846840180166'], CAT = ad['120255846859790166'], LAL = ad['120255846840220166'];
+    const f = [
+      [['Black Friday – Cyber Monday carried the account.'], ' Nov 27 – Dec 1 returned ', x(ph.BFCM.roas), ' ROAS at ', usd(ph.BFCM.cpa),
+        ' per purchase. The week before (Nov 20 – 26) spent ', usd(ph.Before.spend), ' for ', int(ph.Before.purchases),
+        ' purchases, and since Dec 2 ROAS is ', x(ph.After.roas), '.'],
+    ];
+    if (CAR) f.push([['The Broad carousel is the winner.'], ' “Carousel” in Broad | Women 25+ (ABO | ATC | 11/22) drove ', int(CAR.purchases),
+      ' purchases at ', x(CAR.roas), ' ROAS and ', usd(CAR.cpa), ' per purchase.']);
+    if (CAT) f.push([['Catalog retargeting is the most efficient spend.'], ' The Catalog ad to past customers and engagers returned ', x(CAT.roas),
+      ' ROAS on ', usd(CAT.spend), ' of spend, but it is small and limited by audience size.']);
+    if (LAL) f.push([['The lookalike carousel is losing money.'], ' “Carousel - LAL” spent ', usd(LAL.spend), ' for ', int(LAL.purchases),
+      ' purchase(s), a ROAS of ', x(LAL.roas), '.']);
+    f.push([['Purchases so far came from campaigns optimizing for add to cart and initiate checkout.'],
+      ' The new purchase-optimized “CBO | 12/7” campaign launches now (see next steps below).']);
+    $('findings').replaceChildren(...f.map((parts) => rich('li', parts)));
+
+    if (r.notes && r.notes.strategy && r.notes.strategy.length) {
+      $('strategy').replaceChildren(...r.notes.strategy.map((n) => rich('li', [[n.title], ' ' + n.text])));
+      $('strategy-card').hidden = false;
+    }
+
+    $('phases').replaceChildren(...r.phases.map((p) => row([
+      { text: p.phase }, { text: p.dates, cls: 'l' }, { text: usd(p.spend) }, { text: int(p.purchases) },
+      { text: usd(p.revenue) }, { text: x(p.roas), cls: roasClass(p) }, { text: usd(p.cpa) },
+    ])));
+    $('adsets').replaceChildren(...r.adsets.map((a) => row([
+      { text: a.adset, small: a.campaign, cls: 'name' }, { text: usd(a.spend) }, { text: int(a.purchases) },
+      { text: x(a.roas), cls: roasClass(a) }, { text: usd(a.cpa) },
+    ])));
+    $('ads').replaceChildren(...r.ads.map((a) => row([
+      { text: a.ad, small: a.campaign + ' · ' + a.adset, cls: 'name' }, { text: usd(a.spend) }, { text: pct(a.ctr) },
+      { text: int(a.atc) }, { text: int(a.checkouts) }, { text: int(a.purchases) }, { text: usd(a.revenue) },
+      { text: x(a.roas), cls: roasClass(a) }, { text: usd(a.cpa) },
+    ])));
+
+    $('footer').textContent = 'Source: ' + r.source + ', account ' + r.accountId + ' (' + r.timeZone + '). Data saved ' +
+      new Date(r.updatedAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) + '.';
+
+    drawDaily(r.byDay);
+    drawFunnel(t);
+  }
+
+  function drawDaily(rows) {
+    const box = $('daily');
+    const W = Math.max(280, box.clientWidth), H = 300, m = { t: 24, r: 8, b: 28, l: 56 };
+    const max = niceMax(Math.max(...rows.map((d) => Math.max(d.spend, d.revenue))));
+    const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
+    const step = (W - m.l - m.r) / rows.length, bw = step * 0.8, half = bw / 2 - 1;
+    const s = svg('svg', { width: W, height: H, role: 'img', 'aria-label': 'Daily ad spend and purchase value, with purchase counts' });
+
+    const bf = rows.map((d, i) => [d, i]).filter(([d]) => d.date >= '2026-11-27' && d.date <= '2026-12-01');
+    if (bf.length) {
+      const x0 = m.l + bf[0][1] * step, x1 = m.l + (bf[bf.length - 1][1] + 1) * step;
+      s.append(svg('rect', { x: x0, y: m.t - 18, width: x1 - x0, height: H - m.b - m.t + 18, fill: 'var(--shade)' }));
+      s.append(svg('text', { x: x0 + 4, y: m.t - 6 }, 'BFCM'));
+    }
+    for (let i = 0; i <= 5; i++) {
+      const v = (max / 5) * i, yy = y(v);
+      s.append(svg('line', { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: 'var(--grid)' }));
+      s.append(svg('text', { x: m.l - 6, y: yy, 'text-anchor': 'end', 'dominant-baseline': 'middle' }, '$' + num(v, 0)));
+    }
+    const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l) / 56)));
+    rows.forEach((d, i) => {
+      const cx = m.l + i * step + step / 2;
+      s.append(svg('rect', { x: cx - bw / 2, y: y(d.spend), width: half, height: y(0) - y(d.spend), fill: 'var(--c1)' }));
+      s.append(svg('rect', { x: cx + 1, y: y(d.revenue), width: half, height: y(0) - y(d.revenue), fill: 'var(--c2)' }));
+      if (d.purchases) s.append(svg('text', { x: cx, y: y(Math.max(d.spend, d.revenue)) - 4, 'text-anchor': 'middle', style: 'fill:var(--fg)' }, d.purchases));
+      if (i % every === 0) s.append(svg('text', { x: cx, y: H - m.b + 16, 'text-anchor': 'middle' }, md(d.date)));
+      const hit = svg('rect', { x: m.l + i * step, y: m.t, width: step, height: H - m.t - m.b, fill: 'transparent' });
+      hit.addEventListener('pointerenter', () => showTip(d, cx));
+      hit.addEventListener('pointerleave', () => { tip.hidden = true; });
+      s.append(hit);
+    });
+    const tip = el('div', { class: 'tip' }); tip.hidden = true;
+    function showTip(d, cx) {
+      tip.replaceChildren(el('b', {}, wmd(d.date)), el('div', {}, 'Spend: ' + usd(d.spend)), el('div', {}, 'Purchases: ' + int(d.purchases)),
+        el('div', {}, 'Purchase value: ' + usd(d.revenue)), el('div', {}, 'ROAS: ' + x(d.roas)));
+      tip.hidden = false;
+      tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, cx + 12)) + 'px';
+      tip.style.top = '10px';
+    }
+    box.replaceChildren(s, tip);
+  }
+
+  function drawFunnel(t) {
+    const box = $('funnel');
+    const steps = [['Clicks', t.clicks], ['Landing page views', t.lpv], ['Add to cart', t.atc], ['Checkouts started', t.checkouts], ['Purchases', t.purchases]];
+    const W = Math.max(280, box.clientWidth), rowH = 40, H = steps.length * rowH + 4, lw = Math.min(150, W * 0.38);
+    const max = Math.max(...steps.map((s) => s[1])) || 1, scale = (v) => Math.max(2, (v / max) * (W - lw - 90));
+    const s = svg('svg', { width: W, height: H, role: 'img', 'aria-label': 'Purchase funnel from clicks to purchases' });
+    steps.forEach(([label, v], i) => {
+      const y0 = i * rowH + 4;
+      s.append(svg('text', { x: 0, y: y0 + rowH / 2, 'dominant-baseline': 'middle', style: 'fill:var(--fg)' }, label));
+      s.append(svg('rect', { x: lw, y: y0 + 6, width: scale(v), height: rowH - 14, rx: 3, fill: i === steps.length - 1 ? 'var(--c2)' : 'var(--c1)' }));
+      const share = i && steps[i - 1][1] ? '  (' + Math.round((v / steps[i - 1][1]) * 100) + '%)' : '';
+      s.append(svg('text', { x: lw + scale(v) + 6, y: y0 + rowH / 2, 'dominant-baseline': 'middle' }, int(v) + share));
+    });
+    box.replaceChildren(s);
+  }
+
+  let report = null, resizeTimer = null;
+  fetch('/api/report')
+    .then((res) => res.ok ? res.json() : res.json().then((b) => Promise.reject(new Error(b.error || res.statusText))))
+    .then((r) => { report = r; render(r); })
+    .catch((err) => { $('sub').textContent = 'Couldn’t load the report: ' + err.message; $('sub').className = 'sub error'; });
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (report) { drawDaily(report.byDay); drawFunnel(report.totals); } }, 150);
+  });
+})();
+</script>
+</body>
+</html>

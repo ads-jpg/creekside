@@ -1,0 +1,20 @@
+{
+  "strategy": [
+    {
+      "title": "The post-BFCM dip is expected.",
+      "text": "Purchases drop after Black Friday – Cyber Monday in almost every ecommerce account, because demand is pulled forward into the sale. We don’t want to react too quickly to a few slower days with big changes; we’ll judge performance over a longer window."
+    },
+    {
+      "title": "Initiate checkouts matter.",
+      "text": "Meta has a harder time tracking initiate checkouts, but they are the clearest signal of high-intent buyers. Getting enough of them gives Meta the data it needs to find more people who are ready to buy."
+    },
+    {
+      "title": "Why the add-to-cart campaign stays on for now.",
+      "text": "It drove a large share of the purchases, so we didn’t want to turn it off too soon: its volume also helps Meta learn to optimize for initiate checkouts."
+    },
+    {
+      "title": "What we’re changing now.",
+      "text": "We’re launching the purchase campaign with a higher budget and raising the retargeting budget, so that about 70% of the budget goes to purchase-focused campaigns."
+    }
+  ]
+}
