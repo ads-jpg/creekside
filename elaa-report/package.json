@@ -1,0 +1,12 @@
+{
+  "name": "elaa-purchase-report",
+  "version": "1.0.0",
+  "description": "Meta Ads purchase report for Elaa Organic Skincare: spend, purchases, ROAS and cost per purchase.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
