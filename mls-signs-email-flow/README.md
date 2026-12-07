@@ -48,11 +48,14 @@ scalability). Search the files for `[CONFIRM` and `[ANSWER]`:
 - **Email 3, step 1:** how setup actually works.
 - **Email 5:** that brand updates roll out centrally, plus the three FAQ answers
   (minimum size, who pays, setup time). Delete any FAQ you don't want to answer.
-- **Logo:** each header has a text logo "MLS SIGNS". To use the real logo,
-  replace the `<a>` in the header with the `<img>` snippet in the HTML comment
-  just above it (upload the logo to Klaviyo's image library first).
-- **Brand colors:** navy `#0f2a4a` and red `#d62e2e` are placeholders. Find and
-  replace them across the files to match MLS Signs' brand.
+- **Logo:** each header uses `mls-signs-logo.png` (in this folder). Upload it to
+  Klaviyo (Content → Images), copy its URL, and replace `src="mls-signs-logo.png"`
+  in each template, or the logo will show as broken.
+- **Brand colors:** taken from the MLS Signs logo and site: navy `#002d85`
+  (headlines), bright blue `#0075fd` (accents), button blue `#004fc6` (buttons
+  and the contact strip).
+- **Contact strip:** 954-408-2650, info@MLSsigns.com and "TrustScore 4.9 · 3,000+
+  Trustpilot reviews" come from mlssigns.com. Update them if they change.
 - **CTA links:** every button goes to the program page with UTM tags
   (`utm_campaign=protect_your_brand_flow`, `utm_content=e1_cta` etc.). Swap in a
   booking link (Calendly etc.) on emails 5 and 6 if sales prefers calls.
