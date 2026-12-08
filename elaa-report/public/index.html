@@ -222,7 +222,7 @@
     if (LAL) f.push([['The lookalike carousel is losing money.'], ' “Carousel - LAL” spent ', usd(LAL.spend), ' for ', int(LAL.purchases),
       ' purchase(s), a ROAS of ', x(LAL.roas), '.']);
     f.push([['Purchases so far came from campaigns optimizing for add to cart and initiate checkout.'],
-      ' The new purchase-optimized “CBO | 12/7” campaign launches now (see next steps below).']);
+      ' The new purchase-optimized “CBO | 12/7” campaign started spending on Dec 7 (see next steps below).']);
     $('findings').replaceChildren(...f.map((parts) => rich('li', parts)));
 
     if (r.notes && r.notes.strategy && r.notes.strategy.length) {

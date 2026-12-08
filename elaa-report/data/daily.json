@@ -3,8 +3,8 @@
  "account": "Elaa Organic Skincare",
  "accountId": "act_423610127102885",
  "timeZone": "US/Eastern",
- "to": "2026-12-06",
- "updatedAt": "2026-12-07T18:30:00Z",
+ "to": "2026-12-07",
+ "updatedAt": "2026-12-08T18:56:00Z",
  "from": "2026-11-20",
  "days": [
   {
@@ -466,12 +466,60 @@
   {
    "date": "2026-12-06",
    "campaign": "ABO | IC | 11/29",
-   "spend": 49.54,
-   "impressions": 692,
+   "spend": 49.83,
+   "impressions": 693,
    "clicks": 32,
    "lpv": 1,
    "atc": 2,
    "checkouts": 3,
+   "purchases": 0,
+   "revenue": 0
+  },
+  {
+   "date": "2026-12-07",
+   "campaign": "ABO | ATC | 11/22",
+   "spend": 14.53,
+   "impressions": 218,
+   "clicks": 15,
+   "lpv": 9,
+   "atc": 0,
+   "checkouts": 0,
+   "purchases": 0,
+   "revenue": 0
+  },
+  {
+   "date": "2026-12-07",
+   "campaign": "Retargeting | 11/22",
+   "spend": 14.33,
+   "impressions": 321,
+   "clicks": 2,
+   "lpv": 0,
+   "atc": 0,
+   "checkouts": 1,
+   "purchases": 0,
+   "revenue": 0
+  },
+  {
+   "date": "2026-12-07",
+   "campaign": "ABO | IC | 11/29",
+   "spend": 44.71,
+   "impressions": 514,
+   "clicks": 34,
+   "lpv": 6,
+   "atc": 3,
+   "checkouts": 5,
+   "purchases": 0,
+   "revenue": 0
+  },
+  {
+   "date": "2026-12-07",
+   "campaign": "CBO | 12/7",
+   "spend": 30.57,
+   "impressions": 963,
+   "clicks": 11,
+   "lpv": 6,
+   "atc": 1,
+   "checkouts": 0,
    "purchases": 0,
    "revenue": 0
   }

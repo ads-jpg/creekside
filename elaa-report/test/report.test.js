@@ -7,13 +7,13 @@ const { loadReport, buildReport } = require('../lib/report');
 
 const report = loadReport(path.join(__dirname, '..', 'data'));
 
-test('totals match what AdKit reported for Nov 20 – Dec 6', () => {
+test('totals match what AdKit reported for Nov 20 – Dec 7', () => {
   const t = report.totals;
-  assert.strictEqual(t.spend, 1008.49);
+  assert.strictEqual(t.spend, 1112.92);
   assert.strictEqual(t.purchases, 19);
   assert.strictEqual(t.revenue, 4128.83);
-  assert.strictEqual(t.roas, 4.09);
-  assert.strictEqual(t.cpa, 53.08);
+  assert.strictEqual(t.roas, 3.71);
+  assert.strictEqual(t.cpa, 58.57);
   assert.strictEqual(t.aov, 217.31);
 });
 
