@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myriad Traders case study</title>
+<meta name="claude:search" content="A marketing agency case study for an ecommerce survival-gear brand, Practical Survival by Myriad Traders. It shows Shopify revenue growing from $9,006 to $432,900 in six months, with before and after tables and bar charts for Meta Ads and Google Ads. Reads as a single scrolling client results report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column, big-number strip on top, before/after tables, horizontal bar charts. */
+:root{
+  --bg:#f3f2ec;
+  --surface:#ffffff;
+  --ink:#1d2a22;
+  --muted:#5c6a60;
+  --line:#d9d7cb;
+  --accent:#c2570c;
+  --green:#2f6b4a;
+  --bar:#9db3a4;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131a16;--surface:#1b2520;--ink:#e8ece6;--muted:#9aa89e;--line:#2f3b34;--accent:#ef8a45;--green:#6fc395;--bar:#4b5f53;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131a16;--surface:#1b2520;--ink:#e8ece6;--muted:#9aa89e;--line:#2f3b34;--accent:#ef8a45;--green:#6fc395;--bar:#4b5f53;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 72px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(40px,8vw,68px);text-transform:uppercase}
+h2{font-size:32px;text-transform:uppercase;margin-bottom:12px}
+h3{font-size:22px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:65ch}
+.kicker{font-family:var(--font-display);font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.lede{font-size:20px;color:var(--muted);margin-top:16px}
+section{margin-top:56px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:32px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.stat .label{font-size:14px;color:var(--muted);margin-bottom:6px}
+.stat .from{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat .to{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);font-size:16px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+td.up{color:var(--green);font-weight:700}
+tr.group td{background:var(--bg);font-family:var(--font-display);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 14px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
+.chart h3{margin:0 0 12px;font-size:20px}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 62px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row .name small{display:block;color:var(--muted);font-size:13px}
+.track{height:20px;background:var(--bg);border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--bar)}
+.fill.hi{background:var(--green)}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.callout{border-left:4px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0}
+.callout p{margin:0}
+ul{padding-left:20px;max-width:65ch}
+li{margin-bottom:8px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer p{max-width:75ch}
+@media (max-width:520px){.row{grid-template-columns:1fr 54px}.row .track{grid-column:1 / 3;order:3}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <div class="kicker">Case study · Practical Survival by Myriad Traders</div>
+  <h1>From $9K to $433K a month on Shopify</h1>
+  <p class="lede">Myriad Traders had run a handful of Meta ads. In six months Creekside Marketing took paid social from about $2.7K to $31.3K a month at a 6.95 ROAS, added Google Ads, and grew monthly Shopify revenue 48 times over.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="label">Shopify revenue</div><div class="from">$9,006 →</div><div class="to">$432,900</div></div>
+    <div class="stat"><div class="label">Meta ad spend</div><div class="from">$2,670 →</div><div class="to">$31,340</div></div>
+    <div class="stat"><div class="label">Meta ROAS</div><div class="from">2.65 →</div><div class="to">6.95</div></div>
+    <div class="stat"><div class="label">Meta cost per purchase</div><div class="from">$27.52 →</div><div class="to">$11.45</div></div>
+  </div>
+  <p class="note">Period 1 is May 5 to June 5, 2026. Period 2 is November 1 to 30, 2026.</p>
+</header>
+
+<section>
+  <div class="kicker">The starting point</div>
+  <h2>A few ads and no structure</h2>
+  <p>When we took over, the account held a few test campaigns: a Shopify test, an Amazon test, a "DoomsDay" test and a broad-target test. Together they had spent under $400 with no purchases. The brand had good products and an audience that cared about preparedness. It did not have a system for finding more of those people.</p>
+  <p>In the first period we ran one broad prospecting campaign, one scaling campaign built on the proven ads, and one warm retargeting campaign. That produced 97 purchases on $2,670 of spend. Shopify booked $9,006 for the period.</p>
+</section>
+
+<section>
+  <div class="kicker">Results</div>
+  <h2>Period 1 against November</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th></th><th>May 5 – Jun 5</th><th>November</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="4">Shopify</td></tr>
+        <tr><td>Revenue</td><td>$9,006</td><td>$432,900</td><td class="up">48.1×</td></tr>
+        <tr class="group"><td colspan="4">Meta Ads</td></tr>
+        <tr><td>Ad spend</td><td>$2,670</td><td>$31,340</td><td class="up">11.7×</td></tr>
+        <tr><td>Purchases</td><td>97</td><td>2,737</td><td class="up">28.2×</td></tr>
+        <tr><td>Purchase value</td><td>$7,066</td><td>$217,680</td><td class="up">30.8×</td></tr>
+        <tr><td>ROAS</td><td>2.65</td><td>6.95</td><td class="up">+162%</td></tr>
+        <tr><td>Cost per purchase</td><td>$27.52</td><td>$11.45</td><td class="up">−58%</td></tr>
+        <tr class="group"><td colspan="4">Google Ads</td></tr>
+        <tr><td>Ad spend</td><td>$0</td><td>$10,354</td><td>New</td></tr>
+        <tr><td>Conversions</td><td>0</td><td>769</td><td>New</td></tr>
+        <tr><td>Conversion value</td><td>$0</td><td>$62,878</td><td>New</td></tr>
+        <tr><td>ROAS</td><td>n/a</td><td>6.07</td><td>New</td></tr>
+        <tr class="group"><td colspan="4">All paid media</td></tr>
+        <tr><td>Total ad spend</td><td>$2,670</td><td>$41,693</td><td class="up">15.6×</td></tr>
+        <tr><td>Shopify revenue per ad dollar</td><td>3.37</td><td>10.38</td><td class="up">3.1×</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Shopify revenue per ad dollar is Shopify revenue divided by combined Meta and Google spend, so it does not depend on either platform's attribution.</p>
+  <div class="callout"><p>Revenue grew 48 times while ad spend grew 15.6 times. Each ad dollar returned more than three times as much store revenue in November as it did in the first period.</p></div>
+</section>
+
+<section>
+  <div class="kicker">Meta Ads</div>
+  <h2>Scaled spend and improved ROAS</h2>
+  <p>Spend rose through the summer and fall. ROAS did not climb in a straight line. Mid-summer included a UK expansion test that spent about $12K at a 0.3 to 0.8 ROAS. We cut it, put the budget back into US prospecting, and launched new interest and broad audiences in August. ROAS rose in each stage after that.</p>
+
+  <div class="chart">
+    <h3>Meta ROAS by stage</h3>
+    <div class="row"><div class="name">May 5 – Jun 5<small>$2.7K spend</small></div><div class="track"><div class="fill" style="width:38.1%"></div></div><div class="val">2.65</div></div>
+    <div class="row"><div class="name">Jun 14 – Jul 13<small>$14.2K spend, UK test running</small></div><div class="track"><div class="fill" style="width:28.1%"></div></div><div class="val">1.95</div></div>
+    <div class="row"><div class="name">Jul 14 – Aug 31<small>$29.3K spend, UK test cut</small></div><div class="track"><div class="fill" style="width:41.9%"></div></div><div class="val">2.91</div></div>
+    <div class="row"><div class="name">Sep 1 – Oct 31<small>$41.9K spend over two months</small></div><div class="track"><div class="fill" style="width:51.1%"></div></div><div class="val">3.55</div></div>
+    <div class="row"><div class="name">Nov 1 – 30<small>$31.3K spend</small></div><div class="track"><div class="fill hi" style="width:100%"></div></div><div class="val">6.95</div></div>
+    <p class="note">Windows have different lengths, so compare ROAS, not spend. June 6 to 13 is not shown.</p>
+  </div>
+
+  <h3>What carried November</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Purchases</th><th>Cost per purchase</th><th>ROAS</th></tr></thead>
+      <tbody>
+        <tr><td>Prospecting | Interest</td><td>$10,887</td><td>1,128</td><td>$9.65</td><td class="up">8.17</td></tr>
+        <tr><td>Prospecting Broad CBO</td><td>$9,105</td><td>899</td><td>$10.13</td><td class="up">8.02</td></tr>
+        <tr><td>Prospecting News / Current Events</td><td>$7,370</td><td>397</td><td>$18.56</td><td>4.24</td></tr>
+        <tr><td>Retargeting</td><td>$1,793</td><td>190</td><td>$9.44</td><td class="up">8.07</td></tr>
+        <tr><td>Warm retargeting</td><td>$1,616</td><td>117</td><td>$13.81</td><td>5.70</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The two top prospecting campaigns held video hook rates of 43% and 47%. Each spent over $9K in the month and returned more than 8× their cost.</p>
+</section>
+
+<section>
+  <div class="kicker">Google Ads</div>
+  <h2>The same two periods on Google</h2>
+  <p>Google was not running in the first period. The account shows no Google spend between May 5 and June 5. Search and Shopping campaigns launched in June and recorded spend from July. By November Google was spending $10.4K a month and returning $6.07 for each dollar.</p>
+
+  <div class="chart">
+    <h3>Google ROAS by month</h3>
+    <div class="row"><div class="name">July<small>$9.9K spend</small></div><div class="track"><div class="fill" style="width:28.7%"></div></div><div class="val">1.74</div></div>
+    <div class="row"><div class="name">August<small>$9.0K spend</small></div><div class="track"><div class="fill" style="width:58.8%"></div></div><div class="val">3.57</div></div>
+    <div class="row"><div class="name">September<small>$9.9K spend</small></div><div class="track"><div class="fill" style="width:55.0%"></div></div><div class="val">3.34</div></div>
+    <div class="row"><div class="name">October<small>$10.6K spend</small></div><div class="track"><div class="fill" style="width:61.3%"></div></div><div class="val">3.72</div></div>
+    <div class="row"><div class="name">November<small>$10.4K spend</small></div><div class="track"><div class="fill hi" style="width:100%"></div></div><div class="val">6.07</div></div>
+    <p class="note">Spend stayed near $10K a month while ROAS grew 3.5× from July to November.</p>
+  </div>
+
+  <h3>November by campaign</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Conversions</th><th>Value</th><th>ROAS</th></tr></thead>
+      <tbody>
+        <tr><td>Shop – All Products</td><td>$5,447</td><td>213</td><td>$17,146</td><td>3.15</td></tr>
+        <tr><td>Search – Category Segmented</td><td>$4,388</td><td>204</td><td>$16,255</td><td>3.70</td></tr>
+        <tr><td>Search – Branded</td><td>$519</td><td>352</td><td>$29,477</td><td class="up">56.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Without branded search, Google returned 3.40 on $9,835 of spend.</p>
+
+  <div class="callout"><p>Branded search shows what Meta did for Google. People who already know Practical Survival, many of them after seeing an ad on Meta or Instagram, search the name and buy. Google collects that demand at about $1.47 a conversion.</p></div>
+
+  <p>All three campaigns are limited by budget. Google reports that it lost more than 90% of eligible search impressions to budget in November, so the channel has room to take more spend.</p>
+</section>
+
+<section>
+  <div class="kicker">Both channels together</div>
+  <h2>How November added up</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Source</th><th>Spend</th><th>Reported value</th><th>Share of Shopify revenue</th></tr></thead>
+      <tbody>
+        <tr><td>Meta</td><td>$31,340</td><td>$217,680</td><td>50%</td></tr>
+        <tr><td>Google</td><td>$10,354</td><td>$62,878</td><td>15%</td></tr>
+        <tr><td><strong>Combined</strong></td><td><strong>$41,693</strong></td><td><strong>$280,558</strong></td><td><strong>65%</strong></td></tr>
+        <tr><td>Shopify total</td><td></td><td>$432,900</td><td>100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The platforms credit about 65% of Shopify revenue. The rest comes from email, direct, organic and returning customers, which paid traffic helps build.</p>
+</section>
+
+<footer>
+  <p><strong>Sources and method.</strong> Meta Ads and Google Ads figures come from the Myriad Traders ad accounts through Creekside's reporting. Meta values are purchase conversion value as Meta attributes it. Google values are conversion value as Google reports it. Shopify revenue totals ($9,006 for May 5 to June 5 and $432,900 for November) were provided by Creekside Marketing. Meta figures for period 1 cover the three campaigns that spent between May 5 and June 5.</p>
+  <p>Prepared by Creekside Marketing.</p>
+</footer>
+
+</main>
+</body>
+</html>
