@@ -1,298 +1,315 @@
-"""Builds the December 2026 Snackify campaign emails in the same HTML system as the BFCM 2026 templates."""
+"""Snackify December 2026 emails, styled to match www.snackify.co.
+
+Design system taken from the live site (theme settings + homepage):
+  font      Instrument Sans (headings + body)
+  green     #008059  text, headings, header bar
+  lime      #AFDC36  announcement bar + primary pill buttons (white text)
+  footer    #222222  with the white/lime footer logo
+  tiles     flat product-photo colors: red #FF003C, mint #76D5A9, teal #4CD0B9,
+            plus the lifestyle colors #FCC103 #FF8075 #19AC80 #33D794
+Products, prices and images come from the store's products.json (Dec 2026).
+"""
 from pathlib import Path
 
 OUT = Path(__file__).parent
-SANS = "'Helvetica Neue',Helvetica,Arial,sans-serif"
-SERIF = "Bitter,'Roboto Slab',Rockwell,Georgia,serif"
+FONT = "'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif"
+GREEN, LIME, DARK, TEXT = "#008059", "#AFDC36", "#222222", "#3A3A3A"
+SITE = "https://www.snackify.co"
+CDN = "https://cdn.shopify.com/s/files/1/2616/9618/files/"
 
-LOGO = "https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/b46cbdfb-d600-4ea6-9316-3a839137abfd.png"
-HOLIDAY_URL = "https://www.snackify.co/collections/snack-boxes/products/celebration-box?variant=41809859149911"
-HOLIDAY_IMG = "https://cdn.shopify.com/s/files/1/2616/9618/files/Holiday_Hover_1.png?width=1200"
-HOLIDAY_IMG2 = "https://cdn.shopify.com/s/files/1/2616/9618/files/Holiday_2.png?width=1200"
-FAMILY_URL = "https://www.snackify.co/products/family-care-package"
-FAMILY_IMG = "https://cdn.shopify.com/s/files/1/2616/9618/files/FamilyBox.png?width=1200"
-HORMBLES_URL = "https://www.snackify.co/products/hormble-chormbles-protein-candy-bars"
-HORMBLES_IMG = "https://cdn.shopify.com/s/files/1/2616/9618/files/Hormbles_bar_Product.png?width=900"
-MINIS_URL = "https://www.snackify.co/products/hormbles-chormbles-protein-candy-minis"
-BULK_URL = "https://www.snackify.co/collections/bulk-snacks"  # confirm before sending
-OFFICE_IMG = "https://cdn.shopify.com/s/files/1/2616/9618/files/OfficeBox_3.png?width=600"
+
+def cdn(name, w=1200):
+    return f"{CDN}{name}?width={w}"
+
+
+LOGO_WHITE = cdn("Snackify_logo_white_750x.png", 600)
+FOOTER_LOGO = cdn("footer_logo.png", 400)
+
+P = {  # handle: (title, price, image, url)
+    "holiday": ("Holiday Celebration Box", 32.99, cdn("Holiday_2.png", 800), f"{SITE}/products/celebration-box"),
+    "family": ("Family Care Package", 29.99, cdn("FamilyBox.png", 800), f"{SITE}/products/family-care-package"),
+    "office": ("Office Snacks Box", 36.99, cdn("OfficeBox_3.png", 600), f"{SITE}/products/office-snacks-box"),
+    "wellness": ("Wellness Box", 39.99, cdn("WellnessBox.png", 600), f"{SITE}/products/wellness-box"),
+    "gfv": ("Gluten Free and Vegan Box", 34.99, cdn("GlutenFreeVegan.png", 600), f"{SITE}/products/gluten-free-and-vegan-box"),
+    "bars": ("Hormbles Chormbles Protein Candy Bars", 3.50, cdn("Hormbles_bar_Product.png", 600), f"{SITE}/products/hormble-chormbles-protein-candy-bars"),
+    "minis": ("Hormbles Chormbles Protein Candy Minis", 7.29, cdn("1_a19f8fd7-3260-4a11-8624-0d38125c4ea8.png", 600), f"{SITE}/products/hormbles-chormbles-protein-candy-minis"),
+    "powercrunch": ("Power Crunch Triple Chocolate Protein Bar", 3.65, cdn("1_81bec801-4d99-46e5-9196-d57db8a2fc00.png", 600), f"{SITE}/products/powercrunch"),
+    "skout": ("Skout Organic Cookies", 1.38, cdn("1_1362c53b-02db-440d-b7fd-7482b87dd1d6.png", 600), f"{SITE}/products/skout-cookies"),
+    # bulk collection
+    "bulk_minis": ("Milk Chocolate Minis (6 bags)", 49.99, cdn("hc-pdp-sup-milk-choc-newname-01.jpg", 600), f"{SITE}/products/milk-chocolate-minis"),
+    "bulk_mammoth": ("Mammoth Bar Variety Box 10 Pack", 31.95, cdn("MammothBar-4-26-19-1155-Edit-2.jpg", 600), f"{SITE}/products/variety-box-10-pack"),
+    "bulk_fudge": ("Salted Fudge Protein Candy Bars", 39.99, cdn("hormbles-chormbles-salted-fudge-2400.jpg", 600), f"{SITE}/products/salted-fudge"),
+    "bulk_skout": ("Skout Oatmeal Chocolate Chip Cookies", 21.99, cdn("SkoutOrganic_eComm_SoftBakedCookies_OatmealChocolateChip_10CookiePack_Hero.png", 600), f"{SITE}/products/skout-organic-oatmeal-chocolate-chip-soft-baked-cookies"),
+}
 FLAVORS = [
-    ("Salted Fudge", "https://www.snackify.co/products/salted-fudge", "https://cdn.shopify.com/s/files/1/2616/9618/files/hormbles-chormbles-salted-fudge-2400.jpg?width=400"),
-    ("Milk Chocolate", "https://www.snackify.co/products/milk-chocolate", "https://cdn.shopify.com/s/files/1/2616/9618/files/hormbles-chormbles-milk-chocolate-2400.jpg?width=400"),
-    ("Peanut Butter", "https://www.snackify.co/products/peanut-butter", "https://cdn.shopify.com/s/files/1/2616/9618/files/hormbles-chormbles-peanut-butter-2400.jpg?width=400"),
-    ("Peanut Caramel Nougat", "https://www.snackify.co/products/peanut-caramel-nougat-minis", "https://cdn.shopify.com/s/files/1/2616/9618/files/hc-pdp-sup-peanut-caramel-nougat-EDITED.jpg?width=400"),
+    ("Milk Chocolate", f"{SITE}/products/milk-chocolate", cdn("hormbles-chormbles-milk-chocolate-2400.jpg", 400)),
+    ("Salted Fudge", f"{SITE}/products/salted-fudge", cdn("hormbles-chormbles-salted-fudge-2400.jpg", 400)),
+    ("Peanut Butter", f"{SITE}/products/peanut-butter", cdn("hormbles-chormbles-peanut-butter-2400.jpg", 400)),
+    ("Peanut Caramel Nougat", f"{SITE}/products/peanut-caramel-nougat-minis", cdn("hc-pdp-sup-peanut-caramel-nougat-EDITED.jpg", 400)),
 ]
+BULK_URL = f"{SITE}/collections/bulk-snacks"
+BOXES_URL = f"{SITE}/collections/snack-boxes"
+HORMBLES_URL = P["bars"][3]
 
-TABLE = 'cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse{extra}"'
-
-
-def t(extra=""):
-    return TABLE.format(extra=("; " + extra) if extra else "")
-
-
-def eyebrow(text, color, align="center", mb=10):
-    return (f'<p style="margin:0 0 {mb}px;font-family:{SANS};font-size:13px;font-weight:800;letter-spacing:3px;'
-            f'text-transform:uppercase;color:{color};text-align:{align};">{text}</p>')
+T = 'cellpadding="0" cellspacing="0" border="0" role="presentation"'
 
 
-def h(text, color, size=50, cls="h1", mb=14):
-    lh = round(size * 1.1)
-    return (f'<h1 class="{cls}" style="margin:0 0 {mb}px;font-family:{SERIF};font-size:{size}px;line-height:{lh}px;'
-            f'font-weight:800;color:{color};text-align:center;">{text}</h1>')
+def money(x):
+    return f"${x:,.2f}"
 
 
-def sub(text, color, size=19, font=SERIF, align="center", mb=8):
-    return (f'<p style="margin:0 0 {mb}px;font-family:{font};font-size:{size}px;line-height:{round(size*1.47)}px;'
-            f'color:{color};text-align:{align};">{text}</p>')
+def off10(x):
+    return money(round(x * 0.9 - 1e-9, 2))
 
 
-def button(label, href, bg, fg="#FFF", size=16, align="center"):
-    return (f'<table align="{align}" {t()}><tr><td align="center" bgcolor="{bg}" style="background:{bg};border-radius:999px;">'
-            f'<a href="{href}" style=\'text-decoration:none; display:inline-block; padding:15px 34px; font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; '
-            f'font-size:{size}px; font-weight:800; letter-spacing:0.5px; color:{fg}; border-radius:999px\'>{label}</a></td></tr></table>')
+# ---------- building blocks ----------
+
+def tr(inner, bg="#FFFFFF", pad="0", align="center", cls="px"):
+    return f'<tr><td align="{align}" class="{cls}" style="background:{bg};padding:{pad};">{inner}</td></tr>'
 
 
-def img(src, alt, href, width, extra=""):
-    return (f'<a href="{href}" style="text-decoration:none"><img alt="{alt}" src="{src}" '
-            f'style="border:0; display:block; height:auto; max-width:100%; width:100%; border-radius:18px{extra}" width="{width}"/></a>')
+def text(s, size=16, color=TEXT, weight=400, align="center", mb=0, lh=None, extra=""):
+    lh = lh or round(size * 1.5)
+    return (f'<p style="margin:0 0 {mb}px;font-family:{FONT};font-size:{size}px;line-height:{lh}px;'
+            f'font-weight:{weight};color:{color};text-align:{align};{extra}">{s}</p>')
 
 
-def row(bg, inner, pad="40px 40px", align="center", px=True):
-    cls = ' class="px"' if px else ""
-    return f'<tr><td align="{align}"{cls} style="background:{bg};padding:{pad};">{inner}</td></tr>'
+def heading(s, size=34, color=GREEN, align="center", mb=10, cls="h2"):
+    return (f'<h2 class="{cls}" style="margin:0 0 {mb}px;font-family:{FONT};font-size:{size}px;line-height:{round(size*1.12)}px;'
+            f'font-weight:700;letter-spacing:-0.5px;color:{color};text-align:{align};">{s}</h2>')
 
 
-def hero(bg, eyebrow_txt, eyebrow_color, headline, subline, hero_img, hero_alt, href, cta, cta_bg, cta_fg="#FFF", text_color="#FFFFFF"):
-    return (row(bg, eyebrow(eyebrow_txt, eyebrow_color) + h(headline, text_color) + sub(subline, text_color), "40px 40px 8px")
-            + row(bg, img(hero_img, hero_alt, href, 520), "14px 40px 10px", px=False)
-            + row(bg, button(cta, href, cta_bg, cta_fg), "22px 40px 44px"))
+def button(label, href, bg=LIME, fg="#FFFFFF", align="center", size=16, pad="16px 36px"):
+    return (f'<table align="{align}" {T} style="border-collapse:separate;"><tr><td align="center" bgcolor="{bg}" style="background:{bg};border-radius:50px;">'
+            f'<a href="{href}" style="display:inline-block;padding:{pad};font-family:{FONT};font-size:{size}px;font-weight:700;'
+            f'color:{fg};text-decoration:none;border-radius:50px;">{label}</a></td></tr></table>')
 
 
-def product_card(section_bg, img_src, img_bg, href, kicker, kicker_color, name, price_line, code, blurb, cta, cta_bg):
-    left = (f'<td class="stack" style="padding:16px;" valign="middle" width="46%">'
-            f'{img(img_src, name, href, 240, "; border-radius:14px; background:" + img_bg)}</td>')
-    right = (f'<td class="stack" style="padding:16px 22px 22px 6px;" valign="middle" width="54%">'
-             + eyebrow(kicker, kicker_color, "left", 6)
-             + f'<div style="font-family:{SERIF};font-size:26px;line-height:30px;font-weight:800;color:#1D2B26;margin-bottom:6px;">'
-               f'<a href="{href}" style="text-decoration:none; color:#1D2B26">{name}</a></div>'
-             + f'<div style="margin:2px 0 10px;"><span style="font-family:{SERIF};font-size:34px;font-weight:800;color:{kicker_color};">{price_line}</span><br/>'
-               f'<span style="font-family:{SANS};font-size:13px;font-weight:800;letter-spacing:1.5px;color:#5E6B66;">WITH CODE {code}</span></div>'
-             + sub(blurb, "#5E6B66", 15, SANS, "left", 16)
-             + button(cta, href, cta_bg, size=14, align="left") + '</td>')
-    card = f'<table {t("background:#FFF; border-radius:18px")} width="100%"><tr>{left}{right}</tr></table>'
-    return row(section_bg, card, "40px 30px", align="left")
+def image(src, alt, href, width=600, radius=0, bg=None):
+    bgs = f"background:{bg};" if bg else ""
+    return (f'<a href="{href}" style="text-decoration:none;"><img src="{src}" alt="{alt}" width="{width}" '
+            f'style="display:block;width:100%;max-width:{width}px;height:auto;border:0;border-radius:{radius}px;{bgs}"/></a>')
 
 
-def three_up(bg, card_bg, title_color, body_color, items, border=""):
+def announcement(s):
+    return tr(text(s, 14, "#FFFFFF", 700, lh=20), LIME, "11px 20px")
+
+
+def header():
+    links = [("Snack Boxes", BOXES_URL), ("Hormbles", HORMBLES_URL), ("Bulk Snacks", BULK_URL), ("Shop All", f"{SITE}/collections/shop-all-products")]
+    nav = "".join(f'<td class="nav" style="padding:0 11px;"><a href="{u}" style="font-family:{FONT};font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;white-space:nowrap;">{n}</a></td>' for n, u in links)
+    return tr(f'<a href="{SITE}" style="text-decoration:none;"><img src="{LOGO_WHITE}" alt="Snackify" width="170" style="display:block;width:170px;height:auto;border:0;margin:0 auto;"/></a>'
+              f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
+
+
+def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None):
+    top = ""
+    if eyebrow:
+        top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
+    return (tr(top + heading(title, 46, title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
+            + tr(image(img, alt, href), bg, "0", cls="")
+            + tr(button(cta, href, cta_bg, cta_fg), bg, "4px 40px 40px"))
+
+
+def code_card(code, product, price, href, accent=GREEN):
+    inner = (f'<table width="100%" {T} style="border-collapse:separate;border:2px solid {accent};border-radius:24px;"><tr><td align="center" style="padding:26px 20px 28px;">'
+             + text("Your code", 13, accent, 700, mb=6, extra="letter-spacing:2px;text-transform:uppercase;")
+             + f'<div class="code" style="font-family:{FONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:3px;color:{accent};word-break:break-all;">{code}</div>'
+             + text(f'10% off the {product}: <s style="color:#9A9A9A;">{money(price)}</s> <b style="color:{accent};">{off10(price)}</b>', 16, TEXT, mb=18)
+             + button("Shop Now", href) + '</td></tr></table>')
+    return tr(inner, "#FFFFFF", "40px 40px 8px")
+
+
+def product_cell(key, tile_bg="#F4F4F4", cta="Shop Now", width=260, price_note=None):
+    name, price, img, url = P[key]
+    price_html = price_note or money(price)
+    return (f'<td class="stack" valign="top" width="50%" style="padding:8px;">'
+            f'<table width="100%" {T} style="border-collapse:separate;"><tr><td style="background:{tile_bg};border-radius:20px;padding:0;">'
+            f'{image(img, name, url, width, 20, tile_bg)}</td></tr>'
+            f'<tr><td align="center" style="padding:14px 6px 0;">'
+            f'<a href="{url}" style="font-family:{FONT};font-size:17px;line-height:22px;font-weight:700;color:{GREEN};text-decoration:none;">{name}</a>'
+            f'{text(price_html, 16, TEXT, 500, mb=12, extra="margin-top:4px;")}'
+            f'{button(cta, url, size=14, pad="11px 26px")}</td></tr></table></td>')
+
+
+def grid(cells, bg="#FFFFFF", pad="8px 32px 36px"):
+    rows = "".join(f"<tr>{''.join(cells[i:i+2])}</tr>" for i in range(0, len(cells), 2))
+    return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}>{rows}</table></td></tr>'
+
+
+def section_title(title, sub=None, bg="#FFFFFF", pad="40px 40px 14px", color=GREEN, sub_color=TEXT):
+    return tr(heading(title, 32, color, mb=8 if sub else 0) + (text(sub, 16, sub_color) if sub else ""), bg, pad)
+
+
+def tiles(items, bg="#FFFFFF", pad="6px 32px 36px"):
+    """Colored rounded tiles like the site's 'Better snacks for any lifestyle' row."""
     cells = ""
-    for icon, title, body in items:
-        cells += (f'<td class="stack" style="padding:6px;" valign="top" width="33%"><table {t("background:" + card_bg + "; border-radius:14px" + border)} width="100%">'
-                  f'<tr><td align="center" style="padding:22px 12px 24px;font-family:{SANS};">'
-                  f'<div style="font-size:26px;line-height:28px;">{icon}</div>'
-                  f'<div style="font-family:{SERIF};font-size:19px;line-height:23px;font-weight:800;color:{title_color};margin:12px 0 6px;">{title}</div>'
-                  f'<div style="font-size:14px;line-height:20px;color:{body_color};">{body}</div></td></tr></table></td>')
-    return f'<tr><td style="background:{bg};padding:10px 24px 30px;"><table {t()} width="100%"><tr>{cells}</tr></table></td></tr>'
+    for color, title, body in items:
+        cells += (f'<td class="stack" valign="top" width="{100//len(items)}%" style="padding:6px;">'
+                  f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{color};border-radius:20px;padding:24px 14px;">'
+                  f'{text(title, 18, "#FFFFFF", 700, mb=6, lh=23)}{text(body, 14, "#FFFFFF", 500, lh=20)}</td></tr></table></td>')
+    return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
 
 
-def code_box(code, line, color="#199A7B"):
-    inner = (f'<table {t()} width="100%"><tr><td align="center" style="background:#FFFFFF;border:2px dashed {color};border-radius:14px;padding:20px 16px;font-family:{SANS};">'
-             f'<div style="font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#1D2B26;">Use code at checkout</div>'
-             f'<div style="font-family:{SERIF};font-size:44px;line-height:54px;font-weight:800;letter-spacing:4px;color:{color};">{code}</div>'
-             f'<div style="font-size:14px;color:#5E6B66;">{line}</div></td></tr></table>')
-    return row("#FFFFFF", inner, "40px 40px 20px", align="left")
+def testimonial(quote, name, bg="#F4F4F4"):
+    inner = (text("Customer Love", 13, GREEN, 700, mb=14, extra="letter-spacing:2px;text-transform:uppercase;")
+             + text("★★★★★", 22, "#FCC103", mb=12)
+             + text(f"“{quote}”", 19, TEXT, 500, lh=29, mb=12)
+             + text(name, 15, GREEN, 700))
+    return tr(inner, bg, "44px 48px")
 
 
-def hormbles_section(headline="Meet the Candy Bar That Went to the Gym", kicker="Hormbles Chormbles"):
-    stats = (f'<table {t("margin-top:16px")} width="100%"><tr>'
-             f'<td class="stack" style="padding:6px;" valign="top" width="50%"><table {t("background:#AED545; border-radius:12px")} width="100%"><tr><td align="center" style="padding:18px 10px;font-family:{SANS};"><div style="font-size:36px;line-height:40px;font-weight:900;color:#0A6B52;">10g</div><div style="font-size:14px;font-weight:700;color:#0A6B52;">protein per bar</div></td></tr></table></td>'
-             f'<td class="stack" style="padding:6px;" valign="top" width="50%"><table {t("background:#FFD21F; border-radius:12px")} width="100%"><tr><td align="center" style="padding:18px 10px;font-family:{SANS};"><div style="font-size:36px;line-height:40px;font-weight:900;color:#3B2A12;">0g</div><div style="font-size:14px;font-weight:700;color:#3B2A12;">sugar</div></td></tr></table></td>'
-             f'</tr></table>')
-    card = (f'<table {t("background:#0A6B52; border-radius:18px")} width="100%"><tr><td style="padding:26px 18px 22px;">'
-            f'<div style="text-align:center;font-family:{SERIF};font-size:26px;line-height:30px;font-weight:800;color:#FFFFFF;">Tastes like candy.<br/><span style="color:#AED545;">Built like a snack.</span></div>'
-            + stats + sub('Rich chocolate packed with crispy protein pieces, from the co-founder of RXBAR. <span style="color:#AED545;font-weight:700;">Just chocolate.</span>', "#FFFFFF", 15, SANS, mb=0)
-            + '</td></tr></table>')
-    return (row("#4DD0BA", eyebrow(kicker, "#0A6B52") + h(headline, "#0A6B52", 34, "h2", 10)
-                + sub("Protein candy bars and Minis, made to share (or not).", "#0A6B52", 18, mb=0), "44px 40px 18px")
-            + row("#4DD0BA", img(HORMBLES_IMG, "Hormbles Chormbles Protein Candy Bars", HORMBLES_URL, 520, "; background:#FFF"), "16px 40px 6px", px=False)
-            + f'<tr><td style="background:#4DD0BA;padding:16px 34px 8px;">{card}</td></tr>'
-            + row("#4DD0BA", button("Shop Hormbles →", HORMBLES_URL, "#0A6B52"), "24px 40px 44px"))
+def hormbles_block(title="Meet Hormbles Chormbles", sub="The candy bar that went to the gym. Rich chocolate packed with crunch, from the co-founder of RXBAR."):
+    stats = (f'<table width="100%" {T} style="margin-top:6px;"><tr>'
+             f'<td class="stack" width="50%" style="padding:6px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:#FFFFFF;border-radius:20px;padding:18px 10px;">'
+             f'{text("10g", 38, GREEN, 700, lh=42)}{text("protein per bar", 14, TEXT, 600)}</td></tr></table></td>'
+             f'<td class="stack" width="50%" style="padding:6px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:#FFD731;border-radius:20px;padding:18px 10px;">'
+             f'{text("0g", 38, DARK, 700, lh=42)}{text("sugar", 14, DARK, 600)}</td></tr></table></td></tr></table>')
+    return (tr(text("New at Snackify", 13, "#FFFFFF", 700, mb=10, extra="letter-spacing:2px;text-transform:uppercase;")
+               + heading(title, 34, "#FFFFFF", mb=10) + text(sub, 17, "#FFFFFF", 500, lh=26), "#4CD0B9", "44px 44px 10px")
+            + tr(image(cdn("Hormbles_Homepage_Banner.png", 1200), "Hormbles Chormbles Protein Candy", HORMBLES_URL), "#4CD0B9", "0", cls="")
+            + tr(stats, "#4CD0B9", "0 38px 6px")
+            + grid([product_cell("bars", "#FFFFFF", price_note="From $3.50"), product_cell("minis", "#FFFFFF", price_note="From $7.29")], "#4CD0B9", "6px 32px 10px")
+            + tr(button("Shop Hormbles", HORMBLES_URL, "#FFFFFF", GREEN), "#4CD0B9", "10px 40px 44px"))
 
 
-def bulk_section():
-    left = (f'<td class="stack" style="padding:16px;" valign="middle" width="40%">'
-            f'{img(OFFICE_IMG, "Bulk snacks", BULK_URL, 200, "; border-radius:14px")}</td>')
-    right = (f'<td class="stack" style="padding:16px 22px 22px 6px;" valign="middle" width="60%">'
-             + eyebrow("Snacks by the case", "#37944A", "left", 6)
-             + f'<div style="font-family:{SERIF};font-size:24px;line-height:28px;font-weight:800;color:#1D2B26;margin-bottom:6px;">Stocking up for the holidays?</div>'
-             + sub("Buy your favorite snacks in bulk for the office pantry, holiday parties and team gifting.", "#5E6B66", 15, SANS, "left", 16)
-             + button("Shop Bulk Snacks →", BULK_URL, "#90C01D", size=14, align="left") + '</td>')
-    card = f'<table {t("background:#F4F4F2; border-radius:18px")} width="100%"><tr>{left}{right}</tr></table>'
-    return row("#FFFFFF", card, "36px 30px 10px", align="left")
-
-
-def flavor_grid(bg, card_bg, text_color, border="; border:1px solid #E6DCCF"):
-    rows = ""
-    for i in range(0, 4, 2):
-        cells = ""
-        for name, href, src in FLAVORS[i:i + 2]:
-            cells += (f'<td style="padding:6px;" valign="top" width="50%"><table {t("background:" + card_bg + border + "; border-radius:14px")} width="100%"><tr><td align="center" style="padding:10px 10px 14px;">'
-                      f'<a href="{href}" style="text-decoration:none"><img alt="{name}" src="{src}" style="border:0; display:block; height:auto; max-width:100%; width:100%; border-radius:10px" width="160"/></a>'
-                      f'<div style="font-family:{SERIF};font-size:15px;line-height:19px;font-weight:800;color:{text_color};margin-top:10px;"><a href="{href}" style="text-decoration:none; color:{text_color}">{name}</a></div></td></tr></table></td>')
-        rows += f'<tr>{cells}</tr>'
-    return f'<tr><td style="background:{bg};padding:16px 24px 8px;"><table {t()} width="100%">{rows}</table></td></tr>'
+def bulk_block():
+    return (section_title("Stock Up with Bulk Snacks", "Office pantries, holiday parties and team gifting, by the case.", pad="44px 40px 14px")
+            + grid([product_cell("bulk_minis"), product_cell("bulk_mammoth"),
+                    product_cell("bulk_skout"), product_cell("bulk_fudge")], pad="4px 32px 10px")
+            + tr(button("Shop Bulk Snacks", BULK_URL, GREEN), "#FFFFFF", "10px 40px 44px"))
 
 
 def footer(fine_print):
-    return (row("#FFFFFF", fine_print, "6px 40px 24px").replace(
-                'style="background:#FFFFFF;padding:6px 40px 24px;"',
-                f'style="background:#FFFFFF;padding:6px 40px 24px;font-family:{SANS};font-size:12px;line-height:18px;color:#5E6B66;"')
-            + f'<tr><td align="center" class="px" style="background:#90C01D;padding:14px 18px 6px;"><table align="center" {t()}><tr>'
-              '<td style="padding-right:10px;"><a href="https://www.linkedin.com/company/snackifycollective/home/" style="text-decoration:none"><img alt="LinkedIn" src="https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png" style="border:0; display:block; height:auto; max-width:100%; width:32px" width="32"/></a></td>'
-              '<td><a href="https://www.instagram.com/snackifycollective/" style="text-decoration:none"><img alt="Instagram" src="https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png" style="border:0; display:block; height:auto; max-width:100%; width:32px" width="32"/></a></td>'
-              '</tr></table></td></tr>'
-            + f'<tr><td align="center" class="px" style="background:#90C01D;padding:8px 18px 16px;font-family:{SANS};font-size:10px;line-height:14px;color:#FFFFFF;"> No longer want to receive these emails? {{% unsubscribe %}}.<br/>{{{{ organization.name }}}} {{{{ organization.full_address }}}}\n</td></tr>')
+    links = [("Shop", f"{SITE}/collections/shop-all-products"), ("Snack Boxes", BOXES_URL), ("Bulk Snacks", BULK_URL), ("Hormbles", HORMBLES_URL)]
+    nav = " &nbsp;·&nbsp; ".join(f'<a href="{u}" style="color:#FFFFFF;text-decoration:none;">{n}</a>' for n, u in links)
+    social = (f'<table align="center" {T} style="margin:18px auto 0;"><tr>'
+              '<td style="padding:0 6px;"><a href="https://www.instagram.com/snackifycollective/"><img src="https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png" alt="Instagram" width="32" style="display:block;width:32px;border:0;"/></a></td>'
+              '<td style="padding:0 6px;"><a href="https://www.linkedin.com/company/snackifycollective/home/"><img src="https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png" alt="LinkedIn" width="32" style="display:block;width:32px;border:0;"/></a></td>'
+              '</tr></table>')
+    return (tr(text(fine_print, 12, "#8D8D8D", lh=18), "#FFFFFF", "6px 40px 26px")
+            + tr(f'<a href="{SITE}"><img src="{FOOTER_LOGO}" alt="Snackify" width="110" style="display:block;width:110px;height:auto;border:0;margin:0 auto 16px;"/></a>'
+                 + text("Snackify is 100% customer funded.<br/>Thanks for supporting emerging brands.", 15, "#FFFFFF", 500, lh=22, mb=16)
+                 + text(nav, 14, "#FFFFFF", 600) + social
+                 + text("No longer want to receive these emails? {% unsubscribe %}.<br/>{{ organization.name }} {{ organization.full_address }}", 11, "#8D8D8D", lh=16, extra="margin-top:18px;"),
+                 DARK, "38px 30px 30px"))
 
 
 def page(title, preview, body):
-    css = ("@media only screen and (max-width: 620px) {\n    .container {\n        width: 100% !important\n        }\n    .px {\n        padding-left: 20px !important;\n        padding-right: 20px !important\n        }\n"
-           "    .stack {\n        display: block !important;\n        width: 100% !important;\n        box-sizing: border-box\n        }\n    .hide-m {\n        display: none !important\n        }\n"
-           "    .h1 {\n        font-size: 40px !important;\n        line-height: 44px !important\n        }\n    .h2 {\n        font-size: 30px !important;\n        line-height: 34px !important\n        }\n    }")
-    return ('<!DOCTYPE html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>'
-            f'<meta name="x-apple-disable-message-reformatting"/><meta content="light only" name="color-scheme"/><title>{title}</title><style>{css}</style></head>'
-            f'<body style="background:#F5F5F7; margin:0; padding:0"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{preview}͏‌ ͏‌ ͏‌ ͏‌ ͏‌ ͏‌ </div>'
-            f'<table {t("background:#F5F5F7")} width="100%"><tr><td align="center" style="padding:24px 0 20px;">'
-            f'<table class="container" {t("width:600px; max-width:600px; background:#fff")} width="600">'
-            f'<tr><td align="center" style="background:#FFFFFF;padding:30px 20px 18px;"><a href="https://www.snackify.co" style="text-decoration:none"><img alt="Snackify" src="{LOGO}" style="border:0; display:block; height:auto; max-width:100%; width:160px" width="160"/></a></td></tr>'
+    css = ("@media only screen and (max-width:620px){"
+           ".container{width:100%!important}"
+           ".px{padding-left:22px!important;padding-right:22px!important}"
+           ".px-s{padding-left:12px!important;padding-right:12px!important}"
+           ".stack{display:block!important;width:100%!important;box-sizing:border-box}"
+           ".nav{padding:0 6px!important}.nav a{font-size:12px!important}"
+           ".code{font-size:27px!important;line-height:34px!important;letter-spacing:1px!important}"
+           ".h1{font-size:36px!important;line-height:40px!important}"
+           ".h2{font-size:27px!important;line-height:31px!important}}")
+    return ('<!DOCTYPE html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/>'
+            '<meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="x-apple-disable-message-reformatting"/>'
+            '<meta name="color-scheme" content="light only"/>'
+            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>'
+            f'<title>{title}</title><style>{css}</style></head>'
+            '<body style="margin:0;padding:0;background:#F4F4F4;">'
+            f'<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{preview}&#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj;</div>'
+            f'<table width="100%" {T} style="background:#F4F4F4;"><tr><td align="center" style="padding:20px 0;">'
+            f'<table class="container" width="600" {T} style="width:600px;max-width:600px;background:#FFFFFF;">'
             f'{body}</table></td></tr></table></body></html>')
 
 
-HOLIDAY_FINE = "10% off the Holiday Celebration Box with code HOLIDAYSNACKS. Limited time."
-FAMILY_FINE = "10% off the Family Care Package with code FAMILYSNACKS. Limited time."
+H_FINE = "10% off the Holiday Celebration Box with code HOLIDAYSNACKS. Limited time."
+F_FINE = "10% off the Family Care Package with code FAMILYSNACKS. Limited time."
+HOL, FAM = P["holiday"], P["family"]
 
-EMAILS = []
-
-# 1. National Chocolate Covered Anything Day (Wed 12/16)
-EMAILS.append(dict(
-    file="1-chocolate-covered-anything-day.html",
-    name="Dec 2026 - National Chocolate Covered Anything Day (Wed 12/16)",
-    subject="Happy National Chocolate Covered Anything Day 🍫",
-    preview="The one holiday where chocolate on everything is the rule. Hormbles Chormbles are calling.",
-    body=(
-        row("#3B2A12", eyebrow("December 16 · It's a real holiday", "#FFD21F") + h("National Chocolate<br/>Covered Anything Day", "#FFFFFF")
-            + sub("Today, chocolate goes on everything. We started with protein.", "#FFFFFF"), "40px 40px 8px")
-        + row("#3B2A12", img(HORMBLES_IMG, "Hormbles Chormbles Protein Candy Bars", HORMBLES_URL, 520, "; background:#FFF"), "14px 40px 10px", px=False)
-        + row("#3B2A12", button("Celebrate with Hormbles →", HORMBLES_URL, "#FFD21F", "#3B2A12"), "22px 40px 30px")
-        + row("#3B2A12", h("Chocolate covered, protein packed.", "#FFFFFF", 30, "h2", 6), "10px 30px 8px")
-        + three_up("#3B2A12", "#4A3619", "#FFFFFF", "#E8DCC8", [
-            ("🍫", "Real chocolate", "Rich, candy-bar style coating"),
-            ("💪", "10g protein", "Crispy protein pieces inside"),
-            ("🚫", "0g sugar", "All the candy, none of the crash")], "; border:1px solid #5A4424")
-        + row("#F4F4F2", eyebrow("Pick your chocolate", "#3B2A12") + h("Which flavor are you?", "#3B2A12", 32, "h2", 6)
-              + sub("Four ways to celebrate today (and every day after).", "#5E6B66", 15, SANS, mb=0), "42px 30px 10px")
-        + flavor_grid("#F4F4F2", "#FFFFFF", "#3B2A12")
-        + row("#F4F4F2", button("Shop All Flavors →", HORMBLES_URL, "#3B2A12"), "20px 40px 40px")
-        + product_card("#D92F56", HOLIDAY_IMG2, "#FF003C", HOLIDAY_URL, "Chocolate & more", "#FF003C", "Holiday Celebration Box",
-                       "10% off", "HOLIDAYSNACKS", "Festive bites (chocolate included) from emerging brands.", "Get 10% Off →", "#FF003C")
-        + bulk_section()
-        + code_box("HOLIDAYSNACKS", "10% off the Holiday Celebration Box", "#3B2A12")
-        + footer(HOLIDAY_FINE)
-    )))
-
-# 2. Holiday Box #1 (Fri 12/11)
-EMAILS.append(dict(
-    file="2-holiday-box-email-1.html",
-    name="Dec 2026 - Holiday Box 10% Off #1 (Fri 12/11)",
-    subject="Your holiday gifting just got easier (10% off) 🎁",
-    preview="Take 10% off the Holiday Celebration Box with code HOLIDAYSNACKS.",
-    body=(
-        hero("#D92F56", "Holiday gifting · 10% off", "#FFE0E8", "Gifts They'll<br/>Actually Eat",
-             'Take 10% off the Holiday Celebration Box with code <b style="background:#FFFFFF;color:#D92F56;padding:0 6px;">HOLIDAYSNACKS</b>',
-             HOLIDAY_IMG, "Holiday Celebration Box", HOLIDAY_URL, "Shop the Holiday Box →", "#AED545")
-        + row("#F4F4F2", h("What's inside the box?", "#199A7B", 34, "h2", 6)
-              + sub("A festive mix that makes every gift feel personal.", "#5E6B66", 16, mb=0), "40px 30px 10px")
-        + three_up("#F4F4F2", "#FFFFFF", "#1D2B26", "#5E6B66", [
-            ("🎁", "11–13 snacks", "Premium sweet &amp; savory picks"),
-            ("🌱", "Emerging brands", "Discoveries they won't find at the store"),
-            ("🎄", "Holiday ready", "Team wins, thank-yous &amp; parties")])
-        + product_card("#F4F4F2", HOLIDAY_IMG2, "#FF003C", HOLIDAY_URL, "Our #1 holiday gift", "#FF003C", "Holiday Celebration Box",
-                       "10% off", "HOLIDAYSNACKS", "Festive bites from emerging brands. No elf required.", "Get 10% Off →", "#FF003C")
-        + hormbles_section("Stocking Stuffer Approved", "Add some chocolate")
-        + bulk_section()
-        + code_box("HOLIDAYSNACKS", "10% off the Holiday Celebration Box", "#D92F56")
-        + footer(HOLIDAY_FINE)
-    )))
-
-# 3. Holiday Box #2 (Thu 12/17)
-EMAILS.append(dict(
-    file="3-holiday-box-email-2.html",
-    name="Dec 2026 - Holiday Box 10% Off #2 Reminder (Thu 12/17)",
-    subject="Still need a gift? 10% off the Holiday Box ⏰",
-    preview="Check off your list before the holidays. HOLIDAYSNACKS takes 10% off.",
-    body=(
-        hero("#199A7B", "Don't wait · 10% off", "#AED545", "Your List Called.<br/>It Wants Snacks.",
-             'Still gifting? Take 10% off the Holiday Celebration Box with code <b style="background:#FFFFFF;color:#199A7B;padding:0 6px;">HOLIDAYSNACKS</b>',
-             HOLIDAY_IMG, "Holiday Celebration Box", HOLIDAY_URL, "Get 10% Off →", "#AED545")
-        + row("#F4F4F2", h("One box. Whole list.", "#199A7B", 34, "h2", 6)
-              + sub("The easy gift for everyone you forgot (we won't tell).", "#5E6B66", 16, mb=0), "40px 30px 10px")
-        + three_up("#F4F4F2", "#FFFFFF", "#1D2B26", "#5E6B66", [
-            ("👔", "The boss", "A thank-you that's actually eaten"),
-            ("💻", "The team", "Holiday cheer for every desk"),
-            ("🏠", "The neighbors", "Way better than another candle")])
-        + product_card("#F4F4F2", HOLIDAY_IMG2, "#FF003C", HOLIDAY_URL, "Last-minute hero", "#FF003C", "Holiday Celebration Box",
-                       "10% off", "HOLIDAYSNACKS", "11–13 premium snacks, wrapped in holiday spirit.", "Shop Now →", "#FF003C")
-        + hormbles_section()
-        + bulk_section()
-        + code_box("HOLIDAYSNACKS", "10% off the Holiday Celebration Box")
-        + footer(HOLIDAY_FINE)
-    )))
-
-# 4. Family Care Package #1 (Sun 12/13)
-EMAILS.append(dict(
-    file="4-family-care-package-email-1.html",
-    name="Dec 2026 - Family Care Package 10% Off #1 (Sun 12/13)",
-    subject="Snacks for the whole crew 🏠 10% off",
-    preview="The Family Care Package is 10% off with code FAMILYSNACKS.",
-    body=(
-        hero("#74D3A9", "For the whole family · 10% off", "#0A6B52", "Snacks for<br/>the Whole Crew",
-             'Take 10% off the Family Care Package with code <b style="background:#FFFFFF;color:#0A6B52;padding:0 6px;">FAMILYSNACKS</b>',
-             FAMILY_IMG, "Family Care Package", FAMILY_URL, "Shop the Family Box →", "#0A6B52", text_color="#0A6B52")
-        + row("#F4F4F2", h("Made for home.", "#199A7B", 34, "h2", 6)
-              + sub("A box everyone can dig into over the holiday break.", "#5E6B66", 16, mb=0), "40px 30px 10px")
-        + three_up("#F4F4F2", "#FFFFFF", "#1D2B26", "#5E6B66", [
-            ("🍿", "Movie nights", "Snacks for the couch crew"),
-            ("🎮", "Winter break", "Fuel for the kids at home"),
-            ("🚗", "Road trips", "Holiday travel, sorted")])
-        + product_card("#F4F4F2", FAMILY_IMG, "#74D3A9", FAMILY_URL, "Family favorite", "#199A7B", "Family Care Package",
-                       "10% off", "FAMILYSNACKS", "Snacks for home, picked for kids and grown-ups alike.", "Get 10% Off →", "#199A7B")
-        + hormbles_section("Chocolate the Whole Family Can Agree On", "Add Hormbles")
-        + bulk_section()
-        + code_box("FAMILYSNACKS", "10% off the Family Care Package")
-        + footer(FAMILY_FINE)
-    )))
-
-# 5. Family Care Package #2 (Sat 12/19)
-EMAILS.append(dict(
-    file="5-family-care-package-email-2.html",
-    name="Dec 2026 - Family Care Package 10% Off #2 Reminder (Sat 12/19)",
-    subject="Send some love home this holiday 💚",
-    preview="Family Care Package, 10% off with FAMILYSNACKS. Perfect for loved ones near and far.",
-    body=(
-        hero("#0A6B52", "Near or far · 10% off", "#AED545", "Send Some<br/>Love Home",
-             'Ship a Family Care Package to the people you miss. 10% off with <b style="background:#FFFFFF;color:#0A6B52;padding:0 6px;">FAMILYSNACKS</b>',
-             FAMILY_IMG, "Family Care Package", FAMILY_URL, "Send a Care Package →", "#AED545")
-        + row("#F4F4F2", h("Who's getting one?", "#199A7B", 34, "h2", 6)
-              + sub("A care package says “thinking of you” better than a text.", "#5E6B66", 16, mb=0), "40px 30px 10px")
-        + three_up("#F4F4F2", "#FFFFFF", "#1D2B26", "#5E6B66", [
-            ("🎓", "College kids", "Finals-week fuel, from home"),
-            ("👵", "Grandparents", "A sweet surprise on the doorstep"),
-            ("💻", "Remote teams", "Holiday cheer for every home office")])
-        + product_card("#F4F4F2", FAMILY_IMG, "#74D3A9", FAMILY_URL, "Send some love", "#D92F56", "Family Care Package",
-                       "10% off", "FAMILYSNACKS", "A box of favorites for home, delivered to their door.", "Send Some Love →", "#D92F56")
-        + hormbles_section()
-        + bulk_section()
-        + code_box("FAMILYSNACKS", "10% off the Family Care Package", "#0A6B52")
-        + footer(FAMILY_FINE)
-    )))
+EMAILS = [
+    dict(  # 1 — Wed 12/16
+        file="1-chocolate-covered-anything-day.html",
+        name="Dec 2026 - National Chocolate Covered Anything Day (Wed 12/16)",
+        subject="Happy National Chocolate Covered Anything Day 🍫",
+        preview="Today everything gets dipped in chocolate. We went with protein candy.",
+        body=(announcement("🍫 Happy National Chocolate Covered Anything Day!") + header()
+              + hero("#4CD0B9", "Chocolate Covered Everything", "It's National Chocolate Covered Anything Day. We went with protein candy: 10g protein, 0g sugar, all crunch.",
+                     cdn("Hormbles_Homepage_Banner.png"), "Hormbles Chormbles", HORMBLES_URL, "Shop Hormbles Chormbles", eyebrow="December 16")
+              + section_title("Pick Your Chocolate", "Four Hormbles Chormbles flavors, all covered in rich chocolate.")
+              + grid([f'<td class="stack" valign="top" width="50%" style="padding:8px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td style="background:#FFD731;border-radius:20px;">{image(src, n, u, 260, 20)}</td></tr>'
+                      f'<tr><td align="center" style="padding:12px 6px 0;"><a href="{u}" style="font-family:{FONT};font-size:17px;font-weight:700;color:{GREEN};text-decoration:none;">{n}</a></td></tr></table></td>'
+                      for n, u, src in FLAVORS], pad="4px 32px 8px")
+              + tr(button("Shop All Flavors", HORMBLES_URL), "#FFFFFF", "14px 40px 44px")
+              + section_title("More Chocolate Covered Favorites", bg="#F4F4F4", pad="44px 40px 14px")
+              + grid([product_cell("powercrunch", "#FFFFFF"), product_cell("skout", "#FFFFFF", price_note="From $1.38")], "#F4F4F4", "4px 32px 40px")
+              + tr(heading("Gifting Chocolate This Season?", 30, "#FFFFFF", mb=8) + text("Take 10% off the Holiday Celebration Box with code <b>HOLIDAYSNACKS</b>.", 17, "#FFFFFF", 500), "#FF003C", "44px 40px 10px")
+              + tr(image(cdn("Holiday_Hover_1.png"), HOL[0], HOL[3]), "#FF003C", "0", cls="")
+              + tr(button(f"Shop the Holiday Box · {off10(HOL[1])}", HOL[3]), "#FF003C", "4px 40px 40px")
+              + bulk_block()
+              + testimonial("Absolutely love this company! I've always wanted healthier options for snacks and Snackify provides that, plus the snacks are always delicious.", "Shannon L.")
+              + footer(H_FINE))),
+    dict(  # 2 — Fri 12/11
+        file="2-holiday-box-email-1.html",
+        name="Dec 2026 - Holiday Box 10% Off #1 (Fri 12/11)",
+        subject="The sweetest gift is 10% off 🎁",
+        preview="Take 10% off the Holiday Celebration Box with code HOLIDAYSNACKS.",
+        body=(announcement("🎁 10% off the Holiday Celebration Box with code HOLIDAYSNACKS") + header()
+              + hero("#FF003C", "The Sweetest Gift", "Joyful, premium snacks from emerging brands. Now 10% off with code HOLIDAYSNACKS.",
+                     cdn("Holiday_Hover_1.png"), HOL[0], HOL[3], "Shop the Holiday Box", eyebrow="Holiday gifting")
+              + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], "#FF003C")
+              + section_title("Celebrate Your People", "The Celebration Box turns everyday moments into ones your team will remember.", pad="36px 40px 14px")
+              + tiles([("#FF8075", "Team Wins", "Close the year on a high note"), ("#19AC80", "Thank-Yous", "Personal, thoughtful, never generic"), ("#FCC103", "Holiday Parties", "A box everyone digs into")])
+              + section_title("Smarter Snacking in Just One Click", "A box for everyone on your list.", bg="#F4F4F4", pad="44px 40px 14px")
+              + grid([product_cell("holiday", "#FF003C", price_note=f'<s style="color:#9A9A9A;">{money(HOL[1])}</s> <b style="color:#FF003C;">{off10(HOL[1])}</b> with code'),
+                      product_cell("office", "#FFFFFF"), product_cell("wellness", "#FFFFFF"), product_cell("gfv", "#FFFFFF")], "#F4F4F4", "4px 32px 40px")
+              + testimonial("I purchased some Celebration boxes for my colleagues; complete with a card and bow. The feedback was really positive! Ordering was simple.", "Donald N.", "#FFFFFF")
+              + hormbles_block("Stocking Stuffer Approved", "Hormbles Chormbles protein candy. Rich chocolate, real crunch, 10g protein and 0g sugar.")
+              + bulk_block()
+              + footer(H_FINE))),
+    dict(  # 3 — Thu 12/17
+        file="3-holiday-box-email-2.html",
+        name="Dec 2026 - Holiday Box 10% Off #2 Reminder (Thu 12/17)",
+        subject="Still gifting? The Holiday Box is 10% off ⏰",
+        preview="Check off the whole list. HOLIDAYSNACKS takes 10% off the Holiday Celebration Box.",
+        body=(announcement("⏰ Still gifting? 10% off with code HOLIDAYSNACKS") + header()
+              + hero("#FF003C", "Still Need a Gift?", "One box checks off the whole list. Take 10% off the Holiday Celebration Box.",
+                     cdn("Holiday_2.png"), HOL[0], HOL[3], f"Get Yours for {off10(HOL[1])}")
+              + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], GREEN)
+              + section_title("Who's Getting One?", pad="36px 40px 14px")
+              + tiles([("#19AC80", "The Team", "Holiday cheer for every desk"), ("#FF8075", "Your Clients", "A thank-you they'll actually eat"), ("#33D794", "The Neighbors", "Way better than a candle")])
+              + testimonial("We had a personalized card that the Snackify company adjusted to our preferences, there was a variety of snacks for everyone, and our clients loved it!", "Kelsey N.")
+              + hormbles_block()
+              + bulk_block()
+              + footer(H_FINE))),
+    dict(  # 4 — Sun 12/13
+        file="4-family-care-package-email-1.html",
+        name="Dec 2026 - Family Care Package 10% Off #1 (Sun 12/13)",
+        subject="Snacks the whole family loves, 10% off 🏠",
+        preview="The Family Care Package is 10% off with code FAMILYSNACKS.",
+        body=(announcement("🏠 10% off the Family Care Package with code FAMILYSNACKS") + header()
+              + hero("#76D5A9", "Snacks the Whole Family Loves", "A curated mix of high-quality snacks both kids and adults love. Now 10% off with code FAMILYSNACKS.",
+                     cdn("FamilyBox_1.png"), FAM[0], FAM[3], "Shop the Family Box", GREEN, LIME, "#FFFFFF", eyebrow="Family Flavors")
+              + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
+              + section_title("Made for Life at Home", pad="36px 40px 14px")
+              + tiles([("#33D794", "Winter Break", "Fuel for the kids at home"), ("#FCC103", "Movie Nights", "Snacks for the couch crew"), ("#FF8075", "Holiday Visits", "Bring a box, be the favorite")])
+              + section_title("More Boxes for Everyone", bg="#F4F4F4", pad="44px 40px 14px")
+              + grid([product_cell("family", "#76D5A9", price_note=f'<s style="color:#9A9A9A;">{money(FAM[1])}</s> <b>{off10(FAM[1])}</b> with code'),
+                      product_cell("gfv", "#FFFFFF")], "#F4F4F4", "4px 32px 40px")
+              + hormbles_block("Chocolate Everyone Agrees On", "Hormbles Chormbles protein candy: rich chocolate and real crunch with 10g protein and 0g sugar.")
+              + bulk_block()
+              + testimonial("It's great to have options that won't destroy my waistline or my wallet when I'm on the go!!", "Antonio W.")
+              + footer(F_FINE))),
+    dict(  # 5 — Sat 12/19
+        file="5-family-care-package-email-2.html",
+        name="Dec 2026 - Family Care Package 10% Off #2 Reminder (Sat 12/19)",
+        subject="Send some love home this holiday 💚",
+        preview="Family Care Package, 10% off with FAMILYSNACKS. For loved ones near and far.",
+        body=(announcement("💚 10% off the Family Care Package with code FAMILYSNACKS") + header()
+              + hero("#76D5A9", "Send Some Love Home", "Show the people you miss that you're thinking of them. Delivered to their door, 10% off.",
+                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN)
+              + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
+              + section_title("Who's on Your List?", pad="36px 40px 14px")
+              + tiles([("#19AC80", "College Kids", "Finals-week fuel from home"), ("#FF8075", "Grandparents", "A sweet doorstep surprise"), ("#FCC103", "Remote Teams", "Care that reaches every home")])
+              + testimonial("Absolutely love this company! They also provide snack boxes that are perfect to give as a gift.", "Shannon L.")
+              + hormbles_block()
+              + bulk_block()
+              + footer(F_FINE))),
+]
 
 if __name__ == "__main__":
     for e in EMAILS:
