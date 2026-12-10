@@ -1,6 +1,6 @@
 # Snackify December 2026 Campaigns
 
-Five Klaviyo email templates styled to match www.snackify.co: Instrument Sans type,
+Five Klaviyo email templates styled to match www.snackify.co: Rokkitt (Snackify brand slab serif, via Google Fonts) for headers, Instrument Sans body,
 #008059 green header and headings, #AFDC36 lime announcement bar and pill buttons,
 flat-color product tiles from the site's own photography, dark #222 footer with the site's footer logo.
 Products, prices and images come from the live store (Dec 2026).

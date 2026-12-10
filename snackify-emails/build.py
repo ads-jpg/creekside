@@ -13,6 +13,7 @@ from pathlib import Path
 
 OUT = Path(__file__).parent
 FONT = "'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif"
+HFONT = "'Rokkitt',Rockwell,'Roboto Slab','Courier New',Georgia,serif"  # header font (Snackify brand font)
 GREEN, LIME, DARK, TEXT = "#008059", "#AFDC36", "#222222", "#3A3A3A"
 SITE = "https://www.snackify.co"
 CDN = "https://cdn.shopify.com/s/files/1/2616/9618/files/"
@@ -75,8 +76,8 @@ def text(s, size=16, color=TEXT, weight=400, align="center", mb=0, lh=None, extr
 
 
 def heading(s, size=34, color=GREEN, align="center", mb=10, cls="h2"):
-    return (f'<h2 class="{cls}" style="margin:0 0 {mb}px;font-family:{FONT};font-size:{size}px;line-height:{round(size*1.12)}px;'
-            f'font-weight:700;letter-spacing:-0.5px;color:{color};text-align:{align};">{s}</h2>')
+    return (f'<h2 class="{cls}" style="margin:0 0 {mb}px;font-family:{HFONT};font-size:{size}px;line-height:{round(size*1.08)}px;'
+            f'font-weight:700;letter-spacing:0;color:{color};text-align:{align};">{s}</h2>')
 
 
 def button(label, href, bg=LIME, fg="#FFFFFF", align="center", size=16, pad="16px 36px"):
@@ -106,7 +107,7 @@ def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME
     top = ""
     if eyebrow:
         top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
-    return (tr(top + heading(title, 46, title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
+    return (tr(top + heading(title, 52, title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
             + tr(image(img, alt, href), bg, "0", cls="")
             + tr(button(cta, href, cta_bg, cta_fg), bg, "4px 40px 40px"))
 
@@ -114,7 +115,7 @@ def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME
 def code_card(code, product, price, href, accent=GREEN):
     inner = (f'<table width="100%" {T} style="border-collapse:separate;border:2px solid {accent};border-radius:24px;"><tr><td align="center" style="padding:26px 20px 28px;">'
              + text("Your code", 13, accent, 700, mb=6, extra="letter-spacing:2px;text-transform:uppercase;")
-             + f'<div class="code" style="font-family:{FONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:3px;color:{accent};word-break:break-all;">{code}</div>'
+             + f'<div class="code" style="font-family:{HFONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:3px;color:{accent};word-break:break-all;">{code}</div>'
              + text(f'10% off the {product}: <s style="color:#9A9A9A;">{money(price)}</s> <b style="color:{accent};">{off10(price)}</b>', 16, TEXT, mb=18)
              + button("Shop Now", href) + '</td></tr></table>')
     return tr(inner, "#FFFFFF", "40px 40px 8px")
@@ -138,7 +139,7 @@ def grid(cells, bg="#FFFFFF", pad="8px 32px 36px"):
 
 
 def section_title(title, sub=None, bg="#FFFFFF", pad="40px 40px 14px", color=GREEN, sub_color=TEXT):
-    return tr(heading(title, 32, color, mb=8 if sub else 0) + (text(sub, 16, sub_color) if sub else ""), bg, pad)
+    return tr(heading(title, 36, color, mb=8 if sub else 0) + (text(sub, 16, sub_color) if sub else ""), bg, pad)
 
 
 def tiles(items, bg="#FFFFFF", pad="6px 32px 36px"):
@@ -147,7 +148,7 @@ def tiles(items, bg="#FFFFFF", pad="6px 32px 36px"):
     for color, title, body in items:
         cells += (f'<td class="stack" valign="top" width="{100//len(items)}%" style="padding:6px;">'
                   f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{color};border-radius:20px;padding:24px 14px;">'
-                  f'{text(title, 18, "#FFFFFF", 700, mb=6, lh=23)}{text(body, 14, "#FFFFFF", 500, lh=20)}</td></tr></table></td>')
+                  f'{text(title, 22, "#FFFFFF", 700, mb=6, lh=25, extra="font-family:" + HFONT + ";")}{text(body, 14, "#FFFFFF", 500, lh=20)}</td></tr></table></td>')
     return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
 
 
@@ -162,9 +163,9 @@ def testimonial(quote, name, bg="#F4F4F4"):
 def hormbles_block(title="Meet Hormbles Chormbles", sub="The candy bar that went to the gym. Rich chocolate packed with crunch, from the co-founder of RXBAR."):
     stats = (f'<table width="100%" {T} style="margin-top:6px;"><tr>'
              f'<td class="stack" width="50%" style="padding:6px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:#FFFFFF;border-radius:20px;padding:18px 10px;">'
-             f'{text("10g", 38, GREEN, 700, lh=42)}{text("protein per bar", 14, TEXT, 600)}</td></tr></table></td>'
+             f'{text("10g", 44, GREEN, 700, lh=46, extra="font-family:" + HFONT + ";")}{text("protein per bar", 14, TEXT, 600)}</td></tr></table></td>'
              f'<td class="stack" width="50%" style="padding:6px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:#FFD731;border-radius:20px;padding:18px 10px;">'
-             f'{text("0g", 38, DARK, 700, lh=42)}{text("sugar", 14, DARK, 600)}</td></tr></table></td></tr></table>')
+             f'{text("0g", 44, DARK, 700, lh=46, extra="font-family:" + HFONT + ";")}{text("sugar", 14, DARK, 600)}</td></tr></table></td></tr></table>')
     return (tr(text("New at Snackify", 13, "#FFFFFF", 700, mb=10, extra="letter-spacing:2px;text-transform:uppercase;")
                + heading(title, 34, "#FFFFFF", mb=10) + text(sub, 17, "#FFFFFF", 500, lh=26), "#4CD0B9", "44px 44px 10px")
             + tr(image(cdn("Hormbles_Homepage_Banner.png", 1200), "Hormbles Chormbles Protein Candy", HORMBLES_URL), "#4CD0B9", "0", cls="")
@@ -203,12 +204,12 @@ def page(title, preview, body):
            ".stack{display:block!important;width:100%!important;box-sizing:border-box}"
            ".nav{padding:0 6px!important}.nav a{font-size:12px!important}"
            ".code{font-size:27px!important;line-height:34px!important;letter-spacing:1px!important}"
-           ".h1{font-size:36px!important;line-height:40px!important}"
-           ".h2{font-size:27px!important;line-height:31px!important}}")
+           ".h1{font-size:40px!important;line-height:43px!important}"
+           ".h2{font-size:30px!important;line-height:33px!important}}")
     return ('<!DOCTYPE html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/>'
             '<meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="x-apple-disable-message-reformatting"/>'
             '<meta name="color-scheme" content="light only"/>'
-            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>'
+            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@500;700;800&display=swap" rel="stylesheet"/>'
             f'<title>{title}</title><style>{css}</style></head>'
             '<body style="margin:0;padding:0;background:#F4F4F4;">'
             f'<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{preview}&#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj;</div>'
