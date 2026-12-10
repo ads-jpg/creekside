@@ -197,7 +197,8 @@ def footer(fine_print):
 
 
 def page(title, preview, body):
-    css = ("@media only screen and (max-width:620px){"
+    css = ("@import url('https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap');"
+           "@media only screen and (max-width:620px){"
            ".container{width:100%!important}"
            ".px{padding-left:22px!important;padding-right:22px!important}"
            ".px-s{padding-left:12px!important;padding-right:12px!important}"
@@ -209,7 +210,6 @@ def page(title, preview, body):
     return ('<!DOCTYPE html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/>'
             '<meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="x-apple-disable-message-reformatting"/>'
             '<meta name="color-scheme" content="light only"/>'
-            '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@500;700;800&display=swap" rel="stylesheet"/>'
             f'<title>{title}</title><style>{css}</style></head>'
             '<body style="margin:0;padding:0;background:#F4F4F4;">'
             f'<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{preview}&#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj; &#847;&zwnj;</div>'
