@@ -1,0 +1,166 @@
+{
+  "week": {
+    "start": "2026-12-07",
+    "end": "2026-12-13"
+  },
+  "source": "AdKit (Meta Ads)",
+  "accountId": "act_1228742844209195",
+  "updatedAt": "2026-12-14T12:44:54Z",
+  "ads": [
+    {
+      "id": "120249554361820767",
+      "name": "Leads | Print Shop Exhibit Version 2",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 380.01,
+      "impressions": 4802,
+      "link_clicks": 83,
+      "landing_page_views": 79,
+      "form_fills": 0,
+      "leads": 4,
+      "schedule_cost_per": 126.67
+    },
+    {
+      "id": "120249027331370767",
+      "name": "Print Van",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 155.21,
+      "impressions": 3871,
+      "link_clicks": 96,
+      "landing_page_views": 88,
+      "form_fills": 5,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249027331380767",
+      "name": "Print United",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 152.7,
+      "impressions": 4026,
+      "link_clicks": 79,
+      "landing_page_views": 71,
+      "form_fills": 10,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249851631930767",
+      "name": "Video Testimonial 1",
+      "adset": "Leads | Engaged Social/VV/Website",
+      "campaign": "Retargeting | Leads | 12/3",
+      "spend": 126.32,
+      "impressions": 1360,
+      "link_clicks": 15,
+      "landing_page_views": 12,
+      "form_fills": 0,
+      "leads": 1,
+      "schedule_cost_per": 42.106667
+    },
+    {
+      "id": "120249352027550767",
+      "name": "Leads | Print Shop Exhibit Original",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 71.37,
+      "impressions": 781,
+      "link_clicks": 6,
+      "landing_page_views": 6,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249851955560767",
+      "name": "Video Testimonial 2",
+      "adset": "Leads | Engaged Social/VV/Website",
+      "campaign": "Retargeting | Leads | 12/3",
+      "spend": 14.12,
+      "impressions": 169,
+      "link_clicks": 9,
+      "landing_page_views": 9,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-07",
+      "spend": 141.55,
+      "form_fills": 2,
+      "leads": 0,
+      "schedule_cost_per": 70.775
+    },
+    {
+      "date": "2026-12-08",
+      "spend": 145.56,
+      "form_fills": 4,
+      "leads": 0,
+      "schedule_cost_per": 72.78
+    },
+    {
+      "date": "2026-12-09",
+      "spend": 143.74,
+      "form_fills": 1,
+      "leads": 1,
+      "schedule_cost_per": 71.87
+    },
+    {
+      "date": "2026-12-10",
+      "spend": 122.99,
+      "form_fills": 2,
+      "leads": 1,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-11",
+      "spend": 97.17,
+      "form_fills": 2,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-12",
+      "spend": 93.25,
+      "form_fills": 2,
+      "leads": 3,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-13",
+      "spend": 155.47,
+      "form_fills": 2,
+      "leads": 0,
+      "schedule_cost_per": null
+    }
+  ],
+  "notes": {
+    "date": "2026-12-14",
+    "performanceSnapshot": [
+      "Dec 7 to Dec 13: 15 form fills, 5 leads and 6 booked appointments on $900 spent. That's $59.98 per form fill, $179.95 per lead and $149.96 per appointment.",
+      "The prior week (Nov 30 to Dec 6) was 20 form fills, 17 leads and 2 appointments on $700 spent: $35.00 per form fill, $41.18 per lead and $350.03 per appointment. Leads fell from 17 to 5 on 29% more spend, so cost per lead more than quadrupled. Appointments rose from 2 to 6.",
+      "As in earlier weeks, Meta credits some appointments to ads people clicked before they became leads, so appointments don't always move with leads."
+    ],
+    "whatWeChanged": [
+      "No changes to campaigns this week. Budgets are the same as last week: $65 a day on the Print Shop Exhibit ad set, $45 a day on the original Print Shop ad set and $20 a day on the retargeting campaign, which ran its first full week."
+    ],
+    "workingNotWorking": [
+      "Print Shop Exhibit ad set: 4 leads at $112.84 each and 3 appointments ($150.46 each) on $451. All 4 leads and the 3 appointments came from Exhibit Version 2 ($95.00 per lead); Exhibit Original spent $71 with no leads.",
+      "Print Shop ad set (original campaign): 15 form fills at $20.53 each but no leads or appointments on $308. Print Van spent $155 for 5 form fills and Print United $153 for 10.",
+      "Retargeting campaign: 1 lead at $140.44 and 3 appointments ($46.81 each) on $140, all from Video Testimonial 1. Video Testimonial 2 spent $14 with no results."
+    ],
+    "nextSteps": [
+      "Check the lead form and Lead tracking. Leads fell from 17 to 5 across all three campaigns while landing page views held steady (235 last week, 265 this week).",
+      "Pause the original Print Shop ad set or cut its budget. It has brought in 3 leads in the last two weeks on $602 spent.",
+      "Pause Exhibit Original so the Exhibit ad set's budget goes to Exhibit Version 2.",
+      "Keep the retargeting campaign running. It had the lowest cost per appointment this week ($46.81)."
+    ],
+    "clientNeeds": [
+      "Please tell us how many leads and booked appointments you received from Facebook and Instagram this week, so we can check them against Meta's 5 leads and 6 appointments.",
+      "If you haven't already, please confirm whether the $2,500 sale Meta recorded on Dec 4 closed."
+    ]
+  }
+}

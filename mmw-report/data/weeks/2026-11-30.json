@@ -5,15 +5,15 @@
   },
   "source": "AdKit (Meta Ads)",
   "accountId": "act_1228742844209195",
-  "updatedAt": "2026-12-07T12:46:01Z",
+  "updatedAt": "2026-12-14T12:44:54Z",
   "ads": [
     {
       "id": "120249554361820767",
       "name": "Leads | Print Shop Exhibit Version 2",
       "adset": "Leads | Broad Men 50 +",
       "campaign": "Leads | Print Shop | 11/4",
-      "spend": 277.81,
-      "impressions": 3480,
+      "spend": 277.87,
+      "impressions": 3481,
       "link_clicks": 50,
       "landing_page_views": 46,
       "form_fills": 0,
@@ -25,8 +25,8 @@
       "name": "Print Van",
       "adset": "Leads | Men Broad | Print Shop",
       "campaign": "CS | Form Start | Updated 10/23",
-      "spend": 214.15,
-      "impressions": 6082,
+      "spend": 214.3,
+      "impressions": 6084,
       "link_clicks": 147,
       "landing_page_views": 123,
       "form_fills": 9,
@@ -144,7 +144,7 @@
     },
     {
       "date": "2026-12-06",
-      "spend": 164.52,
+      "spend": 164.73,
       "form_fills": 3,
       "leads": 10,
       "schedule_cost_per": null
