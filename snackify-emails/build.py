@@ -35,7 +35,7 @@ P = {  # handle: (title, price, image, url)
     "bars": ("Hormbles Chormbles Protein Candy Bars", 3.50, cdn("Hormbles_bar_Product.png", 600), f"{SITE}/products/hormble-chormbles-protein-candy-bars"),
     "minis": ("Hormbles Chormbles Protein Candy Minis", 7.29, cdn("1_a19f8fd7-3260-4a11-8624-0d38125c4ea8.png", 600), f"{SITE}/products/hormbles-chormbles-protein-candy-minis"),
     "powercrunch": ("Power Crunch Triple Chocolate Protein Bar", 3.65, cdn("1_81bec801-4d99-46e5-9196-d57db8a2fc00.png", 600), f"{SITE}/products/powercrunch"),
-    "skout": ("Skout Organic Cookies", 1.38, cdn("1_1362c53b-02db-440d-b7fd-7482b87dd1d6.png", 600), f"{SITE}/products/skout-cookies"),
+    "iqbar": ("IQBAR Protein Bar Variety", 3.25, cdn("1_488464fc-165f-4cbe-9993-03230a01da09.png", 600), f"{SITE}/collections/candy-sweets/products/iqbar"),
     # bulk collection
     "bulk_minis": ("Milk Chocolate Minis (6 bags)", 49.99, cdn("hc-pdp-sup-milk-choc-newname-01.jpg", 600), f"{SITE}/products/milk-chocolate-minis"),
     "bulk_mammoth": ("Mammoth Bar Variety Box 10 Pack", 31.95, cdn("MammothBar-4-26-19-1155-Edit-2.jpg", 600), f"{SITE}/products/variety-box-10-pack"),
@@ -197,7 +197,7 @@ def footer(fine_print):
               '<td style="padding:0 6px;"><a href="https://www.instagram.com/snackifycollective/"><img src="https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png" alt="Instagram" width="32" style="display:block;width:32px;border:0;"/></a></td>'
               '<td style="padding:0 6px;"><a href="https://www.linkedin.com/company/snackifycollective/home/"><img src="https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png" alt="LinkedIn" width="32" style="display:block;width:32px;border:0;"/></a></td>'
               '</tr></table>')
-    return (tr(text(fine_print, 12, "#8D8D8D", lh=18), "#FFFFFF", "6px 40px 26px")
+    return ((tr(text(fine_print, 12, "#8D8D8D", lh=18), "#FFFFFF", "6px 40px 26px") if fine_print else "")
             + tr(f'<a href="{SITE}"><img src="{FOOTER_LOGO}" alt="Snackify" width="110" style="display:block;width:110px;height:auto;border:0;margin:0 auto 16px;"/></a>'
                  + text("Snackify is 100% customer funded.<br/>Thanks for supporting emerging brands.", 15, "#FFFFFF", 500, lh=22, mb=16)
                  + text(nav, 14, "#FFFFFF", 600) + social
@@ -247,12 +247,9 @@ EMAILS = [
                       for n, u, src in FLAVORS], pad="4px 32px 8px")
               + tr(button("Shop All Flavors", HORMBLES_URL), "#FFFFFF", "24px 40px 44px")
               + section_title("More Chocolate Covered Favorites", bg="#F4F4F4", pad="44px 40px 14px")
-              + grid([product_cell("powercrunch", "#FFFFFF"), product_cell("skout", "#FFFFFF", price_note="From $1.38")], "#F4F4F4", "4px 32px 40px")
-              + tr(heading("Gifting Chocolate This Season?", 30, "#FFFFFF", mb=8) + text("Take 10% off the Holiday Celebration Box with code <b>HOLIDAYSNACKS</b>.", 17, "#FFFFFF", 500), "#FF003C", "44px 40px 10px")
-              + tr(image(cdn("Holiday_Hover_1.png"), HOL[0], HOL[3]), "#FF003C", "0", cls="")
-              + tr(button(f"Shop the Holiday Box · {off10(HOL[1])}", HOL[3]), "#FF003C", "28px 40px 40px")
+              + grid([product_cell("powercrunch", "#FFFFFF"), product_cell("iqbar", "#FFFFFF")], "#F4F4F4", "4px 32px 40px")
               + bulk_block()
-              + footer(H_FINE))),
+              + footer(None))),
     dict(  # 2 — Fri 12/11
         file="2-holiday-box-email-1.html",
         name="Dec 2026 - Holiday Box 10% Off #1 (Fri 12/11)",
