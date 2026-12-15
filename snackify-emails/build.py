@@ -113,12 +113,12 @@ def header():
               f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
 
 
-def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0):
+def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0):
     top = ""
     if eyebrow:
         top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
     return (tr(top + heading(title, 52, title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
-            + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href), bg, "0", cls="")
+            + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href), bg, f"0 {inset}px" if inset else "0", cls="px" if inset else "")
             + tr(button(cta, href, cta_bg, cta_fg), bg, "28px 40px 40px"))
 
 
@@ -192,18 +192,15 @@ def bulk_block():
 
 
 def footer(fine_print):
-    links = [("Shop", f"{SITE}/collections/shop-all-products"), ("Snack Boxes", BOXES_URL), ("Bulk Snacks", BULK_URL), ("Hormbles", HORMBLES_URL)]
-    nav = " &nbsp;·&nbsp; ".join(f'<a href="{u}" style="color:#FFFFFF;text-decoration:none;">{n}</a>' for n, u in links)
-    social = (f'<table align="center" {T} style="margin:18px auto 0;"><tr>'
-              '<td style="padding:0 6px;"><a href="https://www.instagram.com/snackifycollective/"><img src="https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png" alt="Instagram" width="32" style="display:block;width:32px;border:0;"/></a></td>'
-              '<td style="padding:0 6px;"><a href="https://www.linkedin.com/company/snackifycollective/home/"><img src="https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png" alt="LinkedIn" width="32" style="display:block;width:32px;border:0;"/></a></td>'
-              '</tr></table>')
-    return ((tr(text(fine_print, 12, "#8D8D8D", lh=18), "#FFFFFF", "6px 40px 26px") if fine_print else "")
-            + tr(f'<a href="{SITE}"><img src="{FOOTER_LOGO}" alt="Snackify" width="110" style="display:block;width:110px;height:auto;border:0;margin:0 auto 16px;"/></a>'
-                 + text("Snackify is 100% customer funded.<br/>Thanks for supporting emerging brands.", 15, "#FFFFFF", 500, lh=22, mb=16)
-                 + text(nav, 14, "#FFFFFF", 600) + social
-                 + text("No longer want to receive these emails? {% unsubscribe %}.<br/>{{ organization.name }} {{ organization.full_address }}", 11, "#8D8D8D", lh=16, extra="margin-top:18px;"),
-                 DARK, "38px 30px 30px"))
+    """Matches the Black Friday campaign footer: lime-green strip, social icons, unsubscribe."""
+    G = "#90C01D"
+    icons = ('<table align="center" ' + T + '><tr>'
+             '<td style="padding-right:10px;"><a href="https://www.linkedin.com/company/snackifycollective/home/" style="text-decoration:none;"><img src="https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png" alt="LinkedIn" width="32" style="display:block;width:32px;height:auto;border:0;"/></a></td>'
+             '<td><a href="https://www.instagram.com/snackifycollective/" style="text-decoration:none;"><img src="https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png" alt="Instagram" width="32" style="display:block;width:32px;height:auto;border:0;"/></a></td>'
+             '</tr></table>')
+    return ((tr(text(fine_print, 12, "#5E6B66", lh=18), "#FFFFFF", "6px 40px 24px") if fine_print else "")
+            + tr(icons, G, "14px 18px 6px")
+            + tr(text("No longer want to receive these emails? {% unsubscribe %}.<br/>{{ organization.name }} {{ organization.full_address }}", 10, "#FFFFFF", lh=14), G, "8px 18px 16px"))
 
 
 def page(title, preview, body):
@@ -241,7 +238,7 @@ EMAILS = [
         preview="Today everything gets dipped in chocolate. We went with protein candy.",
         body=(announcement("🍫 Happy National Chocolate Covered Anything Day!") + header()
               + hero("#4CD0B9", "Chocolate Covered Everything", "It's National Chocolate Covered Anything Day. We went with protein candy: 10g protein, 0g sugar, all crunch.",
-                     "https://cdn.klaviyomail.com/company/Lxwg3D/images/3b03b440-5071-43d7-8d04-419dc1629e5b.png", "Hormbles Chormbles Protein Candy", HORMBLES_URL, "Shop Hormbles Chormbles", eyebrow="December 16", crop=37.5, crop_bottom=37.5)
+                     cdn("Hormbles_Homepage_Banner.png", 1200), "Hormbles Chormbles Protein Candy", HORMBLES_URL, "Shop Hormbles Chormbles", eyebrow="December 16", crop=HB_CROP, inset=70)
               + section_title("Pick Your Chocolate", "Four Hormbles Chormbles flavors, all covered in rich chocolate.")
               + grid([f'<td class="stack" valign="top" width="50%" style="padding:8px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td style="background:#FFD731;border-radius:20px;">{image(src, n, u, 260, 20)}</td></tr>'
                       f'<tr><td align="center" style="padding:12px 6px 0;"><a href="{u}" style="font-family:{FONT};font-size:17px;font-weight:700;color:{GREEN};text-decoration:none;">{n}</a></td></tr></table></td>'
