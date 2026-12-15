@@ -90,7 +90,8 @@ def button(label, href, bg=LIME, fg="#FFFFFF", align="center", size=16, pad="16p
 
 def image(src, alt, href, width=600, radius=0, bg=None):
     bgs = f"background:{bg};" if bg else ""
-    return (f'<a href="{href}" style="text-decoration:none;"><img src="{src}" alt="{alt}" width="{width}" '
+    pcls = ' class="pimg"' if width < 600 else ""
+    return (f'<a href="{href}" style="text-decoration:none;"><img src="{src}" alt="{alt}" width="{width}"{pcls} '
             f'style="display:block;width:100%;max-width:{width}px;height:auto;border:0;border-radius:{radius}px;{bgs}"/></a>')
 
 
@@ -216,7 +217,7 @@ def page(title, preview, body):
            ".code{font-size:27px!important;line-height:34px!important;letter-spacing:1px!important}"
            ".h1{font-size:40px!important;line-height:43px!important}"
            ".h2{font-size:30px!important;line-height:33px!important}"
-           ".tile{height:auto!important}}")
+           ".tile{height:auto!important}.pimg{max-width:100%!important}}")
     return ('<!DOCTYPE html>\n<html lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"/>'
             '<meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="x-apple-disable-message-reformatting"/>'
             '<meta name="color-scheme" content="light only"/>'
