@@ -94,10 +94,10 @@ def image(src, alt, href, width=600, radius=0, bg=None):
             f'style="display:block;width:100%;max-width:{width}px;height:auto;border:0;border-radius:{radius}px;{bgs}"/></a>')
 
 
-def cropped_image(src, alt, href, top_pct, width=600):
+def cropped_image(src, alt, href, top_pct, width=600, bottom_pct=0):
     """Image whose blank top margin is trimmed (negative margin inside an overflow:hidden wrapper).
     Clients that ignore negative margins (Outlook desktop) just show the full image."""
-    return (f'<div style="overflow:hidden;"><a href="{href}" style="display:block;margin-top:-{top_pct}%;text-decoration:none;">'
+    return (f'<div style="overflow:hidden;"><a href="{href}" style="display:block;margin-top:-{top_pct}%;margin-bottom:-{bottom_pct}%;text-decoration:none;">'
             f'<img src="{src}" alt="{alt}" width="{width}" style="display:block;width:100%;max-width:{width}px;height:auto;border:0;"/></a></div>')
 
 
@@ -112,12 +112,12 @@ def header():
               f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
 
 
-def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None):
+def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0):
     top = ""
     if eyebrow:
         top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
     return (tr(top + heading(title, 52, title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
-            + tr(cropped_image(img, alt, href, crop) if crop else image(img, alt, href), bg, "0", cls="")
+            + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href), bg, "0", cls="")
             + tr(button(cta, href, cta_bg, cta_fg), bg, "28px 40px 40px"))
 
 
@@ -240,7 +240,7 @@ EMAILS = [
         preview="Today everything gets dipped in chocolate. We went with protein candy.",
         body=(announcement("🍫 Happy National Chocolate Covered Anything Day!") + header()
               + hero("#4CD0B9", "Chocolate Covered Everything", "It's National Chocolate Covered Anything Day. We went with protein candy: 10g protein, 0g sugar, all crunch.",
-                     cdn("Hormbles_Homepage_Banner.png"), "Hormbles Chormbles", HORMBLES_URL, "Shop Hormbles Chormbles", eyebrow="December 16", crop=HB_CROP)
+                     "https://cdn.klaviyomail.com/company/Lxwg3D/images/3b03b440-5071-43d7-8d04-419dc1629e5b.png", "Hormbles Chormbles Protein Candy", HORMBLES_URL, "Shop Hormbles Chormbles", eyebrow="December 16", crop=37.5, crop_bottom=37.5)
               + section_title("Pick Your Chocolate", "Four Hormbles Chormbles flavors, all covered in rich chocolate.")
               + grid([f'<td class="stack" valign="top" width="50%" style="padding:8px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td style="background:#FFD731;border-radius:20px;">{image(src, n, u, 260, 20)}</td></tr>'
                       f'<tr><td align="center" style="padding:12px 6px 0;"><a href="{u}" style="font-family:{FONT};font-size:17px;font-weight:700;color:{GREEN};text-decoration:none;">{n}</a></td></tr></table></td>'
