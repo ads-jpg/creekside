@@ -178,7 +178,7 @@ def hormbles_block(title="Meet Hormbles Chormbles", sub="The candy bar that went
              f'{text("0g", 44, DARK, 700, lh=46, extra="font-family:" + HFONT + ";")}{text("sugar", 14, DARK, 600)}</td></tr></table></td></tr></table>')
     return (tr(text("New at Snackify", 13, "#FFFFFF", 700, mb=10, extra="letter-spacing:2px;text-transform:uppercase;")
                + heading(title, 34, "#FFFFFF", mb=10) + text(sub, 17, "#FFFFFF", 500, lh=26), "#4CD0B9", "44px 44px 0")
-            + tr(cropped_image(cdn("Hormbles_Homepage_Banner.png", 1200), "Hormbles Chormbles Protein Candy", HORMBLES_URL, HB_CROP), "#4CD0B9", "0", cls="")
+            + tr(cropped_image(cdn("Hormbles_Homepage_Banner.png", 1200), "Hormbles Chormbles Protein Candy", HORMBLES_URL, HB_CROP), "#4CD0B9", "0 70px")
             + tr(stats, "#4CD0B9", "0 38px 6px")
             + grid([product_cell("bars", "#FFFFFF", price_note="From $3.50"), product_cell("minis", "#FFFFFF", price_note="From $7.29")], "#4CD0B9", "6px 32px 10px")
             + tr(button("Shop Hormbles", HORMBLES_URL, "#FFFFFF", GREEN), "#4CD0B9", "20px 40px 44px"))
