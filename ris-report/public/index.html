@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retirement Income Solutions – Weekly Report</title>
+<style>
+:root{--ink:#1f2933;--mut:#6b7785;--line:#e3e8ee;--bg:#f6f8fa;--acc:#1d4e89;--bad:#b42318;--good:#18794e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}h1{margin:0;font-size:26px}h2{font-size:18px;margin:32px 0 10px}
+.sub{color:var(--mut);margin:4px 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.card .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.card .v{font-size:26px;font-weight:650;margin-top:2px}.card .d{font-size:12px;color:var(--mut)}.up{color:var(--good)}.down{color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{background:#f0f3f7;font-size:12px;color:var(--mut);text-transform:uppercase}
+tr:last-child td{border-bottom:0}.scroll{overflow-x:auto}.note p{margin:6px 0}.note h3{margin:16px 0 4px;font-size:15px;color:var(--acc)}
+.bar{height:8px;background:var(--acc);border-radius:4px;min-width:1px}.foot{color:var(--mut);font-size:12px;margin-top:30px}
+</style></head><body><main>
+<h1>Retirement Income Solutions</h1><div class="sub" id="sub">Loading…</div>
+<div class="grid" id="kpis"></div>
+<h2 id="todH"></h2><div class="grid" id="todate"></div>
+<h2>Results by day</h2><div class="scroll"><table id="days"></table></div>
+<h2>By campaign (week)</h2><div class="scroll"><table id="camps"></table></div>
+<h2>By ad (week)</h2><div class="scroll"><table id="ads"></table></div>
+<h2>Report notes</h2><div class="note" id="notes"></div>
+<div class="foot" id="foot"></div></main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=v=>v==null?'—':'$'+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),num=v=>v==null?'—':v.toLocaleString();
+const md=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const dow=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
+function delta(c,p,lowerBetter){if(p==null||c==null||p===0)return'';const x=(c-p)/p*100,good=lowerBetter?x<0:x>0;return `<span class="${Math.abs(x)<.5?'':good?'up':'down'}">${x>0?'▲':'▼'} ${Math.abs(x).toFixed(1)}% vs prior week</span>`}
+const card=(l,v,d='')=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+fetch('/api/report').then(r=>r.json()).then(r=>{
+ const t=r.totals,p=r.priorTotals;
+ $('sub').textContent=`Meta Ads · week of ${md(r.week.start)} – ${md(r.week.end)}, vs ${md(r.prior.start)} – ${md(r.prior.end)}`;
+ $('kpis').innerHTML=card('Spend',usd(t.spend),delta(t.spend,p.spend,false))+card('Leads',t.leads,`${p.leads} prior week`)+
+  card('Cost per lead',usd(t.cpl),p.cpl?`${usd(p.cpl)} prior week`:'No leads to price')+card('Link clicks',num(t.clicks),delta(t.clicks,p.clicks,false))+
+  card('Landing page views',num(t.lpv),`${t.lpvRate??'—'}% of clicks`)+card('CPC',usd(t.cpc),delta(t.cpc,p.cpc,true))+card('CPM',usd(t.cpm),delta(t.cpm,p.cpm,true));
+ if(r.toDate){const d=r.toDate,q=d.totals;$('todH').textContent=`This week so far: ${md(d.start)} – ${md(d.end)} (${md(d.end)} may still be updating)`;
+  $('todate').innerHTML=card('Spend',usd(q.spend))+card('Leads',q.leads)+card('Cost per lead',usd(q.cpl))+card('Link clicks',num(q.clicks))+card('Landing page views',num(q.lpv))+card('CPC',usd(q.cpc));}
+ const all=[...r.byDay,...(r.toDate?r.toDate.byDay:[])],mx=Math.max(...all.map(d=>d.spend),1);
+ $('days').innerHTML='<tr><th>Day</th><th>Spend</th><th></th><th>Clicks</th><th>LPVs</th><th>Leads</th></tr>'+all.map(d=>`<tr><td>${dow(d.date)} ${md(d.date)}</td><td>${usd(d.spend)}</td><td style="width:30%"><div class="bar" style="width:${d.spend/mx*100}%"></div></td><td>${d.clicks}</td><td>${d.lpv}</td><td>${d.leads}</td></tr>`).join('');
+ $('camps').innerHTML='<tr><th>Campaign</th><th>Spend</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>LPVs</th><th>Leads</th></tr>'+r.campaigns.map(c=>`<tr><td>${esc(c.campaign)}</td><td>${usd(c.spend)}</td><td>${num(c.impressions)}</td><td>${c.clicks}</td><td>${c.ctr}%</td><td>${usd(c.cpc)}</td><td>${c.lpv}</td><td>${c.leads}</td></tr>`).join('');
+ $('ads').innerHTML='<tr><th>Ad</th><th>Ad set</th><th>Spend</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>LPVs</th><th>Leads</th></tr>'+r.ads.map(a=>`<tr><td>${esc(a.ad)}</td><td>${esc(a.adset)}</td><td>${usd(a.spend)}</td><td>${a.clicks}</td><td>${a.ctr}%</td><td>${usd(a.cpc)}</td><td>${a.lpv}</td><td>${a.leads}</td></tr>`).join('');
+ $('notes').innerHTML=r.notes?r.notes.sections.map(s=>`<h3>${esc(s.title)}</h3>`+s.paragraphs.map(x=>`<p>${esc(x)}</p>`).join('')).join(''):'';
+ $('foot').textContent=`Source: ${r.source}, account ${r.account} (${r.accountId}). Updated ${new Date(r.updatedAt).toLocaleString()}. Google Ads campaigns are paused with no spend.`;
+}).catch(e=>{$('sub').textContent='Could not load report: '+e.message});
+</script></body></html>

@@ -1,0 +1,35 @@
+{
+ "source": "AdKit (Meta Ads)",
+ "account": "Retirement Income Solutions - 2",
+ "accountId": "act_1423698879754960",
+ "timeZone": "America/Chicago",
+ "updatedAt": "2026-12-17T18:00:00Z",
+ "week": {
+  "start": "2026-12-07",
+  "end": "2026-12-13"
+ },
+ "ads": [
+  {
+   "ad_id": "52590358750211",
+   "ad": "R | Image |  8/27",
+   "adset": "Retargeting | Engaged Social/Website/VV | 3/3",
+   "campaign": "Retargeting | Kit | 8/27",
+   "spend": 105.62,
+   "impressions": 899,
+   "clicks": 17,
+   "lpv": 6,
+   "leads": 0
+  },
+  {
+   "ad_id": "52590362845811",
+   "ad": "Leads | RIK Download | Image | 8/27",
+   "adset": "Leads | RIK Download | Broad | 8/27 - Copy",
+   "campaign": "Leads | RIK Download | 8/27",
+   "spend": 237.9,
+   "impressions": 1489,
+   "clicks": 29,
+   "lpv": 10,
+   "leads": 0
+  }
+ ]
+}
