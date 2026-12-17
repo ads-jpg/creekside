@@ -1,0 +1,9 @@
+{
+  "name": "ris-weekly-report",
+  "version": "1.0.0",
+  "description": "Weekly Meta Ads lead report for Retirement Income Solutions.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test test/*.test.js" }
+}

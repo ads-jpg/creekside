@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-17",
+ "sections": [
+  {
+   "title": "Performance snapshot",
+   "paragraphs": [
+    "Dec 7\u201313: Meta spent $343.52 (down 1.9% from $350.20) for 46 clicks, 16 landing page views and 0 leads. The week before produced 1 lead.",
+    "Dec 14\u201317 so far (Dec 17 is a partial day and may still change): $243.95 spend, 32 clicks, 9 landing page views and 2 leads, a $121.98 cost per lead. One lead came from the Kit retargeting campaign ($24.48) and one from RIK Download ($41.38 that day)."
+   ]
+  },
+  {
+   "title": "What's working / what's not",
+   "paragraphs": [
+    "Working: leads are coming in again this week, which also shows the lead event is tracking. Retargeting is the cheaper source at about $15\u201325/day.",
+    "Not working: lead volume is still very low for about $245\u2013350 a week, and only about 1 in 3 link clicks becomes a landing page view, which points to a page speed or tracking gap."
+   ]
+  },
+  {
+   "title": "Next steps",
+   "paragraphs": [
+    "Test the RIK landing page and form on mobile and check load speed to recover the lost clicks.",
+    "Refresh creative: each campaign runs a single image ad.",
+    "Decide whether to restart Google Search (Kit Downloads), which is paused with no spend."
+   ]
+  },
+  {
+   "title": "Client needs",
+   "paragraphs": [
+    "Confirmation that the Kit download form is live and who receives the submissions."
+   ]
+  }
+ ]
+}
