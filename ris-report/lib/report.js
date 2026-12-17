@@ -58,6 +58,13 @@ function buildReport({ ads, days, week }) {
   return {
     week, prior,
     totals: totals(cur), priorTotals: totals(prev),
+    weeks: (() => {
+      const last = days.map((d) => d.date).sort().pop();
+      const rows = [[prior.start, prior.end, 'Prior week'], [week.start, week.end, 'Report week']];
+      if (last > week.end) rows.push([addDays(week.end, 1), last, 'This week so far']);
+      const mk = ([a, b, label]) => ({ label, start: a, end: b, ...totals(days.filter((d) => d.date >= a && d.date <= b)) });
+      return { rows: rows.map(mk), combined: mk([prior.start, last > week.end ? last : week.end, 'Combined']) };
+    })(),
     byDay: byDay(days, week.start),
     toDate: (() => {
       const start = addDays(week.end, 1), last = days.map((d) => d.date).sort().pop();
