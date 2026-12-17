@@ -31,10 +31,10 @@ function delta(c,p,lowerBetter){if(p==null||c==null||p===0)return'';const x=(c-p
 const card=(l,v,d='')=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
 fetch('/api/report').then(r=>r.json()).then(r=>{
  const t=r.totals,p=r.priorTotals;
- $('sub').textContent=`Meta Ads · week of ${md(r.week.start)} – ${md(r.week.end)}, vs ${md(r.prior.start)} – ${md(r.prior.end)}`;
- $('kpis').innerHTML=card('Spend',usd(t.spend),delta(t.spend,p.spend,false))+card('Leads',t.leads,`${p.leads} prior week`)+
-  card('Cost per lead',usd(t.cpl),p.cpl?`${usd(p.cpl)} prior week`:'No leads to price')+card('Link clicks',num(t.clicks),delta(t.clicks,p.clicks,false))+
-  card('Landing page views',num(t.lpv),`${t.lpvRate??'—'}% of clicks`)+card('CPC',usd(t.cpc),delta(t.cpc,p.cpc,true))+card('CPM',usd(t.cpm),delta(t.cpm,p.cpm,true));
+ const cw=r.weeks.combined,rw=r.weeks.rows;
+ $('sub').textContent=`Meta Ads · last 2 weeks, ${md(cw.start)} – ${md(cw.end)} (${md(cw.end)} may still be updating)`;
+ $('kpis').innerHTML=card('Leads',cw.leads,rw.map(w=>w.leads).join(' + ')+' by period')+card('Cost per lead',usd(cw.cpl),'Spend ÷ leads')+card('Spend',usd(cw.spend),rw.map(w=>usd(w.spend)).join(' · '))+
+  card('Link clicks',num(cw.clicks),rw.map(w=>w.clicks).join(' + '))+card('Landing page views',num(cw.lpv),`${cw.lpvRate??'—'}% of clicks`)+card('CPC',usd(cw.cpc))+card('CPM',usd(cw.cpm));
  if(r.toDate){const d=r.toDate,q=d.totals;$('todH').textContent=`This week so far: ${md(d.start)} – ${md(d.end)} (${md(d.end)} may still be updating)`;
   $('todate').innerHTML=card('Spend',usd(q.spend))+card('Leads',q.leads)+card('Cost per lead',usd(q.cpl))+card('Link clicks',num(q.clicks))+card('Landing page views',num(q.lpv))+card('CPC',usd(q.cpc));}
  const wr=[...r.weeks.rows,r.weeks.combined];
