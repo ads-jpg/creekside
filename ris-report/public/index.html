@@ -15,6 +15,7 @@ tr:last-child td{border-bottom:0}.scroll{overflow-x:auto}.note p{margin:6px 0}.n
 </style></head><body><main>
 <h1>Retirement Income Solutions</h1><div class="sub" id="sub">Loading…</div>
 <div class="grid" id="kpis"></div>
+<h2>Last 2 weeks</h2><div class="scroll"><table id="weeks"></table></div>
 <h2 id="todH"></h2><div class="grid" id="todate"></div>
 <h2>Results by day</h2><div class="scroll"><table id="days"></table></div>
 <h2>By campaign (week)</h2><div class="scroll"><table id="camps"></table></div>
@@ -36,6 +37,8 @@ fetch('/api/report').then(r=>r.json()).then(r=>{
   card('Landing page views',num(t.lpv),`${t.lpvRate??'—'}% of clicks`)+card('CPC',usd(t.cpc),delta(t.cpc,p.cpc,true))+card('CPM',usd(t.cpm),delta(t.cpm,p.cpm,true));
  if(r.toDate){const d=r.toDate,q=d.totals;$('todH').textContent=`This week so far: ${md(d.start)} – ${md(d.end)} (${md(d.end)} may still be updating)`;
   $('todate').innerHTML=card('Spend',usd(q.spend))+card('Leads',q.leads)+card('Cost per lead',usd(q.cpl))+card('Link clicks',num(q.clicks))+card('Landing page views',num(q.lpv))+card('CPC',usd(q.cpc));}
+ const wr=[...r.weeks.rows,r.weeks.combined];
+ $('weeks').innerHTML='<tr><th>Period</th><th>Spend</th><th>Impr.</th><th>Clicks</th><th>CPC</th><th>LPVs</th><th>Leads</th><th>Cost / lead</th></tr>'+wr.map((w,i)=>`<tr${i==wr.length-1?' style="font-weight:650"':''}><td>${w.label}<br><span style="color:var(--mut);font-size:12px">${md(w.start)} – ${md(w.end)}</span></td><td>${usd(w.spend)}</td><td>${num(w.impressions)}</td><td>${w.clicks}</td><td>${usd(w.cpc)}</td><td>${w.lpv}</td><td>${w.leads}</td><td>${usd(w.cpl)}</td></tr>`).join('');
  const all=[...r.byDay,...(r.toDate?r.toDate.byDay:[])],mx=Math.max(...all.map(d=>d.spend),1);
  $('days').innerHTML='<tr><th>Day</th><th>Spend</th><th></th><th>Clicks</th><th>LPVs</th><th>Leads</th></tr>'+all.map(d=>`<tr><td>${dow(d.date)} ${md(d.date)}</td><td>${usd(d.spend)}</td><td style="width:30%"><div class="bar" style="width:${d.spend/mx*100}%"></div></td><td>${d.clicks}</td><td>${d.lpv}</td><td>${d.leads}</td></tr>`).join('');
  $('camps').innerHTML='<tr><th>Campaign</th><th>Spend</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>CPC</th><th>LPVs</th><th>Leads</th></tr>'+r.campaigns.map(c=>`<tr><td>${esc(c.campaign)}</td><td>${usd(c.spend)}</td><td>${num(c.impressions)}</td><td>${c.clicks}</td><td>${c.ctr}%</td><td>${usd(c.cpc)}</td><td>${c.lpv}</td><td>${c.leads}</td></tr>`).join('');

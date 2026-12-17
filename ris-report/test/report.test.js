@@ -27,3 +27,10 @@ test('week-to-date through Dec 17 matches AdKit', () => {
   assert.equal(r.toDate.totals.clicks, 32);
   assert.equal(r.toDate.totals.leads, 2);
 });
+
+test('last two weeks combine to the AdKit totals', () => {
+  assert.equal(r.weeks.combined.spend, 937.67);
+  assert.equal(r.weeks.combined.leads, 3);
+  assert.equal(r.weeks.combined.start, '2026-11-30');
+  assert.equal(r.weeks.combined.end, '2026-12-17');
+});
