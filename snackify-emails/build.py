@@ -19,6 +19,9 @@ SITE = "https://www.snackify.co"
 CDN = "https://cdn.shopify.com/s/files/1/2616/9618/files/"
 
 
+HV = "&v=1762275332"  # Holiday_2.png version
+
+
 def cdn(name, w=1200):
     return f"{CDN}{name}?width={w}"
 
@@ -27,7 +30,7 @@ LOGO_WHITE = cdn("Snackify_logo_white_750x.png", 600)
 FOOTER_LOGO = cdn("footer_logo.png", 400)
 
 P = {  # handle: (title, price, image, url)
-    "holiday": ("Holiday Celebration Box", 32.99, cdn("Holiday_2.png", 800), f"{SITE}/products/celebration-box"),
+    "holiday": ("Holiday Celebration Box", 32.99, cdn("Holiday_2.png", 800) + HV, f"{SITE}/products/celebration-box"),
     "family": ("Family Care Package", 29.99, cdn("FamilyBox.png", 800), f"{SITE}/products/family-care-package"),
     "office": ("Office Snacks Box", 36.99, cdn("OfficeBox_3.png", 600), f"{SITE}/products/office-snacks-box"),
     "wellness": ("Wellness Box", 39.99, cdn("WellnessBox.png", 600), f"{SITE}/products/wellness-box"),
@@ -255,7 +258,7 @@ EMAILS = [
         preview="Take 10% off the Holiday Celebration Box with code HOLIDAYSNACKS.",
         body=(announcement("🎁 10% off the Holiday Celebration Box with code HOLIDAYSNACKS") + header()
               + hero("#FF003C", "The Sweetest Gift", "Joyful, premium snacks from emerging brands. Now 10% off with code HOLIDAYSNACKS.",
-                     cdn("Holiday_Hover_1.png"), HOL[0], HOL[3], "Shop the Holiday Box", eyebrow="Holiday gifting")
+                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], "Shop the Holiday Box", eyebrow="Holiday gifting")
               + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], "#FF003C")
               + section_title("Celebrate Your People", "The Celebration Box turns everyday moments into ones your team will remember.", pad="36px 40px 14px")
               + tiles([("#FF8075", "Team Wins", "Close the year on a high note"), ("#19AC80", "Thank-Yous", "Personal, thoughtful, never generic"), ("#FCC103", "Holiday Parties", "A box everyone digs into")])
@@ -272,7 +275,7 @@ EMAILS = [
         preview="Check off the whole list. HOLIDAYSNACKS takes 10% off the Holiday Celebration Box.",
         body=(announcement("⏰ Still gifting? 10% off with code HOLIDAYSNACKS") + header()
               + hero("#FF003C", "Still Need a Gift?", "One box checks off the whole list. Take 10% off the Holiday Celebration Box.",
-                     cdn("Holiday_2.png"), HOL[0], HOL[3], f"Get Yours for {off10(HOL[1])}")
+                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], f"Get Yours for {off10(HOL[1])}")
               + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], GREEN)
               + section_title("Who's Getting One?", pad="36px 40px 14px")
               + tiles([("#19AC80", "The Team", "Holiday cheer for every desk"), ("#FF8075", "Your Clients", "A thank-you they'll actually eat"), ("#33D794", "The Neighbors", "Way better than a candle")])
