@@ -14,6 +14,7 @@
   /* Hero */
   .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:56px 0 64px}
   .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .card{background:#fff;color:var(--ink);border-radius:12px;padding:26px;box-shadow:0 18px 44px rgba(0,0,0,.28);border-top:6px solid var(--gold)}
   h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
   .sub{font-size:clamp(18px,2.2vw,22px);color:#dbe4f5;margin:0 0 22px}
   .checks{list-style:none;padding:0;margin:0 0 22px}
@@ -58,11 +59,32 @@
     body{font-size:17px}
     .hero{padding:36px 0 44px}
     .hero .wrap{grid-template-columns:1fr;gap:28px}
-    .grid{grid-template-columns:1fr}
+    .grid,.fit .cols{grid-template-columns:1fr}
     section{padding:42px 0}
     .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -4px 16px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s}
     .sticky.show{transform:none}
   }
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.row{grid-template-columns:1fr;gap:0}}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;font-weight:400;color:var(--mute);margin:2px 0 16px}
+  .consent input{margin-top:2px;width:18px;height:18px;flex:none}
+  .noob{margin:14px 0 0;text-align:center;font-size:14px;color:var(--mute)}
+  .fit{background:#fff}
+  .fit .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  .fit .col{border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+  .fit .col h3{margin:0 0 12px;font-size:18px;color:var(--navy)}
+  .fit .col ul{margin:0;padding-left:20px}
+  .fit .col li{margin:0 0 8px}
+  .fit .col.no{background:var(--bg)}
+  .about{background:var(--navy);color:#fff;text-align:center}
+  .about .wrap{max-width:760px}
+  .about p{margin:0 0 16px;color:#dbe4f5}
+  .about .where{color:#fff;font-weight:700}
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(10,20,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+  .modal[hidden]{display:none}
+  .modal-box{position:relative;background:#fff;border-radius:12px;border-top:6px solid var(--gold);padding:28px 26px 24px;width:100%;max-width:480px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .modal-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:30px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
+  body.lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -80,27 +102,21 @@
       </ul>
       <p class="problem">❌ Most retirement education focuses on growing money — not turning it into income.</p>
     </div>
-
     <div class="card" id="form">
-      <!--
-        GHL FORM SLOT
-        Option A (recommended): delete the native form below and paste your GHL form embed here, e.g.
-          <iframe src="https://api.leadconnectorhq.com/widget/form/YOUR_FORM_ID" id="inline-YOUR_FORM_ID" style="width:100%;height:100%;border:none;border-radius:8px" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-form-name="Retirement Income Kit" data-height="420" title="Retirement Income Kit"></iframe>
-          <script src="https://link.msgsndr.com/js/form_embed.js"></script>
-        Option B: keep the native form. In GHL it will submit through the page's form handler; map field names
-        (first_name, email, phone) to your contact fields. Set the form action/redirect in GHL's funnel step settings.
-      -->
+      <!-- GHL: replace this <form> with the GHL form embed when it is built. -->
       <div class="ghl-slot">
-        <form id="kit-form" method="post" action="#" novalidate>
+        <form id="kit-form-inline" method="post" action="#" novalidate>
           <div class="row">
-            <div class="field"><label for="first_name">First Name</label><input type="text" id="first_name" name="first_name" autocomplete="given-name" required></div>
-            <div class="field"><label for="last_name">Last Name</label><input type="text" id="last_name" name="last_name" autocomplete="family-name" required></div>
+            <div class="field"><label for="first_name">First Name</label><input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="First Name"></div>
+            <div class="field"><label for="last_name">Last Name</label><input type="text" id="last_name" name="last_name" autocomplete="family-name" placeholder="Last Name"></div>
           </div>
-          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-          <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"></div>
-          <button class="btn" type="submit">Access Instantly</button>
+          <div class="field"><label for="phone">Phone *</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Phone" required></div>
+          <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" placeholder="Email" required></div>
+          <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent"><span>By checking this box, I consent to receive calls and recurring texts from Retirement Income Solutions on appointments, reminders, events, and service updates. Consent not required for use of services. Msg&amp;data rates may apply. Frequency varies. Reply STOP to cancel.</span></label>
+          <button class="btn" type="submit">Access Now</button>
         </form>
       </div>
+      <p class="noob">There is no obligation to work with us after reviewing this material.</p>
     </div>
   </div>
 </header>
@@ -125,7 +141,41 @@
     </div>
 
     <p class="closing">Together, these reports are designed to help you understand how retirement income actually works — what affects it, what threatens it, and what tradeoffs matter most.</p>
-    <div class="cta2"><a class="btn" href="#form" data-cta>Access Instantly</a></div>
+    <div class="cta2"><a class="btn" href="#" data-open>Access Instantly</a></div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="fit">
+  <div class="wrap">
+    <h2>We typically work with individuals and couples who:</h2>
+    <div class="cols">
+      <div class="col">
+        <ul>
+          <li>Are approaching retirement or already retired</li>
+          <li>Want to understand how retirement income works</li>
+          <li>Prefer education and clarity over sales pressure</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>We are not a fit for those seeking:</h3>
+        <ul>
+          <li>Day trading or speculation</li>
+          <li>Short-term performance strategies</li>
+          <li>Guarantees or “get rich quick” solutions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="wrap">
+    <p>Helping pre-retirees and retirees understand how to turn savings into reliable retirement income through education, clarity, and thoughtful planning.</p>
+    <p class="where">Headquartered in Murfreesboro, Tennessee<br>Serving clients nationwide through our virtual advisor practice</p>
+    <p>We believe retirement decisions should be made with understanding — not pressure.</p>
+    <p>Our educational resources are designed to help you think clearly about income, risk, and long-term planning before making decisions that may be difficult to undo.</p>
   </div>
 </section>
 
@@ -139,19 +189,41 @@
 </footer>
 
 <!-- Sticky mobile CTA: appears once the hero form scrolls out of view -->
-<div class="sticky" id="sticky"><a class="btn" href="#form" data-cta>Access Instantly</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#" data-open>Access Instantly</a></div>
+
+<!-- POPUP FORM
+  GHL: replace the <form> below with your GHL form embed (iframe + form_embed.js) when it is built.
+  Open/close wiring is on the elements with data-open / data-close, so the surrounding popup can stay as is. -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="ghl-slot">
+      <form id="kit-form" method="post" action="#" novalidate>
+          <div class="row">
+            <div class="field"><label for="first_name-m">First Name</label><input type="text" id="first_name-m" name="first_name" autocomplete="given-name" placeholder="First Name"></div>
+            <div class="field"><label for="last_name-m">Last Name</label><input type="text" id="last_name-m" name="last_name" autocomplete="family-name" placeholder="Last Name"></div>
+          </div>
+          <div class="field"><label for="phone-m">Phone *</label><input type="tel" id="phone-m" name="phone" autocomplete="tel" inputmode="tel" placeholder="Phone" required></div>
+          <div class="field"><label for="email-m">Email *</label><input type="email" id="email-m" name="email" autocomplete="email" placeholder="Email" required></div>
+          <label class="consent" for="consent-m"><input type="checkbox" id="consent-m" name="consent"><span>By checking this box, I consent to receive calls and recurring texts from Retirement Income Solutions on appointments, reminders, events, and service updates. Consent not required for use of services. Msg&amp;data rates may apply. Frequency varies. Reply STOP to cancel.</span></label>
+          <button class="btn" type="submit">Access Now</button>
+        </form>
+    </div>
+    <p class="noob">There is no obligation to work with us after reviewing this material.</p>
+  </div>
+</div>
 
 <script>
 (function(){
-  var form=document.getElementById('form'),sticky=document.getElementById('sticky');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){sticky.classList.toggle('show',!e[0].isIntersecting)},{threshold:0}).observe(form);
-  }
-  document.querySelectorAll('[data-cta]').forEach(function(a){
-    a.addEventListener('click',function(){
-      setTimeout(function(){var i=document.getElementById('first_name');if(i)i.focus({preventScroll:true})},400);
-    });
-  });
+  var modal=document.getElementById('modal'),last=null;
+  function open(e){if(e)e.preventDefault();last=document.activeElement;modal.hidden=false;document.body.classList.add('lock');setTimeout(function(){var i=document.getElementById('first_name-m');if(i)i.focus()},50)}
+  function close(){modal.hidden=true;document.body.classList.remove('lock');if(last)last.focus()}
+  document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',open)});
+  document.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',close)});
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+  var hero=document.getElementById('form'),sticky=document.getElementById('sticky');
+  if(hero&&sticky&&'IntersectionObserver' in window){new IntersectionObserver(function(e){sticky.classList.toggle('show',!e[0].isIntersecting)}).observe(hero)}
 })();
 </script>
 </body>
