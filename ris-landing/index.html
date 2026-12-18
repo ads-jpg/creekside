@@ -27,6 +27,8 @@
   label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:var(--navy)}
   input[type=text],input[type=email],input[type=tel]{width:100%;font-size:17px;padding:14px;border:1.5px solid #c9d0dc;border-radius:8px;background:#fff}
   input:focus{outline:3px solid rgba(200,150,46,.45);border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.row{grid-template-columns:1fr;gap:0}}
   .btn{display:block;width:100%;text-align:center;background:var(--gold);color:#1a1405;font-weight:800;font-size:20px;padding:17px 22px;border:0;border-radius:10px;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--gold2);transition:transform .08s,filter .15s}
   .btn:hover{filter:brightness(1.06)}
   .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold2)}
@@ -90,8 +92,12 @@
       -->
       <div class="ghl-slot">
         <form id="kit-form" method="post" action="#" novalidate>
-          <div class="field"><label for="first_name">First Name</label><input type="text" id="first_name" name="first_name" autocomplete="given-name" required></div>
+          <div class="row">
+            <div class="field"><label for="first_name">First Name</label><input type="text" id="first_name" name="first_name" autocomplete="given-name" required></div>
+            <div class="field"><label for="last_name">Last Name</label><input type="text" id="last_name" name="last_name" autocomplete="family-name" required></div>
+          </div>
           <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
           <button class="btn" type="submit">Access Instantly</button>
         </form>
       </div>
