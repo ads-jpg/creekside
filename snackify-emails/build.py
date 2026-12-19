@@ -321,7 +321,7 @@ EMAILS = [
         preview="Family Care Package, 10% off with FAMILYSNACKS. For loved ones near and far.",
         body=(announcement("💚 10% off the Family Care Package with code FAMILYSNACKS") + header()
               + hero("#76D5A9", "Send Some Love Home", "Show the people you miss that you're thinking of them. Delivered to their door, 10% off.",
-                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=96)
+                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=96, heading_color="#FFFFFF")
               + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
               + section_title("Who's on Your List?", pad="36px 40px 14px")
               + tiles([("#19AC80", "College Kids", "Finals-week fuel from home", "🎓"), ("#FF8075", "Grandparents", "A sweet doorstep surprise", "💛"), ("#FCC103", "Remote Teams", "Care that reaches every home", "💻")])
