@@ -1,6 +1,6 @@
 {
   "stages": [
-    { "key": "alpha", "code": "Alpha", "label": "Qualified leads" },
+    { "key": "alpha", "code": "Alpha", "label": "Qualified leads", "source": "leads", "note": "Counting the Meta Lead event for now" },
     { "key": "beta", "code": "Beta", "label": "Pricing qualified leads" },
     { "key": "charlie", "code": "Charlie", "label": "Application submitted" },
     { "key": "delta", "code": "Delta", "label": "Funded" }

@@ -9,7 +9,7 @@ A live dashboard for each Creekside reverse mortgage client (Dan Bertsche, Steve
 | **Charlie** | Application submitted | `charlie` |
 | **Delta** | Funded | `delta` |
 
-Below the stages: spend, form leads (the Meta `Lead` event), clicks, a funnel chart, daily spend and qualified-lead charts (with a table view), and tables by platform, campaign and ad. Report notes sit at the bottom, in the same sections as the other Creekside reports, with earlier notes under "Earlier notes".
+Below the stages: spend, impressions, clicks, a funnel chart, daily spend and qualified-lead charts (with a table view), and tables by platform, campaign and ad. Report notes sit at the bottom, in the same sections as the other Creekside reports, with earlier notes under "Earlier notes".
 
 No dependencies. Needs Node 20 or later.
 
@@ -24,11 +24,15 @@ Some ads are named only "Leads | Carousel"; they are matched through their campa
 
 **Google Ads:** when a client also runs Google, put their Google account number in `data/clients.json` under `google.accountId`. Rows from that account are then added to the client's page, with a platform table. Google has not been connected to AdKit for these clients yet, so the Google part is tested only on made-up data. Check the first real pull with `npm run check`.
 
+## Alpha counts the Lead event for now
+
+Qualified leads (Alpha) currently count the Meta **Lead** event (`"source": "leads"` on the Alpha stage in `data/clients.json`), because the custom `alpha` event only started recording on Dec 6 for Dan and Dec 8 for Steve and is not yet on every campaign. The Alpha cards say "Counting the Meta Lead event for now". The raw `alpha` event is still saved with every row. On Dec 6 to 17 it nearly matches Lead for Dan (21 against 22) but not for Steve (17 against 22 since Dec 8). When the two line up, remove the `"source"` and `"note"` lines from the Alpha stage and the page switches to the Alpha event. Set `"stageStart": { "alpha": "YYYY-MM-DD" }` on a client if cost per stage should only count spend from the day the event began.
+
 ## Funnel stages that are not tracking yet
 
 The pixel on the CS Mortgages account (`2900768650281132`) records only `Lead`, `PageView` and `alpha`. **Beta, Charlie and Delta have no events yet**, so those cards say "Not tracking yet". They fill in on their own once events named `beta`, `charlie` and `delta` reach Meta (for example through the Conversions API from the CRM) and the data is pulled again. If the events get different names, change `EVENT_KEYS` in `scripts/ingest-adkit.js`.
 
-**Cost per stage only counts spend from the day the stage began recording.** Alpha's first event was Dec 6 for Dan and Dec 8 for Steve, so a 90 day cost per qualified lead divides only the spend since then, and the period before is not compared. If a stage began recording earlier than its first event, set the real date in `data/clients.json`, for example `"stageStart": { "alpha": "2026-12-02" }` on the client.
+For a stage that has its own events (Beta, Charlie, Delta, or Alpha once switched), the cost per stage only counts spend from the day the stage first recorded an event, and a prior period that starts before that day is not compared.
 
 ## Deploy on Railway
 

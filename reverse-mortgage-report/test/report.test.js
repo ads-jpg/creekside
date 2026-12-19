@@ -21,28 +21,33 @@ test('7 day totals match AdKit', () => {
   const dan = buildReport(real, 'dan-bertsche', 7);
   assert.deepEqual(dan.range, { start: '2026-12-11', end: '2026-12-17' });
   assert.equal(dan.totals.spend, 973.56);
-  assert.equal(dan.totals.alpha, 11);
+  assert.equal(dan.totals.alpha, 14); // Alpha counts the Lead event for now
+  assert.equal(dan.stages[0].priorCount, 11);
   assert.equal(dan.priorTotals.spend, 1117.6);
   const steve = buildReport(real, 'steve-elmer', 7);
   assert.equal(steve.totals.spend, 1113.31);
-  assert.equal(steve.totals.alpha, 12);
+  assert.equal(steve.totals.alpha, 13);
+  assert.equal(steve.stages[0].priorCount, 14);
 });
 
 test('30 and 90 day totals match AdKit, and 90 days stops where the data starts', () => {
   assert.equal(buildReport(real, 'dan-bertsche', 30).totals.spend, 4286.42);
   const d90 = buildReport(real, 'dan-bertsche', 90);
   assert.equal(d90.totals.spend, 6128.61);
-  assert.equal(d90.totals.alpha, 21);
+  assert.equal(d90.totals.alpha, 82);
   assert.equal(d90.coverage.shownFrom, '2026-10-27');
   assert.equal(d90.byDay[0].date, '2026-10-27');
   assert.equal(buildReport(real, 'steve-elmer', 90).totals.spend, 2675.18);
 });
 
-test('cost per Alpha only counts spend since Alpha began recording', () => {
-  const a = buildReport(real, 'dan-bertsche', 90).stages[0];
-  assert.equal(a.trackedSince, '2026-12-06');
-  assert.ok(a.cost < 100 && a.cost > 85, `cost ${a.cost}`);
-  assert.equal(a.comparable, false);
+test('Alpha counts the Meta Lead event for now, and the raw Alpha event is kept', () => {
+  const dan = buildReport(real, 'dan-bertsche', 90);
+  assert.equal(dan.stages[0].count, 82);
+  assert.equal(dan.stages[0].cost, 74.74); // all spend, because Lead has recorded since launch
+  assert.equal(dan.stages[0].trackedSince, null);
+  assert.equal(dan.stages[0].note, 'Counting the Meta Lead event for now');
+  const raw = real.platforms.meta.rows.filter((r) => r.campaign.startsWith('Dan Bertsche')).reduce((t, r) => t + r.alpha, 0);
+  assert.equal(raw, 21); // the custom Alpha event, not used until it is tracking everywhere
 });
 
 test('Beta, Charlie and Delta are not tracking yet', () => {
@@ -126,6 +131,15 @@ test('a stage that began mid-period is not compared and is priced from its first
   const thirty = buildReport(d, 'a', 30);
   assert.equal(thirty.stages[0].trackedSince, '2026-03-06');
   assert.equal(thirty.stages[0].cost, 10); // 15 days x $10 / 15 alphas
+});
+
+test('a stage can count another field, without assuming a start day', () => {
+  const d = fixture();
+  d.config.stages[0].source = 'leads';
+  const r = buildReport(d, 'a', 30);
+  assert.equal(r.stages[0].count, 20); // 1 lead a day for 20 days
+  assert.equal(r.stages[0].trackedSince, null);
+  assert.equal(r.stages[0].cost, 10);
 });
 
 test('stageStart in clients.json overrides the first event day', () => {

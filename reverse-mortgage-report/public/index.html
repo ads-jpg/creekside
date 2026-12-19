@@ -98,6 +98,7 @@ function stageCard(s,avail){
   return `<div class="card"><div class="code">${s.code}</div><div class="label">${s.label}</div><div class="big">${num(s.count)}</div>
   <div>${cmp}</div>
   <div class="line">${s.cost!=null?usd(s.cost)+' per '+s.label.toLowerCase().replace(/s$/,''):'No cost yet'}${s.comparable&&s.priorCost!=null?' &middot; '+usd(s.priorCost)+' prior':''}</div>
+  ${s.note?`<div class="line">${s.note}</div>`:''}
   ${s.trackedSince?`<div class="line">Cost counts spend since ${md(s.trackedSince)}, when tracking began</div>`:''}
   ${s.rateFromPrevious!=null?`<div class="line">${s.rateFromPrevious}% of ${s.previousLabel.toLowerCase()}</div>`:''}</div>`;
 }
@@ -136,16 +137,16 @@ function renderCharts(){
   const tip=$('tip');
   $('charts').querySelectorAll('.bar').forEach(b=>{
     const x=R.byDay[b.dataset.i];
-    b.addEventListener('mouseenter',()=>{tip.style.display='block';tip.innerHTML=`<b>${mdy(x.date)}</b><br>Spend ${usd(x.spend)}<br>Form leads ${x.leads}<br>Qualified ${x.alpha} &middot; Pricing ${x.beta}<br>Applications ${x.charlie} &middot; Funded ${x.delta}`+(x.hasData?'':'<br>No data for this day')});
+    b.addEventListener('mouseenter',()=>{tip.style.display='block';tip.innerHTML=`<b>${mdy(x.date)}</b><br>Spend ${usd(x.spend)}<br>Qualified ${x.alpha} &middot; Pricing ${x.beta}<br>Applications ${x.charlie} &middot; Funded ${x.delta}`+(x.hasData?'':'<br>No data for this day')});
     b.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-190)+'px';tip.style.top=(e.clientY+14)+'px'});
     b.addEventListener('mouseleave',()=>tip.style.display='none');
   });
-  $('daytable').innerHTML='<table><tr><th>Day</th><th>Spend</th><th>Form leads</th><th>Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th></tr>'+
-    R.byDay.map(x=>`<tr><td>${mdy(x.date)}</td><td>${x.hasData?usd(x.spend):'&mdash;'}</td><td>${x.leads}</td><td>${x.alpha}</td><td>${x.beta}</td><td>${x.charlie}</td><td>${x.delta}</td></tr>`).join('')+'</table>';
+  $('daytable').innerHTML='<table><tr><th>Day</th><th>Spend</th><th>Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th></tr>'+
+    R.byDay.map(x=>`<tr><td>${mdy(x.date)}</td><td>${x.hasData?usd(x.spend):'&mdash;'}</td><td>${x.alpha}</td><td>${x.beta}</td><td>${x.charlie}</td><td>${x.delta}</td></tr>`).join('')+'</table>';
 }
 
-const hdr='<th>Spend</th><th>Impr.</th><th>Clicks</th><th>Form leads</th><th>Alpha</th><th>Cost / Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th>';
-const cells=r=>`<td>${usd(r.spend)}</td><td>${num(r.impressions)}</td><td>${num(r.clicks)}</td><td>${r.leads}</td><td>${r.alpha}</td><td>${usd(r.cost.alpha)}</td><td>${r.beta}</td><td>${r.charlie}</td><td>${r.delta}</td>`;
+const hdr='<th>Spend</th><th>Impr.</th><th>Clicks</th><th>Alpha</th><th>Cost / Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th>';
+const cells=r=>`<td>${usd(r.spend)}</td><td>${num(r.impressions)}</td><td>${num(r.clicks)}</td><td>${r.alpha}</td><td>${usd(r.cost.alpha)}</td><td>${r.beta}</td><td>${r.charlie}</td><td>${r.delta}</td>`;
 
 function render(){
   const r=R,t=r.totals;
@@ -160,7 +161,7 @@ function render(){
   if(off.length)ban+=`<div class="banner">${off.map(s=>s.code+' ('+s.label.toLowerCase()+')').join(', ')} ${off.length>1?'are':'is'} not being tracked yet. ${off.length>1?'They':'It'} will appear here once events start coming in.</div>`;
   $('banners').innerHTML=ban;
   $('stages').innerHTML=r.stages.map(s=>stageCard(s,r.priorAvailable)).join('');
-  $('mini').innerHTML=[['Spend',usd(t.spend)],['Form leads',num(t.leads)],['Cost per form lead',usd(t.cpl)],['Link clicks',num(t.clicks)],['Impressions',num(t.impressions)],['Landing page views',num(t.lpv)]]
+  $('mini').innerHTML=[['Spend',usd(t.spend)],['Impressions',num(t.impressions)],['Link clicks',num(t.clicks)],['Landing page views',num(t.lpv)],['Cost per click',usd(t.cpc)],['Click-through rate',t.ctr==null?'&mdash;':t.ctr+'%']]
     .map(([l,v])=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
   $('funnel').innerHTML=funnel(r.stages);
   renderCharts();
@@ -169,11 +170,11 @@ function render(){
   const multi=r.platforms.length>1;
   $('platH').classList.toggle('hidden',!multi);$('plat').classList.toggle('hidden',!multi);
   if(multi)$('plat').innerHTML='<table><tr><th>Platform</th>'+hdr+'</tr>'+r.platforms.map(p=>`<tr><td>${p.platform==='meta'?'Meta Ads':'Google Ads'}</td>${cells(p)}</tr>`).join('')+'</table>';
-  $('camps').innerHTML='<table><tr><th>Campaign</th>'+hdr+'</tr>'+(r.campaigns.map(c=>`<tr><td>${esc(c.campaign)}<span class="badge">${c.platform}</span></td>${cells(c)}</tr>`).join('')||'<tr><td colspan="10">No spend in this period.</td></tr>')+'</table>';
-  $('ads').innerHTML='<table><tr><th>Ad</th>'+hdr+'</tr>'+(r.ads.map(a=>`<tr><td>${esc(a.ad)}<small>${esc(a.adset)}</small></td>${cells(a)}</tr>`).join('')||'<tr><td colspan="10">No spend in this period.</td></tr>')+'</table>';
+  $('camps').innerHTML='<table><tr><th>Campaign</th>'+hdr+'</tr>'+(r.campaigns.map(c=>`<tr><td>${esc(c.campaign)}<span class="badge">${c.platform}</span></td>${cells(c)}</tr>`).join('')||'<tr><td colspan="9">No spend in this period.</td></tr>')+'</table>';
+  $('ads').innerHTML='<table><tr><th>Ad</th>'+hdr+'</tr>'+(r.ads.map(a=>`<tr><td>${esc(a.ad)}<small>${esc(a.adset)}</small></td>${cells(a)}</tr>`).join('')||'<tr><td colspan="9">No spend in this period.</td></tr>')+'</table>';
   const n=r.notes,block=e=>`<div class="date">${mdy(e.date)}${e.title?' &middot; '+esc(e.title):''}</div>`+e.sections.map(s=>`<h3>${esc(s.title)}</h3>`+s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')).join('');
   $('notes').innerHTML=n.latest?block(n.latest)+(n.archive.length?`<details><summary>Earlier notes (${n.archive.length})</summary>${n.archive.map(e=>`<div style="margin-top:14px">${block(e)}</div>`).join('')}</details>`:''):'<p>No notes yet.</p>';
-  $('foot').textContent=`Source: AdKit (${r.sources.map(s=>s==='meta'?'Meta Ads':'Google Ads').join(' and ')}). Updated ${new Date(r.updatedAt).toLocaleString()}${r.timeZone?` · days counted in ${r.timeZone}`:''}. Form leads are the Meta Lead event; Alpha, Beta, Charlie and Delta are the qualified lead, pricing qualified lead, application and funded events.`;
+  $('foot').textContent=`Source: AdKit (${r.sources.map(s=>s==='meta'?'Meta Ads':'Google Ads').join(' and ')}). Updated ${new Date(r.updatedAt).toLocaleString()}${r.timeZone?` · days counted in ${r.timeZone}`:''}. Qualified leads (Alpha) currently count the Meta Lead event. Beta, Charlie and Delta are the pricing qualified lead, application submitted and funded events.`;
 }
 
 function load(){

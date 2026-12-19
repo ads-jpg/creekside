@@ -7,27 +7,28 @@
         {
           "title": "Performance snapshot",
           "paragraphs": [
-            "Dec 11 to 17: Meta spent $1,113.31 and produced 13 form leads ($85.64 each) and 12 qualified leads (Alpha) at $92.78 each. The week before (Dec 4 to 10) spent $1,063.84 for 14 form leads ($75.99 each).",
-            "Alpha only started recording on Dec 8, so it is not compared with the prior week yet. Since Dec 8 there are 17 qualified leads at $105.28 each. No pricing qualified leads, applications or funded loans have been recorded."
+            "Qualified leads (Alpha) currently count the Meta Lead event. Dec 11 to 17: Meta spent $1,113.31 and produced 13 qualified leads at $85.64 each. The week before (Dec 4 to 10) spent $1,063.84 for 14 qualified leads at $75.99 each.",
+            "Since the campaigns started on Dec 1: $2,675.18 spent and 31 qualified leads at $86.30 each. No pricing qualified leads, applications or funded loans have been recorded."
           ]
         },
         {
           "title": "What's working / what's not",
           "paragraphs": [
-            "Working: the Ad Pages video produced 12 of the 17 qualified leads at $96.61 each on its total spend.",
-            "Not working: the Instant Quote video produced 3 qualified leads at $250.12 each, and the Instant Quote carousel produced none on $152.93. The Meet Steve video views campaign ($241.93) is for awareness and does not produce leads."
+            "Working: the three lead ads that are producing cost about the same, $74 to $77 per lead. The Ad Pages video produced 15 leads ($77.29 each), the Instant Quote video 10 ($75.04) and the Ad Pages carousel 5 ($74.13).",
+            "Not working: the Instant Quote carousel produced 1 lead for $152.93. The Meet Steve video views campaign ($241.93) is for awareness and does not produce leads."
           ]
         },
         {
           "title": "Next steps",
           "paragraphs": [
-            "Compare the Ad Pages and Instant Quote landing pages. The same video produced 12 qualified leads on one and 3 on the other, with 15 and 10 form leads."
+            "Decide whether to replace the Instant Quote carousel, since it is the only lead ad above $100 per lead."
           ]
         },
         {
           "title": "Client needs",
           "paragraphs": [
-            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and Alpha. These three events need to be sent from the CRM before they can show in this report."
+            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and the Alpha event. These three events need to be sent from the CRM before they can show in this report.",
+            "The Alpha event started on Dec 8, and it is not yet the same as the Lead event on this campaign: 17 against 22 since Dec 8. Alpha keeps counting the Lead event until the two line up."
           ]
         }
       ]

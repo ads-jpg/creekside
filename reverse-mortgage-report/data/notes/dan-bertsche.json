@@ -7,28 +7,29 @@
         {
           "title": "Performance snapshot",
           "paragraphs": [
-            "Dec 11 to 17: Meta spent $973.56 and produced 14 form leads ($69.54 each) and 11 qualified leads (Alpha) at $88.51 each. The week before (Dec 4 to 10) spent $1,117.60 for 11 form leads ($101.60 each).",
-            "Alpha only started recording on Dec 6, so it is not compared with the prior week yet. Since Dec 6 there are 21 qualified leads at $90.52 each. No pricing qualified leads, applications or funded loans have been recorded."
+            "Qualified leads (Alpha) currently count the Meta Lead event. Dec 11 to 17: Meta spent $973.56 and produced 14 qualified leads at $69.54 each. The week before (Dec 4 to 10) spent $1,117.60 for 11 qualified leads at $101.60 each.",
+            "Since the data starts on Oct 27: $6,128.61 spent and 82 qualified leads at $74.74 each. No pricing qualified leads, applications or funded loans have been recorded."
           ]
         },
         {
           "title": "What's working / what's not",
           "paragraphs": [
-            "Working: the 62+ carousel in the Leads 12/2 campaign produced 20 of the 21 qualified leads, at $77.22 each on its total spend.",
-            "Not working: the 55+ carousel produced 1 qualified lead for $375.63. The older Leads 10/26 campaign spent $3,776.81 for 59 form leads and no qualified leads. It optimizes for the form lead event, not Alpha."
+            "Working: the Mortgages/Home Equity carousel has the lowest cost at $61.11 per lead (45 leads on $2,750.17). The 62+ carousel in the Leads 12/2 campaign produced 20 leads at $77.22 each, and the centered landing page version produced 14 at $73.33.",
+            "Not working: the 55+ carousel produced 2 leads for $375.63 ($187.82 each). The awareness video ($401.45) is not meant to produce leads and has produced none. The Leads 10/26 campaign had no spend Dec 11 to 17."
           ]
         },
         {
           "title": "Next steps",
           "paragraphs": [
-            "Watch the retargeting campaign that launched Dec 16 ($30.42 so far, 1 form lead).",
-            "Decide whether to keep the older Leads 10/26 campaign running now that the Leads 12/2 campaign is optimizing for qualified leads."
+            "Watch the retargeting campaign that launched Dec 16 ($30.42 so far, 1 lead).",
+            "Decide whether to keep the 55+ carousel running at its current cost."
           ]
         },
         {
           "title": "Client needs",
           "paragraphs": [
-            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and Alpha. These three events need to be sent from the CRM before they can show in this report."
+            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and the Alpha event. These three events need to be sent from the CRM before they can show in this report.",
+            "The Alpha event started on Dec 6 and is nearly the same as the Lead event on the Leads 12/2 campaign (21 against 22). Alpha will switch to the Alpha event once it is tracking on every campaign."
           ]
         }
       ]

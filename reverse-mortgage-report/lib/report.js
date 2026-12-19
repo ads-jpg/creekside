@@ -46,18 +46,28 @@ function findClient(data, slug) {
 // A Meta row belongs to the client when its campaign or ad name starts with one of the
 // client's names (all the Meta ads run in one account). A Google row belongs to the
 // client whose Google account number it came from.
+// A stage can count another field for now (data/clients.json "source"): Alpha counts the Meta
+// Lead event until the Alpha event is tracking on every campaign. The raw value is kept.
+function withStageSources(data, row) {
+  const out = { ...row };
+  for (const s of data.config.stages) {
+    if (s.source) { out[`${s.key}Raw`] = row[s.key]; out[s.key] = row[s.source]; }
+  }
+  return out;
+}
+
 function rowsFor(data, client) {
   const out = [];
   const meta = data.platforms.meta;
   if (meta && client.meta && client.meta.accountId) {
     for (const r of meta.rows) {
       if (r.accountId !== client.meta.accountId) continue;
-      if (client.meta.match.some((m) => startsWith(r.campaign, m) || startsWith(r.ad, m))) out.push({ ...r, platform: 'meta' });
+      if (client.meta.match.some((m) => startsWith(r.campaign, m) || startsWith(r.ad, m))) out.push(withStageSources(data, { ...r, platform: 'meta' }));
     }
   }
   const google = data.platforms.google;
   if (google && client.google && client.google.accountId) {
-    for (const r of google.rows) if (r.accountId === client.google.accountId) out.push({ ...r, platform: 'google' });
+    for (const r of google.rows) if (r.accountId === client.google.accountId) out.push(withStageSources(data, { ...r, platform: 'google' }));
   }
   return out;
 }
@@ -131,8 +141,9 @@ function buildReport(data, slug, days) {
   const stages = data.config.stages.map((s, i) => {
     const allTime = sum(rows, s.key);
     const firstSeen = rows.filter((r) => r[s.key] > 0).map((r) => r.date).sort()[0] || null;
-    const start = (client.stageStart && client.stageStart[s.key]) || firstSeen;
-    const since = start && start > cur.start ? start : null;
+    // A stage that counts the Lead event has been recording since launch, so no start day is assumed.
+    const start = (client.stageStart && client.stageStart[s.key]) || (s.source ? null : firstSeen);
+    const since = start && start > dataStart && start > cur.start ? start : null;
     const spend = since ? r2(sum(curRows.filter((r) => r.date >= since), 'spend')) : t.spend;
     const comparable = Boolean(pt) && (!start || start <= prior.start);
     const prev = i === 0 ? null : data.config.stages[i - 1].key;
@@ -141,6 +152,7 @@ function buildReport(data, slug, days) {
       count: t[s.key],
       cost: div(spend, t[s.key]),
       trackedSince: since,
+      note: s.note || null,
       priorCount: comparable ? pt[s.key] : null,
       priorCost: comparable ? pt.cost[s.key] : null,
       comparable,
