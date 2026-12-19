@@ -15,8 +15,14 @@ Source for inclusions: "Creekside Marketing - Reverse Mortgage LO Services Agree
 | Strategy calls | None (extra calls $250/hr) | Monthly | Bi-weekly |
 | Initial term | 180 days | 90 days | 90 days |
 | Payment | Auto-billed on the 1st, card on file required | Net 30 | Net 30 |
+| **Recommended monthly ad spend (proposed, confirm)** | $1,500 minimum | $3,000 to $4,000 | $6,000 to $8,000 |
 
-Enterprise ($6,000/mo) also exists: Meta, Google, Microsoft (Bing) and ChatGPT Ads, weekly reporting and calls, plus email marketing. It is not planned here since it wasn't requested.
+Enterprise ($6,000/mo) is planned at the end of this document. It includes Meta, Google, Microsoft (Bing) and ChatGPT Ads, weekly reporting and weekly calls, plus email marketing campaigns, and a recommended ad spend of $10,000 or more (proposed, confirm).
+
+**About ad spend**
+- Ad spend is separate from the management fee. It is a pass-through collected in advance at the start of each billing cycle and paid straight into the ad platforms. Creekside keeps none of it, and campaigns pause if it is not funded.
+- The agreement does not set a minimum for any tier, so the figures above are proposals, not contract terms. Higher ad spend gives the platforms more data to learn from within the 30 to 60 day learning period, so very low budgets slow down optimization. Cost per result varies by market and creative, so set targets after Month 1.
+- Intro is limited to one state, so a $1,500 minimum keeps one state from being starved of data.
 
 **Rules that shape every plan**
 - All ads, landing pages and creative need written client approval, and NMLS and TCPA consent language, before going live.
@@ -49,7 +55,7 @@ Eligibility for all: 62+, primary residence, enough equity, borrower keeps payin
 **Phase 1 (Days 1-30): Build and launch**
 - Client designates the one targeting state during onboarding.
 - Build the landing page with one call to action: book a consultation. Required NMLS and consent language included, then client approval.
-- Set up the done-for-you CRM: lead capture, consent records, follow-up workflows, appointment calendar. If the CRM is GoHighLevel, the 12 "Reverse" workflows in the build skill cover this.
+- Set up the done-for-you CRM (GoHighLevel): lead capture, consent records, follow-up workflows, appointment calendar, using the 12 "Reverse" workflows from the build.
 - Conversion tracking: form submits, calls, booked appointments.
 - Launch Meta lead campaign (Special Ad Category) with 4 to 6 static creatives testing two angles: monthly income (Tenure) and safety net (Line of Credit).
 - Add Lump Sum (pay off your mortgage) as a third static test only if the client wants mortgage-holder leads.
@@ -127,9 +133,46 @@ Eligibility for all: 62+, primary residence, enough equity, borrower keeps payin
 
 ---
 
+---
+
+# ENTERPRISE PLAN: $6,000/month (no client yet)
+
+**Overview:** Everything in Growth, plus Microsoft (Bing) Ads, ChatGPT Ads and email marketing, with weekly strategy calls. The goal is full coverage of how homeowners 62+ look for answers: social, search, Bing (which skews older), AI answers, and their own inbox. Recommended ad spend is $10,000 or more per month (proposed, confirm), spread across four platforms, so there has to be enough budget for each to learn.
+
+**What is included (from the agreement):** Meta, Google, Microsoft and ChatGPT Ads. CRM integration with the client's CRM. Landing page on the client's domain. Static and video creative. Weekly reporting and weekly strategy calls. Email marketing campaigns.
+
+**Suggested ad spend split (adjust after Month 1):** Meta 40%, Google 35%, Microsoft 15%, ChatGPT 10% (a test budget). Email marketing has no ad spend.
+
+**Phase 1 (Days 1-30): Build the foundation and gather data**
+- CRM integration, tracking and consent records live in week 1. Tracking covers all four platforms so leads can be traced to source.
+- Landing page on the client's domain, with the payout angles as sections.
+- Meta (Special Ad Category) with static and video creative across the payout angles.
+- Google Search by payout angle plus branded, with strict negatives.
+- Microsoft Ads: import the strongest Google campaigns, adjusted for the Bing audience. Bing is a smaller but older audience, so it tends to suit reverse mortgage.
+- ChatGPT Ads: launch a small, tightly scoped test. Confirm the platform's availability and its policies for financial services ads first, since it is new.
+- Email marketing: build a welcome sequence and a nurture sequence for leads not ready to book, from compliance-approved copy (the 12 "Reverse" workflows can feed this if the CRM is GoHighLevel).
+
+**Phase 2 (Days 31-60): Optimize and add depth**
+- Weekly calls and reports drive changes: search terms, bids, budget shifts between platforms based on cost per booked consultation, not cost per lead.
+- Compare platform quality using CRM feedback: which source produces appointments, not just forms.
+- Expand winning payout angles to more ad sets and keyword themes (Term, Modified Tenure, Modified Term).
+- Add retargeting on Meta, and Google or Microsoft where compliance allows.
+- Email: launch a monthly newsletter, send nurture emails to leads and past inquiries, and track replies and bookings.
+- Offline conversion imports tested on Google and Microsoft.
+
+**Phase 3 (Days 61-90): Scale and consolidate**
+- Move budget to the platforms and angles with the lowest cost per booked consultation. Cut or shrink what misses benchmarks, including ChatGPT Ads if the test is not producing qualified leads.
+- Optimize on booked consultations on all platforms that support it.
+- Review email results: nurture to booked consultation conversion, list growth and unsubscribes.
+- 90-day review: cost per lead, cost per booked consultation, funded loans by platform where the client can share them. Decide on renewal and on geography expansion.
+
+**Expected outcome:** A multi-channel funnel where each platform is judged on booked consultations, with email recovering leads that were not ready on first contact.
+
+---
+
 ## Open questions
 
-1. What monthly ad spend does each client plan to run? It is separate from the fee and sets what is realistic.
-2. Targets for cost per lead and cost per booked consultation should be set after Month 1, not now.
-3. Does the Intro plan's done-for-you CRM mean GoHighLevel? The 12-workflow reverse mortgage build assumes it.
-4. Should Enterprise get its own plan?
+1. Confirm the proposed ad spend figures. The agreement sets no minimum, so these are suggestions.
+2. Set cost per lead and cost per booked consultation targets after Month 1, not now.
+3. Confirm ChatGPT Ads is available and allowed for financial services before the first Enterprise client signs.
+4. Does Enterprise email marketing need compliance pre-approved copy templates? If so, build them once and reuse them.
