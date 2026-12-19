@@ -56,7 +56,7 @@ BOXES_URL = f"{SITE}/collections/snack-boxes"
 HORMBLES_URL = P["bars"][3]
 HB_CROP = 17  # % of width trimmed from the banner's blank top
 
-TILE_H = 190  # equal-height tiles
+TILE_H = 160  # equal-height tiles
 T = 'cellpadding="0" cellspacing="0" border="0" role="presentation"'
 
 
@@ -177,7 +177,7 @@ def tiles(items, bg="#FFFFFF", pad="6px 32px 36px"):
     for color, title, body, icon in items:
         cells += (f'<td class="stack" valign="top" width="{100//len(items)}%" style="padding:6px;">'
                   f'<table width="100%" {T} style="border-collapse:separate;"><tr><td class="tile" align="center" valign="middle" style="background:{color};border-radius:20px;padding:24px 14px;height:{TILE_H - 48}px;">'
-                  f'{text(icon, 30, "#FFFFFF", mb=6, lh=34, scale=False)}{text(title, 20, "#FFFFFF", 700, mb=6, lh=25, extra="font-family:" + HFONT + ";", glue=False, scale=False)}{text(body, 14, "#FFFFFF", 500, lh=20)}</td></tr></table></td>')
+                  f'{text(title, 20, "#FFFFFF", 700, mb=6, lh=25, extra="font-family:" + HFONT + ";", glue=False, scale=False)}{text(body, 14, "#FFFFFF", 500, lh=20)}</td></tr></table></td>')
     return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
 
 
