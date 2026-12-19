@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reverse mortgage reports</title>
 <style>
 body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:#18202B;background:#FAF6F1}
@@ -11,5 +11,5 @@ a.c:hover{border-color:#183D6B}
 </style></head><body><main>
 <div class="eyebrow">Creekside Marketing</div><h1>Reverse mortgage reports</h1><div id="list">Loading&hellip;</div>
 <script>
-fetch('/api/clients').then(r=>r.json()).then(j=>{document.getElementById('list').innerHTML=j.clients.map(c=>`<a class="c" href="/c/${c.slug}">${c.name}</a>`).join('')});
+fetch('/api/clients').then(r=>r.json()).then(j=>{document.getElementById('list').innerHTML=j.clients.map(c=>`<a class="c" href="/c/${c.key}">${c.name}</a>`).join('')});
 </script></main></body></html>

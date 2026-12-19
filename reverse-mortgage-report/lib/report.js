@@ -43,6 +43,12 @@ function findClient(data, slug) {
   return data.config.clients.find((c) => c.slug === slug) || null;
 }
 
+// A client's page is reached by its link key (data/clients.json "key"), which carries a random
+// code so one client cannot guess another's link. A client without a key uses its slug.
+function findClientByKey(data, key) {
+  return data.config.clients.find((c) => (c.key || c.slug) === key) || null;
+}
+
 // A Meta row belongs to the client when its campaign or ad name starts with one of the
 // client's names (all the Meta ads run in one account). A Google row belongs to the
 // client whose Google account number it came from.
@@ -199,4 +205,4 @@ function loadNotes(dir, slug) {
   return { latest: entries[0] || null, archive: entries.slice(1) };
 }
 
-module.exports = { WINDOWS, loadData, findClient, rowsFor, unassignedRows, buildReport, totals, addDays };
+module.exports = { WINDOWS, loadData, findClient, findClientByKey, rowsFor, unassignedRows, buildReport, totals, addDays };

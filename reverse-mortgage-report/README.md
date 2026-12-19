@@ -1,6 +1,6 @@
 # Reverse mortgage reports
 
-A live dashboard for each Creekside reverse mortgage client (Dan Bertsche, Steve Elmer). Each page has a **7 / 30 / 90 day** switch and shows the four funnel stages with the cost of each, compared with the period before:
+A live dashboard for each Creekside reverse mortgage client (Dan Bertsche, Steve Elmer), each at its own private link (see Client links and passwords). Each page has a **7 / 30 / 90 day** switch and shows the four funnel stages with the cost of each, compared with the period before:
 
 | Stage | Meaning | AdKit event key |
 |---|---|---|
@@ -37,13 +37,26 @@ For a stage that has its own events (Beta, Charlie, Delta, or Alpha once switche
 ## Deploy on Railway
 
 1. **New Project → Deploy from GitHub repo** → `ads-jpg/creekside`.
-2. In **Settings → Source**, set **Root Directory** to `reverse-mortgage-report`.
-3. In **Variables**, add:
-   - `REPORT_PASSWORD`: the admin password. It opens every client page and the client list at `/`.
-   - `REPORT_PASSWORD_DAN_BERTSCHE`, `REPORT_PASSWORD_STEVE_ELMER` (one per client, optional): a password that opens only that client's page, so you can send each client their own link and password. Any username works.
-4. **Settings → Networking → Generate Domain**.
+2. In **Settings → Source**, set **Root Directory** to `reverse-mortgage-report` (and the branch, until the code is merged to `main`).
+3. **Settings → Networking → Generate Domain.** No variables are needed.
 
-Client pages are at `/c/dan-bertsche` and `/c/steve-elmer`. Opening a page with no password set is allowed, so set the variables before sharing links. `/healthz` is open and shows the date range of the saved data.
+`railway.json` sets the start command and the `/healthz` health check. Railway sets `PORT` itself.
+
+## Client links and passwords
+
+Like the other Creekside reports, the pages need no password. To keep one client from guessing another's page, each link carries a random code (`key` in `data/clients.json`):
+
+- Dan Bertsche: `/c/dan-bertsche-8cn23k`
+- Steve Elmer: `/c/steve-elmer-admf3q`
+
+The name alone (`/c/dan-bertsche`) does not open a page, the client list at `/` is not shown, and every page is marked `noindex` so search engines skip it. To retire a link, change the `key` and redeploy. Notes files and password variables still use the client's `slug`.
+
+Passwords are optional:
+
+- `REPORT_PASSWORD`: the admin password. It opens every page and the client list at `/`. **If it is set, client pages ask for a password too**, so a client needs their own, below.
+- `REPORT_PASSWORD_DAN_BERTSCHE`, `REPORT_PASSWORD_STEVE_ELMER`: opens only that client's page. Any username works.
+
+`/healthz` is always open. It shows the date range of the saved data and no client names.
 
 ## Updating the data
 

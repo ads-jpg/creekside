@@ -4,7 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { loadData, buildReport, findClient, WINDOWS } = require('./lib/report');
+const { loadData, buildReport, findClientByKey, WINDOWS } = require('./lib/report');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const port = Number(process.env.PORT) || 3000;
@@ -22,10 +22,6 @@ function matches(header, password) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-function anyClientPassword(data) {
-  return data.config.clients.some((c) => clientPassword(c.slug));
-}
-
 // A client page is open only when neither the admin password nor that client's password is set.
 function canViewClient(req, data, slug) {
   const header = req.headers.authorization || '';
@@ -34,14 +30,14 @@ function canViewClient(req, data, slug) {
   return matches(header, adminPassword) || matches(header, cp);
 }
 
-// The client list is open only when no password at all is set.
-function canViewIndex(req, data) {
-  if (!adminPassword) return !anyClientPassword(data);
-  return matches(req.headers.authorization || '', adminPassword);
+// The client list needs the admin password. With no admin password it is not shown at all,
+// so a client can only reach the page whose link they were sent.
+function canViewIndex(req) {
+  return Boolean(adminPassword) && matches(req.headers.authorization || '', adminPassword);
 }
 
 function send(res, status, body, type = 'application/json') {
-  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' });
   res.end(type === 'application/json' ? JSON.stringify(body) : body);
 }
 
@@ -64,27 +60,23 @@ const server = http.createServer((req, res) => {
       return send(res, 200, { ok: true, clients: data.config.clients.length, sources: ranges });
     }
 
-    if (url.pathname === '/') {
-      if (!canViewIndex(req, data)) return deny(res, 'Reverse mortgage reports');
-      return send(res, 200, listHtml, 'text/html; charset=utf-8');
-    }
-
-    if (url.pathname === '/api/clients') {
-      if (!canViewIndex(req, data)) return deny(res, 'Reverse mortgage reports');
-      return send(res, 200, { clients: data.config.clients.map((c) => ({ slug: c.slug, name: c.name })) });
+    if (url.pathname === '/' || url.pathname === '/api/clients') {
+      if (!adminPassword) return send(res, 404, 'Not found', 'text/plain');
+      if (!canViewIndex(req)) return deny(res, 'Reverse mortgage reports');
+      if (url.pathname === '/') return send(res, 200, listHtml, 'text/html; charset=utf-8');
+      return send(res, 200, { clients: data.config.clients.map((c) => ({ key: c.key || c.slug, name: c.name })) });
     }
 
     const page = url.pathname.match(/^\/c\/([a-z0-9-]+)\/?$/);
     if (page) {
-      const client = findClient(data, page[1]);
+      const client = findClientByKey(data, page[1]);
       if (!client) return send(res, 404, 'Not found', 'text/plain');
       if (!canViewClient(req, data, client.slug)) return deny(res, `${client.name} report`);
       return send(res, 200, dashboardHtml, 'text/html; charset=utf-8');
     }
 
     if (url.pathname === '/api/report') {
-      const slug = url.searchParams.get('client') || '';
-      const client = findClient(data, slug);
+      const client = findClientByKey(data, url.searchParams.get('client') || '');
       if (!client) return send(res, 404, { error: 'Unknown client' });
       if (!canViewClient(req, data, client.slug)) return deny(res, `${client.name} report`);
       const days = Number(url.searchParams.get('days') || 7);
