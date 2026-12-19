@@ -274,7 +274,7 @@ EMAILS = [
         preview="Take 10% off the Holiday Celebration Box with code HOLIDAYSNACKS.",
         body=(announcement("🎁 10% off the Holiday Celebration Box with code HOLIDAYSNACKS") + header()
               + hero("#FF003C", "The Sweetest Gift", "Joyful, premium snacks from emerging brands. Now 10% off with code HOLIDAYSNACKS.",
-                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], "Shop the Holiday Box", eyebrow="Holiday gifting", inset=60)
+                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], "Shop the Holiday Box", eyebrow="Holiday gifting", inset=96)
               + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], "#FF003C")
               + section_title("Celebrate Your People", "The Celebration Box turns everyday moments into ones your team will remember.", pad="36px 40px 14px")
               + tiles([("#FF8075", "Team Wins", "Close the year on a high note", "🏆"), ("#19AC80", "Thank-Yous", "Personal, thoughtful, never generic", "💌"), ("#FCC103", "Holiday Parties", "A box everyone digs into", "🎉")])
@@ -291,7 +291,7 @@ EMAILS = [
         preview="Check off the whole list. HOLIDAYSNACKS takes 10% off the Holiday Celebration Box.",
         body=(announcement("⏰ Still gifting? 10% off with code HOLIDAYSNACKS") + header()
               + hero("#FF003C", "Still Need a Gift?", "One box checks off the whole list. Take 10% off the Holiday Celebration Box.",
-                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], f"Get Yours for {off10(HOL[1])}", inset=60)
+                     cdn("Holiday_2.png") + HV, HOL[0], HOL[3], f"Get Yours for {off10(HOL[1])}", inset=96)
               + code_card("HOLIDAYSNACKS", HOL[0], HOL[1], HOL[3], GREEN)
               + section_title("Who's Getting One?", pad="36px 40px 14px")
               + tiles([("#19AC80", "The Team", "Holiday cheer for every desk", "💼"), ("#FF8075", "Your Clients", "A thank-you they'll actually eat", "🤝"), ("#33D794", "The Neighbors", "Way better than a candle", "🏡")])
@@ -304,7 +304,7 @@ EMAILS = [
         preview="The Family Care Package is 10% off with code FAMILYSNACKS.",
         body=(announcement("🏠 10% off the Family Care Package with code FAMILYSNACKS") + header()
               + hero("#76D5A9", "Snacks the Whole Family Loves", "A curated mix of high-quality snacks both kids and adults love. Now 10% off with code FAMILYSNACKS.",
-                     cdn("FamilyBox.png"), FAM[0], FAM[3], "Shop the Family Box", GREEN, LIME, "#FFFFFF", eyebrow="Family Flavors", inset=60, heading_color="#FFFFFF")
+                     cdn("FamilyBox.png"), FAM[0], FAM[3], "Shop the Family Box", GREEN, LIME, "#FFFFFF", eyebrow="Family Flavors", inset=96, heading_color="#FFFFFF")
               + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
               + section_title("Made for Life at Home", pad="36px 40px 14px")
               + tiles([("#33D794", "Winter Break", "Fuel for the kids at home", "❄️"), ("#FCC103", "Movie Nights", "Snacks for the couch crew", "🍿"), ("#FF8075", "Holiday Visits", "Bring a box, be the favorite", "🎁")])
@@ -321,7 +321,7 @@ EMAILS = [
         preview="Family Care Package, 10% off with FAMILYSNACKS. For loved ones near and far.",
         body=(announcement("💚 10% off the Family Care Package with code FAMILYSNACKS") + header()
               + hero("#76D5A9", "Send Some Love Home", "Show the people you miss that you're thinking of them. Delivered to their door, 10% off.",
-                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=60)
+                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=96)
               + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
               + section_title("Who's on Your List?", pad="36px 40px 14px")
               + tiles([("#19AC80", "College Kids", "Finals-week fuel from home", "🎓"), ("#FF8075", "Grandparents", "A sweet doorstep surprise", "💛"), ("#FCC103", "Remote Teams", "Care that reaches every home", "💻")])
