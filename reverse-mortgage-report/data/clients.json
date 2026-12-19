@@ -1,0 +1,22 @@
+{
+  "stages": [
+    { "key": "alpha", "code": "Alpha", "label": "Qualified leads" },
+    { "key": "beta", "code": "Beta", "label": "Pricing qualified leads" },
+    { "key": "charlie", "code": "Charlie", "label": "Application submitted" },
+    { "key": "delta", "code": "Delta", "label": "Funded" }
+  ],
+  "clients": [
+    {
+      "slug": "dan-bertsche",
+      "name": "Dan Bertsche",
+      "meta": { "accountId": "act_7299251770190072", "match": ["Dan Bertsche"] },
+      "google": { "accountId": null }
+    },
+    {
+      "slug": "steve-elmer",
+      "name": "Steve Elmer",
+      "meta": { "accountId": "act_7299251770190072", "match": ["Steve Elmer", "Steve Tipping Point"] },
+      "google": { "accountId": null }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "reverse-mortgage-report",
+  "version": "1.0.0",
+  "description": "Live funnel dashboard (qualified leads, pricing qualified leads, applications, funded) for the Creekside reverse mortgage clients.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.js"
+  }
+}

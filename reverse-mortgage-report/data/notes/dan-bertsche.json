@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "title": "Dec 11 to Dec 17",
+      "sections": [
+        {
+          "title": "Performance snapshot",
+          "paragraphs": [
+            "Dec 11 to 17: Meta spent $973.56 and produced 14 form leads ($69.54 each) and 11 qualified leads (Alpha) at $88.51 each. The week before (Dec 4 to 10) spent $1,117.60 for 11 form leads ($101.60 each).",
+            "Alpha only started recording on Dec 6, so it is not compared with the prior week yet. Since Dec 6 there are 21 qualified leads at $90.52 each. No pricing qualified leads, applications or funded loans have been recorded."
+          ]
+        },
+        {
+          "title": "What's working / what's not",
+          "paragraphs": [
+            "Working: the 62+ carousel in the Leads 12/2 campaign produced 20 of the 21 qualified leads, at $77.22 each on its total spend.",
+            "Not working: the 55+ carousel produced 1 qualified lead for $375.63. The older Leads 10/26 campaign spent $3,776.81 for 59 form leads and no qualified leads. It optimizes for the form lead event, not Alpha."
+          ]
+        },
+        {
+          "title": "Next steps",
+          "paragraphs": [
+            "Watch the retargeting campaign that launched Dec 16 ($30.42 so far, 1 form lead).",
+            "Decide whether to keep the older Leads 10/26 campaign running now that the Leads 12/2 campaign is optimizing for qualified leads."
+          ]
+        },
+        {
+          "title": "Client needs",
+          "paragraphs": [
+            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and Alpha. These three events need to be sent from the CRM before they can show in this report."
+          ]
+        }
+      ]
+    }
+  ]
+}
