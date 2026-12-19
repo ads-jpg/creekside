@@ -132,11 +132,11 @@ def header():
               f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
 
 
-def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0, heading_color=None):
+def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0, heading_color=None, sub_color=None):
     top = ""
     if eyebrow:
         top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
-    return (tr(top + heading(title, 52, heading_color or title_color, mb=14, cls="h1") + text(sub, 18, title_color, 500, lh=27), bg, "44px 40px 6px")
+    return (tr(top + heading(title, 52, heading_color or title_color, mb=14, cls="h1") + text(sub, 18, sub_color or title_color, 500, lh=27), bg, "44px 40px 6px")
             + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href), bg, f"0 {inset}px" if inset else "0", cls="px" if inset else "")
             + tr(button(cta, href, cta_bg, cta_fg), bg, "28px 40px 40px"))
 
@@ -321,7 +321,7 @@ EMAILS = [
         preview="Family Care Package, 10% off with FAMILYSNACKS. For loved ones near and far.",
         body=(announcement("💚 10% off the Family Care Package with code FAMILYSNACKS") + header()
               + hero("#76D5A9", "Send Some Love Home", "Show the people you miss that you're thinking of them. Delivered to their door, 10% off.",
-                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=96, heading_color="#FFFFFF")
+                     cdn("FamilyBox.png"), FAM[0], FAM[3], f"Send One for {off10(FAM[1])}", GREEN, inset=96, heading_color="#FFFFFF", sub_color="#FFFFFF")
               + code_card("FAMILYSNACKS", FAM[0], FAM[1], FAM[3], GREEN)
               + section_title("Who's on Your List?", pad="36px 40px 14px")
               + tiles([("#19AC80", "College Kids", "Finals-week fuel from home", "🎓"), ("#FF8075", "Grandparents", "A sweet doorstep surprise", "💛"), ("#FCC103", "Remote Teams", "Care that reaches every home", "💻")])
