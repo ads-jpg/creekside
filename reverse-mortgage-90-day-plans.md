@@ -1,241 +1,168 @@
-# Reverse Mortgage Plan Options and 90-Day Plans
+# Reverse Mortgage Payout Plans: 90-Day Google Ads Plans
 
-Prepared for Creekside Marketing Pros. Each 90-day plan is a marketing and lead follow-up plan built around one plan option, meant to be adapted per loan officer client.
+Draft for Creekside Marketing Pros. One 90-day plan per HECM payout plan, in the same phase format as the RIS and Vida plans. Payout plan details come from general HECM knowledge, so verify against current HUD/FHA rules and the client's lender. Budgets and CPA targets are placeholders to set per client. All copy needs the loan officer's NMLS and compliance review. No guarantees and no pressure language aimed at seniors.
 
-Verify rates, limits and rules against current HUD/FHA guidance and the client's lender before publishing any copy. Client-facing copy needs the loan officer's NMLS and compliance review. No guarantees, no "free money" claims, no urgency pressure aimed at seniors.
+## The six payout plans
 
-## Part 1: The plan options
+| # | Plan | How the borrower receives funds | Best for |
+|---|------|--------------------------------|----------|
+| 1 | Tenure | Equal monthly payments for as long as they live in the home as their primary residence | Permanent monthly income |
+| 2 | Term | Equal monthly payments for a fixed number of months, larger payment, ends sooner | Bridging to Social Security or pension start |
+| 3 | Line of Credit | Draw as needed; unused balance can grow over time | A safety net for healthcare, emergencies, longevity |
+| 4 | Modified Tenure | Line of credit plus smaller monthly payments for life | Income now and a reserve |
+| 5 | Modified Term | Line of credit plus monthly payments for a fixed term | A short-term boost and a reserve |
+| 6 | Lump Sum (fixed rate) | One disbursement at closing | Paying off an existing mortgage or one large need |
 
-### A. HECM payout plans (FHA-insured, how the borrower receives funds)
+Eligibility for all: age 62+, primary residence, enough equity, borrower keeps paying taxes, insurance and upkeep, HUD-approved counseling required.
 
-| # | Plan | How it pays | Best for |
-|---|------|-------------|----------|
-| 1 | Tenure | Equal monthly payments for as long as the borrower lives in the home as their primary residence | Retirees wanting permanent monthly income |
-| 2 | Term | Equal monthly payments for a fixed number of months chosen up front (larger payment, ends sooner) | Bridging income to Social Security, pension or other income start dates |
-| 3 | Line of Credit | Draw as needed; unused balance can grow over time | Safety net for healthcare, emergencies, longevity |
-| 4 | Modified Tenure | Line of credit plus smaller monthly tenure payments | Income now plus a reserve |
-| 5 | Modified Term | Line of credit plus monthly payments for a fixed term | Short-term income boost plus a reserve |
-| 6 | Lump Sum (fixed rate) | One single disbursement at closing | Paying off an existing mortgage, or one big need |
+## Setup shared by every plan
 
-### B. Loan program options (which product the client uses)
-
-| # | Program | Summary | Best for |
-|---|---------|---------|----------|
-| 7 | HECM for Purchase | Buy a new primary home with a reverse mortgage plus a down payment, no monthly mortgage payment afterward | Downsizers and people relocating near family |
-| 8 | Proprietary (jumbo) reverse mortgage | Private-lender product for higher-value homes; can exceed the FHA limit | Owners of higher-value homes |
-
-Single-purpose reverse mortgages (offered by some state or local agencies and nonprofits) are a third option, but they are small and local, so they are not given a full plan here.
-
-Basic eligibility to confirm in intake for all of these: age 62 or older, primary residence, significant equity, borrower keeps paying taxes, insurance and upkeep, and HUD-approved counseling is required for HECMs.
-
-## Part 2: 90-day plans
-
-Common setup for every plan (complete in the first week of Days 1-30):
-- Landing page and form for that plan, one clear call to action (book a consultation)
-- Tracking: form submissions, booked appointments, show rate, proposals sent, funded loans
-- Lead follow-up workflow live in Draft, then published after the client's sign-off
-- Compliance sign-off on every ad and email (NMLS, Equal Housing Opportunity)
+- Conversion tracking: calls from ads, calls from the site, consultation forms, click-to-call, through Tag Manager, Google Ads, GA4, Enhanced Conversions and call tracking.
+- CRM integration so leads push into the client's CRM, with stages mapped for offline conversion tracking.
+- One landing page per plan with a single call to action: book a consultation.
+- Follow-up workflow built in Draft and published only after client sign-off.
+- Compliance approval before any ad goes live.
+- Success metrics for every plan: cost per booked consultation, cost per qualified lead, show rate, funded loans.
 
 ---
 
-### Plan 1: Tenure (monthly income for life)
+## Plan 1: Tenure
 
-**Audience:** Retirees 65+ who worry about a monthly budget gap.
-**Core message:** Steady monthly income without a monthly mortgage payment.
+**Overview:** Generate a steady flow of consultations from retirees 62+ looking for monthly income without a monthly mortgage payment.
 
-**Days 1-30: Build and launch**
-- Landing page with a simple monthly-income explainer and a "see what your monthly amount could be" form
-- Google Search campaign: "reverse mortgage monthly income", "supplement retirement income"
-- Facebook/Meta ads to homeowners 62+, using a short explainer video
-- Three-email welcome sequence: what tenure means, keeping taxes and insurance current, what heirs should know
+**Phase 1 (Days 1-30): Build the foundation and gather data**
+- Google Search: monthly income campaign ("reverse mortgage monthly income", "supplement retirement income"), plus a branded campaign.
+- Demand Gen: homeowners 62+, retirement and Social Security interest audiences, custom intent.
+- Landing page A/B test: "see what your monthly amount could be" vs. "retire without a mortgage payment".
+- Tracking and CRM setup finished in week 1.
+- Objective: data collection on keywords, audiences and creative.
 
-**Days 31-60: Optimize and add proof**
-- Review search terms and add negatives; test two headlines
-- Publish a short guide: "5 questions to ask before choosing monthly payments"
-- Host one live or recorded Q&A with family members invited
-- Start retargeting site visitors with the guide
+**Phase 2 (Days 31-60): Optimize on real data**
+- Pause weak keywords, add negatives, raise bids on converting terms.
+- Shift Demand Gen budget to winning audiences, replace weak creative.
+- Add retargeting for site visitors with a "5 questions to ask" guide.
+- Map CRM stages, match GCLIDs to leads, test offline conversion imports.
 
-**Days 61-90: Scale what works**
-- Shift budget to the best campaign
-- Add testimonials (with compliance approval)
-- Launch referral outreach to local CPAs, financial advisors and estate attorneys
-- 90-day review: cost per booked consultation, show rate, funded loans
+**Phase 3 (Days 61-90): Scale winners**
+- Move budget to top campaigns, keywords and audiences; cut what misses benchmarks.
+- Switch bidding toward qualified leads and booked consultations through offline conversions.
+- Add geo expansion only where cost per booked consultation is on target.
 
-**Target metrics:** consultation show rate 60%+, a defined cost per booked call agreed with the client.
-
----
-
-### Plan 2: Term (fixed-period income)
-
-**Audience:** Homeowners 62-70 who retire before Social Security or pension income begins.
-**Core message:** A bridge for the years between retirement and full income.
-
-**Days 1-30**
-- Landing page: "Bridge the gap to Social Security"
-- Search ads on retirement-gap terms; Meta ads to ages 62-68
-- Email sequence: the bridge idea, how the fixed term is chosen, taxes and insurance reminder
-
-**Days 31-60**
-- Build a simple interactive comparison: Term vs. Tenure (educational only)
-- Partner outreach to financial planners who work with early retirees
-- A/B test headlines on "bridge" vs. "gap"
-
-**Days 61-90**
-- Retarget engaged visitors with the comparison tool
-- Case-study style content (no real client without written consent)
-- 90-day review; expand to the best-performing audience
+**Expected outcome:** Optimization shifts from form fills to booked consultations, with a repeatable monthly-income funnel.
 
 ---
 
-### Plan 3: Line of Credit (safety net)
+## Plan 2: Term
 
-**Audience:** Planners and cautious retirees 62+, often with a paid-off or low-balance home.
-**Core message:** A reserve you can use only if you need it.
+**Overview:** Reach early retirees whose income will start later, with a fixed-period income message.
 
-**Days 1-30**
-- Landing page: "A safety net for the unexpected"
-- Content: healthcare costs, home repairs, market downturns as reasons for a reserve
-- Search campaign on "reverse mortgage line of credit"; Meta campaign to 62+ homeowners
-- Email sequence: how the line works, how unused credit can grow, what stays your responsibility
+**Phase 1 (Days 1-30)**
+- Search on bridge-income terms ("income until Social Security", "early retirement income gap"), plus branded.
+- Demand Gen aimed at ages 62-68 and pre-retirement interests.
+- Test "bridge the gap" vs. "higher monthly payment for a set period" on landing pages.
+- Tracking and CRM live; collect data.
 
-**Days 31-60**
-- Publish "Line of Credit explained" video and guide
-- Reach out to elder-law attorneys and financial advisors
-- Start a nurture email every two weeks for leads not ready yet
+**Phase 2 (Days 31-60)**
+- Trim keywords, add negatives, expand converting themes.
+- Retarget visitors with a simple Term vs. Tenure explainer.
+- Prepare CRM stage mapping and GCLID matching.
 
-**Days 61-90**
-- Retarget guide downloaders with a consultation offer
-- Run a Q&A webinar for adult children
-- 90-day review and budget reallocation
-
-This is usually the longest consideration cycle, so expect more leads to land in nurture.
+**Phase 3 (Days 61-90)**
+- Scale the best audience and keyword themes.
+- Move to optimizing for booked consultations.
+- Cross-promote this plan to Tenure leads who want a higher payment for a shorter period.
 
 ---
 
-### Plan 4: Modified Tenure (income plus reserve)
+## Plan 3: Line of Credit
 
-**Audience:** Retirees who want monthly help and a cushion.
-**Core message:** Monthly income today, a reserve for tomorrow.
+**Overview:** Capture cautious planners who want a reserve, a longer research cycle that needs patient retargeting.
 
-**Days 1-30**
-- Landing page with a side-by-side "income and reserve" visual
-- Ads on both income and safety-net angles; compare performance
-- Email sequence covering both pieces
+**Phase 1 (Days 1-30)**
+- Search on "reverse mortgage line of credit", "home equity safety net in retirement", plus branded.
+- Demand Gen with healthcare cost, longevity and emergency fund interest audiences.
+- YouTube: short educational video explaining how the line works (compliance-approved).
+- Tracking and CRM live.
 
-**Days 31-60**
-- Keep the angle that wins on cost per booked call
-- Publish a one-page "choose your mix" explainer
-- Referral outreach to advisors
+**Phase 2 (Days 31-60)**
+- Optimize on search terms and audiences.
+- Build a retargeting layer on Display and YouTube for people who read or watched but did not book.
+- Add a lead magnet (guide) campaign to feed email nurture, since this audience decides slowly.
+- Begin offline conversion mapping.
 
-**Days 61-90**
-- Retargeting and testimonials
-- Re-engage cold leads from Plans 1 and 3 with this hybrid option
-- 90-day review
-
----
-
-### Plan 5: Modified Term (shorter income plus reserve)
-
-**Audience:** Early retirees wanting a temporary boost and a reserve.
-**Core message:** Extra income for a set period, with a reserve kept in place.
-
-**Days 1-30**
-- Landing page and search campaign targeted at early-retirement terms
-- Email sequence on how the fixed term and reserve work together
-
-**Days 31-60**
-- Content: "Planning the first 5 years of retirement"
-- Outreach to planners and CPAs
-- Test short-form video ads
-
-**Days 61-90**
-- Retarget engaged visitors
-- Fold in leads from Plan 2 who want a reserve too
-- 90-day review
+**Phase 3 (Days 61-90)**
+- Scale retargeting and the best prospecting audiences.
+- Optimize toward qualified leads and booked consultations.
+- Review lead-to-consultation rate for nurture leads and adjust follow-up timing.
 
 ---
 
-### Plan 6: Lump Sum (fixed rate)
+## Plan 4: Modified Tenure
 
-**Audience:** Homeowners with an existing mortgage balance, or one large expense.
-**Core message:** Eliminate the monthly mortgage payment now.
+**Overview:** Appeal to retirees who want income now and a reserve later.
 
-**Days 1-30**
-- Landing page: "Eliminate your monthly mortgage payment"
-- Search ads on "pay off mortgage in retirement"; Meta to 62+ homeowners with mortgages
-- Email sequence: payoff process, remaining responsibilities (taxes, insurance, upkeep), what heirs should know
-- Prepare a simple payoff scenario worksheet for consultations
+**Phase 1 (Days 1-30)**
+- Search on "monthly income and line of credit", "reverse mortgage with reserve", plus branded.
+- Demand Gen audiences overlapping Plans 1 and 3.
+- Landing page A/B test: income-first vs. safety-first headline.
+- Tracking and CRM live.
 
-**Days 31-60**
-- Outreach to refinance-minded past clients and local real estate agents
-- Content: "What happens to the existing mortgage"
-- Test messaging on monthly cash-flow savings (no promised amounts)
+**Phase 2 (Days 31-60)**
+- Compare cost per lead against Plans 1 and 3 and keep the stronger angle.
+- Retarget visitors from Plans 1 and 3 with a "choose your mix" explainer.
+- Begin offline conversion testing.
 
-**Days 61-90**
-- Retargeting plus review request after funding (compliance-approved)
-- Referral campaign to past funded clients
-- 90-day review
-
-Note for compliance: lump sum draws often use more of the available equity, so counseling and plain-language disclosures matter most here.
+**Phase 3 (Days 61-90)**
+- Consolidate budget into the winning angle.
+- Optimize toward booked consultations.
+- Decide whether this plan stays separate or becomes an ad group inside Plans 1 and 3.
 
 ---
 
-### Plan 7: HECM for Purchase
+## Plan 5: Modified Term
 
-**Audience:** Downsizers 62+ buying a new primary home, often near family.
-**Core message:** Buy the right home without a monthly mortgage payment.
+**Overview:** Reach early retirees who want a temporary boost plus a reserve.
 
-**Days 1-30**
-- Landing page: "Buy your next home with a reverse mortgage"
-- Meta and Google campaigns targeting 62+ in the client's market
-- Contact 10-15 local real estate agents with a one-page explainer
+**Phase 1 (Days 1-30)**
+- Search on early retirement income and reserve terms, plus branded.
+- Demand Gen aimed at ages 62-68.
+- Landing page test: "income for the first years of retirement" vs. "boost and reserve".
+- Tracking and CRM live.
 
-**Days 31-60**
-- Co-host a buyer seminar with a real estate agent
-- Publish a "how the down payment works" guide
-- Add a pre-approval-style scenario call to the booking flow
+**Phase 2 (Days 31-60)**
+- Optimize keywords and audiences; retarget with a Term vs. Modified Term explainer.
+- Prepare CRM mapping for offline conversions.
 
-**Days 61-90**
-- Referral program for agents (compliance-reviewed)
-- Retarget seminar attendees
-- 90-day review; track agent-referred leads separately
+**Phase 3 (Days 61-90)**
+- Scale the winning audience and move to booked-consultation optimization.
+- Fold results into Plan 2 if volume is too low to run separately.
 
 ---
 
-### Plan 8: Proprietary (jumbo) reverse mortgage
+## Plan 6: Lump Sum (fixed rate)
 
-**Audience:** Owners of higher-value homes, often 60+ and affluent.
-**Core message:** More access to equity for homes above FHA limits.
+**Overview:** Capture homeowners 62+ with an existing mortgage who want the payment gone, or who have one large need.
 
-**Days 1-30**
-- Confirm which proprietary products the client's lender offers; match the age and equity rules
-- Landing page with a more premium tone
-- Targeted Meta and LinkedIn audiences by home value area; search ads on "jumbo reverse mortgage"
+**Phase 1 (Days 1-30)**
+- Search on "pay off mortgage in retirement", "eliminate mortgage payment over 62", plus branded.
+- Demand Gen aimed at 62+ homeowners with mortgages and home-equity interest.
+- Landing page test: "eliminate your monthly mortgage payment" vs. "use your equity to pay off your mortgage".
+- Tracking and CRM live.
 
-**Days 31-60**
-- Outreach to wealth advisors, private bankers and estate attorneys
-- Publish a "HECM vs. proprietary" guide
-- Invite-only client dinner or webinar
+**Phase 2 (Days 31-60)**
+- Tighten keywords, exclude refinance and HELOC seekers who do not fit.
+- Retarget with a "what happens to my current mortgage" explainer.
+- Begin offline conversion mapping.
 
-**Days 61-90**
-- Retarget with advisor-focused content
-- Refine audiences by neighborhood and home value
-- 90-day review with focus on funded volume versus lead volume
+**Phase 3 (Days 61-90)**
+- Scale best geos and audiences; optimize toward booked consultations.
+- Review lead quality closely, since a lump sum uses more of the available equity and counseling matters most here.
 
 ---
-
-## Part 3: Shared 90-day calendar
-
-| Week | Focus |
-|------|-------|
-| 1-2 | Landing pages, tracking, workflows in Draft, compliance review |
-| 3-4 | Launch ads, start email sequences |
-| 5-8 | Optimize, add content and partner outreach |
-| 9-12 | Scale winners, retarget, referrals, review |
 
 ## Open questions for the client
 
-1. Which plans does the loan officer actually want to market first? Running all eight at once spreads the budget thin; two or three is more realistic.
-2. Which proprietary products does the lender offer?
-3. Compliance reviewer name and turnaround time.
-4. Monthly ad budget per plan.
+1. Which two or three payout plans to run first. Running all six at once splits the budget thin.
+2. Monthly budget per plan and target cost per booked consultation.
+3. Compliance reviewer and turnaround time.
+4. CRM and whether offline conversion tracking is possible.
