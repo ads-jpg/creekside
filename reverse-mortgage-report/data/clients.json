@@ -1,0 +1,24 @@
+{
+  "stages": [
+    { "key": "alpha", "code": "Alpha", "label": "Qualified leads", "source": "leads", "note": "Counting the Meta Lead event for now" },
+    { "key": "beta", "code": "Beta", "label": "Pricing qualified leads" },
+    { "key": "charlie", "code": "Charlie", "label": "Application submitted" },
+    { "key": "delta", "code": "Delta", "label": "Funded" }
+  ],
+  "clients": [
+    {
+      "slug": "dan-bertsche",
+      "key": "dan-bertsche-8cn23k",
+      "name": "Dan Bertsche",
+      "meta": { "accountId": "act_7299251770190072", "match": ["Dan Bertsche"] },
+      "google": { "accountId": null }
+    },
+    {
+      "slug": "steve-elmer",
+      "key": "steve-elmer-admf3q",
+      "name": "Steve Elmer",
+      "meta": { "accountId": "act_7299251770190072", "match": ["Steve Elmer", "Steve Tipping Point"] },
+      "google": { "accountId": null }
+    }
+  ]
+}

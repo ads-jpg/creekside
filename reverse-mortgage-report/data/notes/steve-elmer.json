@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "title": "Dec 11 to Dec 17",
+      "sections": [
+        {
+          "title": "Performance snapshot",
+          "paragraphs": [
+            "Qualified leads (Alpha) currently count the Meta Lead event. Dec 11 to 17: Meta spent $1,113.31 and produced 13 qualified leads at $85.64 each. The week before (Dec 4 to 10) spent $1,063.84 for 14 qualified leads at $75.99 each.",
+            "Since the campaigns started on Dec 1: $2,675.18 spent and 31 qualified leads at $86.30 each. No pricing qualified leads, applications or funded loans have been recorded."
+          ]
+        },
+        {
+          "title": "What's working / what's not",
+          "paragraphs": [
+            "Working: the three lead ads that are producing cost about the same, $74 to $77 per lead. The Ad Pages video produced 15 leads ($77.29 each), the Instant Quote video 10 ($75.04) and the Ad Pages carousel 5 ($74.13).",
+            "Not working: the Instant Quote carousel produced 1 lead for $152.93. The Meet Steve video views campaign ($241.93) is for awareness and does not produce leads."
+          ]
+        },
+        {
+          "title": "Next steps",
+          "paragraphs": [
+            "Decide whether to replace the Instant Quote carousel, since it is the only lead ad above $100 per lead."
+          ]
+        },
+        {
+          "title": "Client needs",
+          "paragraphs": [
+            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and the Alpha event. These three events need to be sent from the CRM before they can show in this report.",
+            "The Alpha event started on Dec 8, and it is not yet the same as the Lead event on this campaign: 17 against 22 since Dec 8. Alpha keeps counting the Lead event until the two line up."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "title": "Dec 11 to Dec 17",
+      "sections": [
+        {
+          "title": "Performance snapshot",
+          "paragraphs": [
+            "Qualified leads (Alpha) currently count the Meta Lead event. Dec 11 to 17: Meta spent $973.56 and produced 14 qualified leads at $69.54 each. The week before (Dec 4 to 10) spent $1,117.60 for 11 qualified leads at $101.60 each.",
+            "Since the data starts on Oct 27: $6,128.61 spent and 82 qualified leads at $74.74 each. No pricing qualified leads, applications or funded loans have been recorded."
+          ]
+        },
+        {
+          "title": "What's working / what's not",
+          "paragraphs": [
+            "Working: the Mortgages/Home Equity carousel has the lowest cost at $61.11 per lead (45 leads on $2,750.17). The 62+ carousel in the Leads 12/2 campaign produced 20 leads at $77.22 each, and the centered landing page version produced 14 at $73.33.",
+            "Not working: the 55+ carousel produced 2 leads for $375.63 ($187.82 each). The awareness video ($401.45) is not meant to produce leads and has produced none. The Leads 10/26 campaign had no spend Dec 11 to 17."
+          ]
+        },
+        {
+          "title": "Next steps",
+          "paragraphs": [
+            "Watch the retargeting campaign that launched Dec 16 ($30.42 so far, 1 lead).",
+            "Decide whether to keep the 55+ carousel running at its current cost."
+          ]
+        },
+        {
+          "title": "Client needs",
+          "paragraphs": [
+            "Pricing qualified leads (Beta), applications submitted (Charlie) and funded loans (Delta) are not reaching Meta yet. The pixel only records Lead, PageView and the Alpha event. These three events need to be sent from the CRM before they can show in this report.",
+            "The Alpha event started on Dec 6 and is nearly the same as the Lead event on the Leads 12/2 campaign (21 against 22). Alpha will switch to the Alpha event once it is tracking on every campaign."
+          ]
+        }
+      ]
+    }
+  ]
+}

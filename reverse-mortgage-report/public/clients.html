@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverse mortgage reports</title>
+<style>
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:#18202B;background:#FAF6F1}
+main{max-width:640px;margin:0 auto;padding:40px 18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6E7581;font-weight:600}
+h1{font:600 28px Cambria,Georgia,serif;color:#183D6B;margin:4px 0 20px}
+a.c{display:block;background:#fff;border:1px solid #DFD8CF;border-radius:12px;padding:16px 18px;margin-bottom:10px;color:#183D6B;font-weight:600;text-decoration:none}
+a.c:hover{border-color:#183D6B}
+</style></head><body><main>
+<div class="eyebrow">Creekside Marketing</div><h1>Reverse mortgage reports</h1><div id="list">Loading&hellip;</div>
+<script>
+fetch('/api/clients').then(r=>r.json()).then(j=>{document.getElementById('list').innerHTML=j.clients.map(c=>`<a class="c" href="/c/${c.key}">${c.name}</a>`).join('')});
+</script></main></body></html>

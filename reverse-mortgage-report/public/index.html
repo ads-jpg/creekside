@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reverse mortgage report</title>
+<style>
+:root{--bg:#FAF6F1;--surface:#fff;--ink:#18202B;--muted:#48505E;--subtle:#6E7581;--brand:#183D6B;--brand-hover:#062D59;--soft:#E0ECFC;--accent:#DA9436;--line:#DFD8CF;--blue:#6F93C4;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);font-weight:600}
+h1{margin:4px 0 0;font:600 30px/1.15 Cambria,Georgia,serif;color:var(--brand)}
+h2{font:600 19px/1.2 Cambria,Georgia,serif;color:var(--brand);margin:34px 0 12px}
+.sub{color:var(--muted);margin:6px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{font:inherit;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 18px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
+.seg button:focus-visible,.tv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.banner{background:var(--soft);color:var(--brand-hover);border-radius:10px;padding:10px 14px;margin:18px 0 0;font-size:14px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .code{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.card .label{font-weight:600;color:var(--ink);margin-top:2px}
+.card .big{font:600 38px/1.1 Cambria,Georgia,serif;color:var(--brand);margin:10px 0 2px}
+.card .big.off{color:var(--subtle)}
+.card .line{font-size:13px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;margin-top:8px}
+.up{color:var(--good)}.down{color:var(--bad)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.mini .card{padding:12px 14px}.mini .v{font-size:22px;font-weight:650;color:var(--ink)}.mini .l{font-size:12px;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.fun{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:center}
+.fun .n{font-size:14px;color:var(--ink)}.fun .n small{display:block;color:var(--subtle);font-size:12px}
+.fun .track{height:26px;background:var(--bg);border-radius:6px;position:relative}
+.fun .fill{height:100%;background:var(--brand);border-radius:2px 6px 6px 2px;min-width:2px}
+.fun .val{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:650;font-size:14px;color:var(--ink);white-space:nowrap}
+.fun .fill.in+.val{color:#fff}
+.rate{grid-column:2;font-size:12px;color:var(--subtle);margin:-2px 0 4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
+.chart h3{margin:0 0 6px;font-size:14px;color:var(--ink)}.chart svg{width:100%;height:auto;display:block}
+.chart .ax{font-size:11px;fill:var(--subtle)}.chart .gl{stroke:var(--line);stroke-width:1}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;display:none;z-index:9;line-height:1.4}
+.bar:hover .m{opacity:.8}
+.bar .hit{fill:transparent}
+.tv{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--brand);cursor:pointer;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:200px}
+th{background:#F3EEE6;font-size:12px;color:var(--subtle);text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+td small{color:var(--subtle);display:block;font-size:12px}
+.badge{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;background:var(--soft);color:var(--brand);margin-left:6px;text-transform:uppercase}
+.notes h3{margin:18px 0 4px;font-size:15px;color:var(--brand)}.notes p{margin:6px 0}
+.notes .date{color:var(--subtle);font-size:13px}
+details{margin-top:14px}summary{cursor:pointer;color:var(--brand);font-weight:600}
+.foot{color:var(--subtle);font-size:12px;margin-top:34px}
+.hidden{display:none}
+@media(max-width:560px){.fun{grid-template-columns:1fr}.rate{grid-column:1}.charts{grid-template-columns:1fr}}
+</style></head><body><main>
+<div class="top"><div><div class="eyebrow">Creekside Marketing &middot; Reverse mortgage report</div><h1 id="name">Loading&hellip;</h1><div class="sub" id="sub"></div></div>
+<div class="seg" role="group" aria-label="Time range" id="seg"><button data-d="7">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div></div>
+<div id="banners"></div>
+<div class="stages" id="stages"></div>
+<div class="mini" id="mini"></div>
+<h2>Lead funnel</h2><div class="panel"><div class="fun" id="funnel"></div></div>
+<h2>Day by day</h2>
+<button class="tv" id="tv" aria-pressed="false">View as table</button>
+<div class="charts" id="charts"></div>
+<div class="scroll hidden" id="daytable"></div>
+<h2 id="platH" class="hidden">By platform</h2><div class="scroll hidden" id="plat"></div>
+<h2>By campaign</h2><div class="scroll" id="camps"></div>
+<h2>By ad</h2><div class="scroll" id="ads"></div>
+<h2>Report notes</h2><div class="notes panel" id="notes"></div>
+<div class="foot" id="foot"></div>
+</main><div class="tip" id="tip"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=v=>v==null?'&mdash;':'$'+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd0=v=>v==null?'&mdash;':'$'+Math.round(v).toLocaleString();
+const num=v=>v==null?'&mdash;':v.toLocaleString();
+const md=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const mdy=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const slug=(location.pathname.match(/^\/c\/([a-z0-9-]+)/)||[])[1]||new URLSearchParams(location.search).get('client');
+let days=Number(new URLSearchParams(location.search).get('days'))||7;if(![7,30,90].includes(days))days=7;
+let R=null,tableView=false;
+
+function delta(cur,prev,lowerBetter,avail){
+  if(!avail)return '<span class="line">No prior period yet</span>';
+  if(prev==null||cur==null)return '<span class="line">No prior data</span>';
+  if(prev===0)return cur===0?'<span class="line">Same as prior period</span>':`<span class="line">${num(cur)} vs 0 prior</span>`;
+  const x=(cur-prev)/prev*100,good=lowerBetter?x<0:x>0,flat=Math.abs(x)<.5;
+  return `<span class="${flat?'':good?'up':'down'}">${x>0?'&#9650;':'&#9660;'} ${Math.abs(x).toFixed(1)}%</span> <span class="line">vs prior ${R.days} days</span>`;
+}
+
+function stageCard(s,avail){
+  if(!s.tracked)return `<div class="card"><div class="code">${s.code}</div><div class="label">${s.label}</div><div class="big off">&mdash;</div><span class="pill">Not tracking yet</span><div class="line">No events recorded yet.</div></div>`;
+  const cmp=s.comparable?delta(s.count,s.priorCount,false,true):`<span class="line">${avail?'Tracking began '+md(s.trackedSince||s.firstSeen)+', no fair comparison yet':'No prior period yet'}</span>`;
+  return `<div class="card"><div class="code">${s.code}</div><div class="label">${s.label}</div><div class="big">${num(s.count)}</div>
+  <div>${cmp}</div>
+  <div class="line">${s.cost!=null?usd(s.cost)+' per '+s.label.toLowerCase().replace(/s$/,''):'No cost yet'}${s.comparable&&s.priorCost!=null?' &middot; '+usd(s.priorCost)+' prior':''}</div>
+  ${s.note?`<div class="line">${s.note}</div>`:''}
+  ${s.trackedSince?`<div class="line">Cost counts spend since ${md(s.trackedSince)}, when tracking began</div>`:''}
+  ${s.rateFromPrevious!=null?`<div class="line">${s.rateFromPrevious}% of ${s.previousLabel.toLowerCase()}</div>`:''}</div>`;
+}
+
+function funnel(stages){
+  const max=Math.max(...stages.map(s=>s.count),1);
+  return stages.map((s,i)=>{
+    const w=s.tracked?Math.max(s.count/max*100,s.count?1.5:0):0,inside=w>14;
+    const rate=i&&s.tracked&&stages[i-1].count?`<div class="rate">${s.rateFromPrevious}% of ${stages[i-1].label.toLowerCase()}</div>`:'';
+    return `<div class="n">${s.label}<small>${s.code}</small></div><div class="track"><div class="fill${inside?' in':''}" style="width:${w}%"></div><span class="val" style="${inside?'':`left:calc(${w}% + 10px)`}">${s.tracked?num(s.count):'Not tracking yet'}</span></div>${rate}`;
+  }).join('');
+}
+
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
+
+function chart(el,title,key,fmt,color){
+  const d=R.byDay,W=520,H=210,L=44,B=26,T=10,pw=W-L-6,ph=H-B-T;
+  const raw=Math.max(...d.map(x=>x[key]),0),max=key==='spend'?niceMax(raw):Math.max(4,Math.ceil(raw/2)*2),step=pw/d.length,bw=Math.max(Math.min(step*.62,16),2);
+  let g='';
+  [0,.5,1].forEach(f=>{const y=T+ph-f*ph;g+=`<line class="gl" x1="${L}" x2="${W-6}" y1="${y}" y2="${y}"/><text class="ax" x="${L-6}" y="${y+4}" text-anchor="end">${fmt(max*f,true)}</text>`});
+  const every=d.length<=7?1:d.length<=30?5:15;
+  const bars=d.map((x,i)=>{
+    const cx=L+step*i+step/2,h=x.hasData?x[key]/max*ph:0,y=T+ph-h;
+    const last=i===d.length-1,label=(i%every===0&&!(d.length-1-i<every&&!last))||last?`<text class="ax" x="${last&&d.length>7?W-6:cx}" y="${H-8}" text-anchor="${last&&d.length>7?'end':'middle'}">${md(x.date)}</text>`:'';
+    const r=Math.min(4,bw/2,h);
+    const path=h>0?`<path class="m" fill="${color}" d="M${cx-bw/2},${T+ph} V${y+r} Q${cx-bw/2},${y} ${cx-bw/2+r},${y} H${cx+bw/2-r} Q${cx+bw/2},${y} ${cx+bw/2},${y+r} V${T+ph} Z"/>`:'';
+    return `<g class="bar" data-i="${i}" data-key="${key}">${path}<rect class="hit" x="${cx-step/2}" y="${T}" width="${step}" height="${ph}"/>${label}</g>`;
+  }).join('');
+  el.innerHTML=`<h3>${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} by day, ${md(d[0].date)} to ${md(d[d.length-1].date)}. Use the table view for exact values.">${g}${bars}</svg>`;
+}
+
+function renderCharts(){
+  const defs=[['Spend by day','spend',(v,ax)=>ax?usd0(v):usd(v),'var(--blue)'],['Qualified leads (Alpha) by day','alpha',v=>String(Math.round(v*10)/10),'var(--brand)']];
+  $('charts').innerHTML=defs.map((_,i)=>`<div class="panel chart" id="ch${i}"></div>`).join('');
+  defs.forEach((d,i)=>chart($('ch'+i),d[0],d[1],d[2],d[3]));
+  const tip=$('tip');
+  $('charts').querySelectorAll('.bar').forEach(b=>{
+    const x=R.byDay[b.dataset.i];
+    b.addEventListener('mouseenter',()=>{tip.style.display='block';tip.innerHTML=`<b>${mdy(x.date)}</b><br>Spend ${usd(x.spend)}<br>Qualified ${x.alpha} &middot; Pricing ${x.beta}<br>Applications ${x.charlie} &middot; Funded ${x.delta}`+(x.hasData?'':'<br>No data for this day')});
+    b.addEventListener('mousemove',e=>{tip.style.left=Math.min(e.clientX+14,innerWidth-190)+'px';tip.style.top=(e.clientY+14)+'px'});
+    b.addEventListener('mouseleave',()=>tip.style.display='none');
+  });
+  $('daytable').innerHTML='<table><tr><th>Day</th><th>Spend</th><th>Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th></tr>'+
+    R.byDay.map(x=>`<tr><td>${mdy(x.date)}</td><td>${x.hasData?usd(x.spend):'&mdash;'}</td><td>${x.alpha}</td><td>${x.beta}</td><td>${x.charlie}</td><td>${x.delta}</td></tr>`).join('')+'</table>';
+}
+
+const hdr='<th>Spend</th><th>Impr.</th><th>Clicks</th><th>Alpha</th><th>Cost / Alpha</th><th>Beta</th><th>Charlie</th><th>Delta</th>';
+const cells=r=>`<td>${usd(r.spend)}</td><td>${num(r.impressions)}</td><td>${num(r.clicks)}</td><td>${r.alpha}</td><td>${usd(r.cost.alpha)}</td><td>${r.beta}</td><td>${r.charlie}</td><td>${r.delta}</td>`;
+
+function render(){
+  const r=R,t=r.totals;
+  document.title=`${r.client.name} - Reverse mortgage report`;
+  $('name').textContent=r.client.name;
+  $('sub').textContent=`${r.sources.map(s=>s==='meta'?'Meta Ads':'Google Ads').join(' + ')} · ${mdy(r.coverage.shownFrom)} to ${mdy(r.range.end)}`;
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.d)===r.days)));
+  let ban='';
+  if(r.coverage.shownDays<r.days)ban+=`<div class="banner">Data starts ${mdy(r.coverage.shownFrom)}, so this view covers ${r.coverage.shownDays} of ${r.days} days.</div>`;
+  if(!r.priorAvailable)ban+=`<div class="banner">Not enough history yet to compare with the prior ${r.days} days.</div>`;
+  const off=r.stages.filter(s=>!s.tracked);
+  if(off.length)ban+=`<div class="banner">${off.map(s=>s.code+' ('+s.label.toLowerCase()+')').join(', ')} ${off.length>1?'are':'is'} not being tracked yet. ${off.length>1?'They':'It'} will appear here once events start coming in.</div>`;
+  $('banners').innerHTML=ban;
+  $('stages').innerHTML=r.stages.map(s=>stageCard(s,r.priorAvailable)).join('');
+  $('mini').innerHTML=[['Spend',usd(t.spend)],['Impressions',num(t.impressions)],['Link clicks',num(t.clicks)],['Landing page views',num(t.lpv)],['Cost per click',usd(t.cpc)],['Click-through rate',t.ctr==null?'&mdash;':t.ctr+'%']]
+    .map(([l,v])=>`<div class="card"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+  $('funnel').innerHTML=funnel(r.stages);
+  renderCharts();
+  $('daytable').classList.toggle('hidden',!tableView);$('charts').classList.toggle('hidden',tableView);
+  $('tv').textContent=tableView?'View as charts':'View as table';$('tv').setAttribute('aria-pressed',String(tableView));
+  const multi=r.platforms.length>1;
+  $('platH').classList.toggle('hidden',!multi);$('plat').classList.toggle('hidden',!multi);
+  if(multi)$('plat').innerHTML='<table><tr><th>Platform</th>'+hdr+'</tr>'+r.platforms.map(p=>`<tr><td>${p.platform==='meta'?'Meta Ads':'Google Ads'}</td>${cells(p)}</tr>`).join('')+'</table>';
+  $('camps').innerHTML='<table><tr><th>Campaign</th>'+hdr+'</tr>'+(r.campaigns.map(c=>`<tr><td>${esc(c.campaign)}<span class="badge">${c.platform}</span></td>${cells(c)}</tr>`).join('')||'<tr><td colspan="9">No spend in this period.</td></tr>')+'</table>';
+  $('ads').innerHTML='<table><tr><th>Ad</th>'+hdr+'</tr>'+(r.ads.map(a=>`<tr><td>${esc(a.ad)}<small>${esc(a.adset)}</small></td>${cells(a)}</tr>`).join('')||'<tr><td colspan="9">No spend in this period.</td></tr>')+'</table>';
+  const n=r.notes,block=e=>`<div class="date">${mdy(e.date)}${e.title?' &middot; '+esc(e.title):''}</div>`+e.sections.map(s=>`<h3>${esc(s.title)}</h3>`+s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')).join('');
+  $('notes').innerHTML=n.latest?block(n.latest)+(n.archive.length?`<details><summary>Earlier notes (${n.archive.length})</summary>${n.archive.map(e=>`<div style="margin-top:14px">${block(e)}</div>`).join('')}</details>`:''):'<p>No notes yet.</p>';
+  $('foot').textContent=`Source: AdKit (${r.sources.map(s=>s==='meta'?'Meta Ads':'Google Ads').join(' and ')}). Updated ${new Date(r.updatedAt).toLocaleString()}${r.timeZone?` · days counted in ${r.timeZone}`:''}. Qualified leads (Alpha) currently count the Meta Lead event. Beta, Charlie and Delta are the pricing qualified lead, application submitted and funded events.`;
+}
+
+function load(){
+  fetch(`/api/report?client=${encodeURIComponent(slug)}&days=${days}`).then(r=>r.ok?r.json():Promise.reject(new Error(r.status===401?'Password required':'Could not load report ('+r.status+')'))).then(j=>{R=j;render()})
+   .catch(e=>{$('name').textContent='Report unavailable';$('sub').textContent=e.message});
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{days=Number(b.dataset.d);const u=new URL(location);u.searchParams.set('days',days);history.replaceState(null,'',u);load()}));
+$('tv').addEventListener('click',()=>{tableView=!tableView;if(R)render()});
+load();
+</script></body></html>
