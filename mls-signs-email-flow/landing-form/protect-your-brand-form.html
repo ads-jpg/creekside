@@ -1,0 +1,236 @@
+<!--
+  MLS Signs – "Request program info" form (Protect Your Brand)
+  Paste this whole snippet into an HTML/embed block on the landing page.
+
+  On submit it subscribes the lead to the Klaviyo list "Protect Your Brand – Leads"
+  (list S9CgYr, account Tg2YZs). Joining that list starts the nurture flow.
+  Uses Klaviyo's public Client API, so no private key is exposed.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  .mlsf, .mlsf * { box-sizing: border-box; }
+  .mlsf {
+    --navy: #002d85; --navy-deep: #00267a; --blue: #0075fd; --btn: #0a6cf0; --btn-hover: #005bd6;
+    --ink: #141a24; --muted: #5b6670; --line: #d7dde6; --err: #c62828;
+    font-family: "Source Sans 3", "Source Sans Pro", -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--navy);
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 0 24px;
+  }
+  .mlsf__wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .mlsf__intro { color: #fff; padding: 56px 56px 56px 0; }
+  .mlsf__title {
+    font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif; font-weight: 800;
+    font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -0.5px; margin: 0 0 26px;
+  }
+  .mlsf__lede { font-size: 20px; line-height: 1.55; color: #dbe6ff; margin: 0 0 30px; max-width: 34em; }
+  .mlsf__checks { list-style: none; padding: 0; margin: 0 0 34px; }
+  .mlsf__checks li { position: relative; padding-left: 38px; font-size: 19px; line-height: 1.4; margin: 0 0 18px; color: #fff; }
+  .mlsf__checks li::before {
+    content: ""; position: absolute; left: 4px; top: 4px; width: 16px; height: 9px;
+    border-left: 3px solid #5aa2ff; border-bottom: 3px solid #5aa2ff; transform: rotate(-45deg);
+  }
+  .mlsf__talk { border-top: 1px solid rgba(255,255,255,.22); padding-top: 30px; }
+  .mlsf__talk p { margin: 0 0 8px; font-size: 18px; color: #dbe6ff; }
+  .mlsf__talk a { font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 32px; color: #fff; text-decoration: none; letter-spacing: .3px; }
+
+  .mlsf__card { background: #fff; padding: 44px 48px 36px; }
+  .mlsf__card h2 { font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.15; margin: 0 0 8px; color: var(--ink); }
+  .mlsf__sub { margin: 0 0 30px; font-size: 18px; color: var(--muted); }
+  .mlsf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 22px; }
+  .mlsf__field { display: flex; flex-direction: column; }
+  .mlsf__field--full { grid-column: 1 / -1; }
+  .mlsf__label { display: block; font-weight: 600; font-size: 17px; margin: 0 0 10px; }
+  .mlsf__label--split { display: flex; justify-content: space-between; align-items: baseline; }
+  .mlsf__label .req { color: var(--err); margin-left: 3px; }
+  .mlsf__label .opt { font-weight: 400; font-size: 15px; color: var(--muted); }
+  .mlsf input, .mlsf textarea {
+    width: 100%; font: inherit; font-size: 18px; color: var(--ink); background: #fff;
+    border: 2px solid var(--line); border-radius: 6px; padding: 14px 16px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .mlsf textarea { min-height: 150px; resize: vertical; }
+  .mlsf input::placeholder, .mlsf textarea::placeholder { color: #8a94a0; }
+  .mlsf input:focus, .mlsf textarea:focus { border-color: var(--btn); box-shadow: 0 0 0 3px rgba(10,108,240,.15); }
+  .mlsf input[aria-invalid="true"] { border-color: var(--err); }
+  .mlsf__hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+  .mlsf__btn {
+    margin-top: 30px; width: 100%; border: 0; border-radius: 6px; cursor: pointer;
+    background: var(--btn); color: #fff; font: inherit; font-weight: 700; font-size: 22px; letter-spacing: .2px;
+    padding: 20px 24px; display: flex; align-items: center; justify-content: center; gap: 14px;
+    transition: background .15s;
+  }
+  .mlsf__btn:hover { background: var(--btn-hover); }
+  .mlsf__btn[disabled] { opacity: .7; cursor: wait; }
+  .mlsf__btn svg { width: 22px; height: 22px; }
+  .mlsf__fine { margin: 16px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+  .mlsf__error { display: none; margin: 16px 0 0; padding: 12px 14px; border-radius: 6px; background: #fdecea; color: var(--err); font-size: 15.5px; }
+  .mlsf__success { display: none; text-align: center; padding: 40px 8px; }
+  .mlsf__success .tick { width: 64px; height: 64px; border-radius: 50%; background: #e7f0ff; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; }
+  .mlsf__success h2 { margin-bottom: 10px; }
+  .mlsf__success p { font-size: 18px; color: var(--muted); margin: 0 auto; max-width: 26em; line-height: 1.5; }
+  .mlsf.is-done .mlsf__form { display: none; }
+  .mlsf.is-done .mlsf__success { display: flex; flex-direction: column; justify-content: center; min-height: 100%; }
+  .mlsf.is-done .mlsf__card { display: flex; flex-direction: column; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .mlsf { padding: 0; }
+    .mlsf__wrap { grid-template-columns: 1fr; }
+    .mlsf__intro { padding: 44px 24px 36px; }
+    .mlsf__card { padding: 36px 24px 32px; }
+    .mlsf__lede { font-size: 18px; }
+    .mlsf__checks li { font-size: 17px; }
+  }
+  @media (max-width: 560px) {
+    .mlsf__grid { grid-template-columns: 1fr; }
+    .mlsf__card h2 { font-size: 28px; }
+    .mlsf__btn { font-size: 20px; }
+  }
+</style>
+
+<section class="mlsf" id="get-started">
+  <div class="mlsf__wrap">
+    <div class="mlsf__intro">
+      <h1 class="mlsf__title">Let's build your brokerage's sign store.</h1>
+      <p class="mlsf__lede">Tell us a little about your team and we'll reach out with how the program works for a brokerage your size.</p>
+      <ul class="mlsf__checks">
+        <li>No obligation, just information</li>
+        <li>Program pricing built around your team size</li>
+        <li>We handle portal and template setup</li>
+      </ul>
+      <div class="mlsf__talk">
+        <p>Prefer to talk now?</p>
+        <a href="tel:+19544082650">954-408-2650</a>
+      </div>
+    </div>
+
+    <div class="mlsf__card">
+      <form class="mlsf__form" novalidate>
+        <h2>Request program info</h2>
+        <p class="mlsf__sub">Takes about a minute.</p>
+        <div class="mlsf__grid">
+          <div class="mlsf__field">
+            <label class="mlsf__label" for="mlsf-first">First name<span class="req" aria-hidden="true">*</span></label>
+            <input id="mlsf-first" name="first_name" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="mlsf__field">
+            <label class="mlsf__label" for="mlsf-last">Last name<span class="req" aria-hidden="true">*</span></label>
+            <input id="mlsf-last" name="last_name" type="text" autocomplete="family-name" required>
+          </div>
+          <div class="mlsf__field">
+            <label class="mlsf__label" for="mlsf-email">Work email<span class="req" aria-hidden="true">*</span></label>
+            <input id="mlsf-email" name="email" type="email" autocomplete="email" placeholder="you@brokerage.com" required>
+          </div>
+          <div class="mlsf__field">
+            <label class="mlsf__label" for="mlsf-org">Brokerage name<span class="req" aria-hidden="true">*</span></label>
+            <input id="mlsf-org" name="organization" type="text" autocomplete="organization" required>
+          </div>
+          <div class="mlsf__field mlsf__field--full">
+            <label class="mlsf__label mlsf__label--split" for="mlsf-notes"><span>Anything we should know?</span><span class="opt">Optional</span></label>
+            <textarea id="mlsf-notes" name="notes" placeholder="Products your agents order most, number of offices, timeline..."></textarea>
+          </div>
+        </div>
+        <!-- Spam trap: real people never see or fill this -->
+        <div class="mlsf__hp" aria-hidden="true"><label>Company website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="mlsf__btn" type="submit">
+          <span class="mlsf__btn-text">Get Program Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="mlsf__error" role="alert"></div>
+        <p class="mlsf__fine">By submitting, you agree to receive emails from MLS Signs about the Sign Panel Program. Unsubscribe anytime.</p>
+      </form>
+
+      <div class="mlsf__success" role="status" aria-live="polite">
+        <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a6cf0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thanks, you're all set.</h2>
+        <p>We'll be in touch shortly with how the program works for a brokerage your size. Check your inbox for a note from us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var KLAVIYO_COMPANY_ID = "Tg2YZs";   // MLS Signs public API key
+  var KLAVIYO_LIST_ID    = "S9CgYr";   // "Protect Your Brand – Leads" (triggers the flow)
+  var LEAD_SOURCE        = "Protect Your Brand landing page";
+
+  var root = document.currentScript ? document.currentScript.previousElementSibling : null;
+  if (!root || !root.classList.contains("mlsf")) root = document.querySelector(".mlsf");
+  var form = root.querySelector(".mlsf__form");
+  var btn = form.querySelector(".mlsf__btn");
+  var btnText = form.querySelector(".mlsf__btn-text");
+  var errBox = form.querySelector(".mlsf__error");
+
+  function val(name) { return (form.elements[name].value || "").trim(); }
+  function showError(msg) { errBox.textContent = msg; errBox.style.display = "block"; }
+
+  function utm() {
+    var out = {}, q = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(function (k) {
+      if (q.get(k)) out[k] = q.get(k);
+    });
+    return out;
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errBox.style.display = "none";
+    if (val("website")) return; // bot filled the spam trap
+
+    var required = ["first_name", "last_name", "email", "organization"], firstBad = null;
+    required.forEach(function (n) {
+      var el = form.elements[n], bad = !el.value.trim() || (n === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      el.setAttribute("aria-invalid", bad ? "true" : "false");
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad) { showError("Please fill in the required fields with a valid email."); firstBad.focus(); return; }
+
+    var props = { brokerage_name: val("organization"), lead_source: LEAD_SOURCE, landing_page: window.location.href.split("#")[0] };
+    if (val("notes")) props.lead_notes = val("notes");
+    var u = utm(); for (var k in u) props[k] = u[k];
+
+    var payload = {
+      data: {
+        type: "subscription",
+        attributes: {
+          custom_source: LEAD_SOURCE,
+          profile: { data: { type: "profile", attributes: {
+            email: val("email"),
+            first_name: val("first_name"),
+            last_name: val("last_name"),
+            organization: val("organization"),
+            properties: props,
+            subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } }
+          } } }
+        },
+        relationships: { list: { data: { type: "list", id: KLAVIYO_LIST_ID } } }
+      }
+    };
+
+    btn.disabled = true; btnText.textContent = "Sending...";
+    fetch("https://a.klaviyo.com/client/subscriptions/?company_id=" + KLAVIYO_COMPANY_ID, {
+      method: "POST",
+      headers: { "Content-Type": "application/vnd.api+json", "revision": "2024-10-15" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      root.classList.add("is-done");
+      // Optional ad-platform conversion pings, only if those tags are already on the page
+      try { if (window.fbq) window.fbq("track", "Lead"); } catch (x) {}
+      try { (window.dataLayer = window.dataLayer || []).push({ event: "mls_program_lead", lead_source: LEAD_SOURCE }); } catch (x) {}
+    }).catch(function () {
+      showError("Something went wrong sending your request. Please try again, or call us at 954-408-2650.");
+    }).then(function () {
+      btn.disabled = false; btnText.textContent = "Get Program Details";
+    });
+  });
+})();
+</script>
