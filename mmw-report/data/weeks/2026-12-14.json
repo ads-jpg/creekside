@@ -1,0 +1,180 @@
+{
+  "week": {
+    "start": "2026-12-14",
+    "end": "2026-12-20"
+  },
+  "source": "AdKit (Meta Ads)",
+  "accountId": "act_1228742844209195",
+  "updatedAt": "2026-12-21T12:45:57Z",
+  "ads": [
+    {
+      "id": "120249554361820767",
+      "name": "Leads | Print Shop Exhibit Version 2",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 375.8,
+      "impressions": 4581,
+      "link_clicks": 71,
+      "landing_page_views": 66,
+      "form_fills": 0,
+      "leads": 9,
+      "schedule_cost_per": 375.8
+    },
+    {
+      "id": "120249027331380767",
+      "name": "Print United",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 110.07,
+      "impressions": 3212,
+      "link_clicks": 53,
+      "landing_page_views": 45,
+      "form_fills": 5,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249851631930767",
+      "name": "Video Testimonial 1",
+      "adset": "Leads | Engaged Social/VV/Website",
+      "campaign": "Retargeting | Leads | 12/3",
+      "spend": 91.6,
+      "impressions": 918,
+      "link_clicks": 6,
+      "landing_page_views": 6,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249027331370767",
+      "name": "Print Van",
+      "adset": "Leads | Men Broad | Print Shop",
+      "campaign": "CS | Form Start | Updated 10/23",
+      "spend": 77.76,
+      "impressions": 1913,
+      "link_clicks": 49,
+      "landing_page_views": 42,
+      "form_fills": 5,
+      "leads": 1,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249352027550767",
+      "name": "Leads | Print Shop Exhibit Original",
+      "adset": "Leads | Broad Men 50 +",
+      "campaign": "Leads | Print Shop | 11/4",
+      "spend": 60.04,
+      "impressions": 710,
+      "link_clicks": 10,
+      "landing_page_views": 8,
+      "form_fills": 0,
+      "leads": 2,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249851955560767",
+      "name": "Video Testimonial 2",
+      "adset": "Leads | Engaged Social/VV/Website",
+      "campaign": "Retargeting | Leads | 12/3",
+      "spend": 44.53,
+      "impressions": 440,
+      "link_clicks": 10,
+      "landing_page_views": 7,
+      "form_fills": 0,
+      "leads": 1,
+      "schedule_cost_per": null
+    },
+    {
+      "id": "120249554428810767",
+      "name": "Testimonial Video",
+      "adset": "Broad | Men 50 + Excluding Dallas/KC",
+      "campaign": "A | Video Views | 11/16",
+      "spend": 24.01,
+      "impressions": 4238,
+      "link_clicks": 5,
+      "landing_page_views": 4,
+      "form_fills": 0,
+      "leads": 0,
+      "schedule_cost_per": null
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-14",
+      "spend": 149.55,
+      "form_fills": 2,
+      "leads": 3,
+      "schedule_cost_per": 149.55
+    },
+    {
+      "date": "2026-12-15",
+      "spend": 152.7,
+      "form_fills": 4,
+      "leads": 1,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-16",
+      "spend": 151.87,
+      "form_fills": 1,
+      "leads": 3,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-17",
+      "spend": 114.18,
+      "form_fills": 3,
+      "leads": 0,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-18",
+      "spend": 74.28,
+      "form_fills": 0,
+      "leads": 2,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-19",
+      "spend": 50.84,
+      "form_fills": 0,
+      "leads": 2,
+      "schedule_cost_per": null
+    },
+    {
+      "date": "2026-12-20",
+      "spend": 90.39,
+      "form_fills": 0,
+      "leads": 2,
+      "schedule_cost_per": null
+    }
+  ],
+  "notes": {
+    "date": "2026-12-21",
+    "performanceSnapshot": [
+      "Dec 14 to Dec 20: 10 form fills, 13 leads and 1 booked appointment on $784 spent. That's $78.38 per form fill, $60.29 per lead and $783.81 per appointment.",
+      "The prior week (Dec 7 to 13) was 15 form fills, 5 leads and 6 appointments on $905 spent: $60.31 per form fill, $180.93 per lead and $150.77 per appointment. Leads rose from 5 to 13 on 13% less spend, and cost per lead fell 67%. Appointments fell from 6 to 1.",
+      "Cost per form fill rose because only the original Print Shop campaign records form fills, and it was paused after Dec 17."
+    ],
+    "whatWeChanged": [
+      "The original Print Shop campaign (CS | Form Start | Updated 10/23) is paused. It last spent on Dec 17.",
+      "The testimonial video views campaign is running again since Dec 17, on $5 a day.",
+      "The Print Shop Exhibit ad set ($65 a day) and the retargeting campaign ($20 a day) are unchanged."
+    ],
+    "workingNotWorking": [
+      "Print Shop Exhibit ad set: 11 leads at $39.62 each and 1 appointment on $436. Exhibit Version 2 brought in 9 leads at $41.76 each and the appointment; Exhibit Original brought in 2 at $30.02 each.",
+      "Original Print Shop ad set (Dec 14 to 17): 10 form fills at $18.78 each but only 1 lead on $188, from Print Van. Print United had 5 form fills and no leads.",
+      "Retargeting campaign: 1 lead on $136, from Video Testimonial 2 ($44.53). Video Testimonial 1 spent $92 with no leads.",
+      "Testimonial video: 1,109 completed views at about 2 cents each on $24."
+    ],
+    "nextSteps": [
+      "Keep the Print Shop Exhibit ad set as the main lead source. It brought in 11 of the week's 13 leads.",
+      "In the retargeting campaign, move spend from Video Testimonial 1 (no leads on $92 this week) to Video Testimonial 2.",
+      "Meta recorded 35 leads but only 9 appointments over the last three weeks. Compare that with your booking records to see where leads are dropping off."
+    ],
+    "clientNeeds": [
+      "Please tell us how many of this week's 13 leads you reached and how many booked, so we can compare with the 1 appointment Meta recorded."
+    ]
+  }
+}
