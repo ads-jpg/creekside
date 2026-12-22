@@ -125,11 +125,13 @@ def announcement(s):
     return ""
 
 
-def header():
+def header(menu=True):
     links = [("Snack Boxes", BOXES_URL), ("Hormbles", HORMBLES_URL), ("Bulk Snacks", BULK_URL), ("Shop All", f"{SITE}/collections/shop-all-products")]
     nav = "".join(f'<td class="nav" style="padding:0 11px;"><a href="{u}" style="font-family:{FONT};font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;white-space:nowrap;">{n}</a></td>' for n, u in links)
-    return tr(f'<a href="{SITE}" style="text-decoration:none;"><img src="{LOGO_WHITE}" alt="Snackify" width="170" style="display:block;width:170px;height:auto;border:0;margin:0 auto;"/></a>'
-              f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
+    logo = f'<a href="{SITE}" style="text-decoration:none;"><img src="{LOGO_WHITE}" alt="Snackify" width="170" style="display:block;width:170px;height:auto;border:0;margin:0 auto;"/></a>'
+    if not menu:
+        return tr(logo, GREEN, "26px 16px 26px")
+    return tr(logo + f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
 
 
 def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0, heading_color=None, sub_color=None, img_radius=0):
@@ -273,23 +275,27 @@ ICON = {  # line-art icons used on the site's lifestyle tiles (white) and trust 
     "guarantee": cdn("icon-guaranteed.png", 200).split("?")[0],
     "secure": cdn("icon-secure.png", 200).split("?")[0],
 }
-ICON_TILE_H = 232
+ICON_TILE_H = 240
+TILE_INK = "#2A2B2B"  # near-black for text on bright tiles (kept distinct from the brand-grey swap)
 # Brand sheet palette (Snackify one-sheet): lime, green, teal, coral, mint, charcoal, amber + text inks
 B_LIME, B_GREEN, B_TEAL, B_CORAL, B_MINT, B_CHAR, B_AMBER = "#AEDE1D", "#008059", "#4DD0BA", "#FF8075", "#77D3A6", "#58595B", "#F1AF40"
 INK, INK2, MINT_TINT = "#2A2A2A", "#4B5058", "#E1F4EB"
 BTN_FG = INK  # dark text on lime buttons
 
 
-def icon_tiles(items, bg="#FFFFFF", pad="6px 22px 36px"):
+def icon_tiles(items, bg="#FFFFFF", pad="6px 22px 36px", disc=False, ink="#FFFFFF"):
     """Site-style tiles: white line icon over title and text. Colors are dark enough for white text."""
     n = len(items)
     cells = ""
     for color, icon, title, body in items:
+        icon_html = (f'<table align="center" {T} style="margin:0 auto 12px;"><tr><td align="center" valign="middle" width="64" height="64" style="width:64px;height:64px;background:{B_GREEN};border-radius:32px;">'
+                     f'<img src="{ICON[icon]}" alt="" width="36" style="display:block;width:36px;height:auto;border:0;margin:0 auto;"/></td></tr></table>') if disc else \
+                    f'<img src="{ICON[icon]}" alt="" width="52" style="display:block;width:52px;height:auto;border:0;margin:0 auto 12px;"/>'
         cells += (f'<td class="stack" valign="top" width="{100 // n}%" style="padding:6px;">'
                   f'<table width="100%" {T} style="border-collapse:separate;"><tr><td class="tile" align="center" valign="top" style="background:{color};border-radius:20px;padding:28px 10px 20px;height:{ICON_TILE_H - 48}px;">'
-                  f'<img src="{ICON[icon]}" alt="" width="52" style="display:block;width:52px;height:auto;border:0;margin:0 auto 12px;"/>'
-                  f'{text(title, 19, "#FFFFFF", 700, mb=6, lh=25, extra="font-family:" + HFONT + ";", glue=False, scale=False)}'
-                  f'{text(body, 16, "#FFFFFF", 500, lh=22)}</td></tr></table></td>')
+                  f'{icon_html}'
+                  f'{text(title, 19, ink, 700, mb=6, lh=25, extra="font-family:" + HFONT + ";", glue=False, scale=False)}'
+                  f'{text(body, 16, ink, 500, lh=22)}</td></tr></table></td>')
     return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
 
 
@@ -321,14 +327,16 @@ def cta_panel(title, body, label, bg=B_GREEN, fg="#FFFFFF", btn_bg=B_LIME, btn_f
 OFFICE_URL = f"{SITE}/pages/office-box"
 
 
-def bulk_section(bg=MINT_TINT):
+def bulk_section(bg=MINT_TINT, card=B_LIME, ink=TILE_INK, btn_bg=B_GREEN, btn_fg="#FFFFFF"):
     """Bulk and gifting card for larger offices (links to the Office Box page)."""
-    inner = (f'<img src="{ICON["desk"]}" alt="" width="56" style="display:block;width:56px;height:auto;border:0;margin:0 auto 14px;"/>'
-             + heading("Ordering for a Bigger Office?", 34, "#FFFFFF", mb=12)
-             + text("Stocking a large office or gifting a whole team? Order in bulk and ship to multiple addresses in one transaction. Contact us to place an order.", 18, "#FFFFFF", 500, lh=27, mb=24)
-             + button("Contact Us to Order", OFFICE_URL, B_LIME, INK2))
-    card = f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{B_CHAR};border-radius:20px;padding:36px 28px 40px;">{inner}</td></tr></table>'
-    return f'<tr><td class="px-s" style="background:{bg};padding:40px 32px 40px;">{card}</td></tr>'
+    disc = (f'<table align="center" {T} style="margin:0 auto 14px;"><tr><td align="center" valign="middle" width="72" height="72" style="width:72px;height:72px;background:{B_GREEN};border-radius:36px;">'
+            f'<img src="{ICON["desk"]}" alt="" width="40" style="display:block;width:40px;height:auto;border:0;margin:0 auto;"/></td></tr></table>')
+    inner = (disc
+             + heading("Ordering for a Bigger Office?", 34, ink, mb=12)
+             + text("Stocking a large office or gifting a whole team? Order in bulk and ship to multiple addresses in one transaction. Contact us to place an order.", 18, ink, 500, lh=27, mb=24)
+             + button("Contact Us to Order", OFFICE_URL, btn_bg, btn_fg))
+    box = f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{card};border-radius:20px;padding:36px 28px 40px;">{inner}</td></tr></table>'
+    return f'<tr><td class="px-s" style="background:{bg};padding:40px 32px 40px;">{box}</td></tr>'
 
 
 EMAILS = [
@@ -415,9 +423,9 @@ EMAILS = [
         subject="New year, better snacks",
         preview="The Wellness Box makes the good choice the easy one.",
         brand=True,
-        body=(header()
-              + hero(B_GREEN, "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
-                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", cta_bg=B_LIME, cta_fg=INK, eyebrow="New year, new snack drawer", inset=96, img_radius=20)
+        body=(header(menu=False)
+              + hero(B_TEAL, "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="New year, new snack drawer", inset=96)
               + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with better-for-you in mind.", color=INK, sub_color=INK2, pad="44px 40px 14px")
               + icon_tiles([(B_GREEN, "fitness", "High Protein", "Snacks that keep you full between meals"),
                             (B_CHAR, "produce", "Clean Labels", "Brands that read the label so you don't have to"),
@@ -434,7 +442,7 @@ EMAILS = [
         subject="Healthy snacks that aren't boring",
         preview="Real flavor, clean ingredients and mindful energy in one box.",
         brand=True,
-        body=(header()
+        body=(header(menu=False)
               + hero(B_LIME, "Snacks Don't Have to Be Boring", "Clean ingredients and real flavor can share a snack drawer. Meet the box that proves it.",
                      WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="Better for you, not boring", inset=96, img_radius=20)
               + section_title("Boring Snacks, Retired", "Better-for-you picks with personality, from brands you haven't tried yet.", color=INK, sub_color=INK2, pad="44px 40px 14px")
@@ -452,13 +460,13 @@ EMAILS = [
         subject="A healthier start to the year for your office",
         preview="Keep the whole office fueled with snacks that feel good.",
         brand=True,
-        body=(header()
+        body=(header(menu=False)
               + hero(B_CORAL, "Make the Office a Little Healthier", "Give your coworkers a better snack drawer this year. The Wellness Box is full of clean, high-protein snacks that make a long day easier.",
                      WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="For the office", inset=96, img_radius=20)
               + section_title("Built for the Workday", "From the first meeting to the 3 pm slump.", color=INK, sub_color=INK2, pad="44px 40px 14px")
-              + icon_tiles([(B_GREEN, "desk", "Desk Ready", "Easy to grab between meetings"),
-                            (B_CHAR, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
-                            (B_GREEN, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")])
+              + icon_tiles([(B_TEAL, "desk", "Desk Ready", "Easy to grab between meetings"),
+                            (B_AMBER, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
+                            (B_MINT, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")], disc=True, ink=TILE_INK)
               + bulk_section()
               + cta_panel("Stock the Office Snack Drawer", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Shop the Wellness Box")
               + trust_strip()
