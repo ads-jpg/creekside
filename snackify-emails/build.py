@@ -466,7 +466,7 @@ EMAILS = [
               + section_title("Built for the Workday", "From the first meeting to the 3 pm slump.", color=INK, sub_color=INK2, pad="44px 40px 14px")
               + icon_tiles([(B_TEAL, "desk", "Desk Ready", "Easy to grab between meetings"),
                             (B_AMBER, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
-                            (B_MINT, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")], disc=True, ink=TILE_INK)
+                            (B_MINT, "produce", "Clean Eats", "Ingredients you can trust")], disc=True, ink=TILE_INK)
               + bulk_section()
               + trust_strip()
               + footer(None))),
@@ -477,7 +477,8 @@ if __name__ == "__main__":
     for e in EMAILS:
         html_out = page(e["subject"], e["preview"], e["body"])
         if e["file"].startswith("8-"):  # keep the three tiles the same height when stacked on phones
-            html_out = html_out.replace(".tile{height:auto!important}", ".tile{height:210px!important}")
+            html_out = html_out.replace(".tile{height:auto!important}", ".tile{height:215px!important}")
+            html_out = html_out.replace("height:192px;", "height:215px;")  # roomy enough that a wrapped line can't stretch one tile
         if e.get("grey_text"):  # brand sheet dark grey (H3 #4B5058) in place of near-black
             html_out = html_out.replace("color:#2A2A2A", "color:#4B5058")
         if e.get("brand"):  # brand sheet fonts: Museo Slab headlines, Proxima Nova body (web-safe stand-ins follow)
