@@ -261,7 +261,10 @@ ICON = {  # line-art icons used on the site's lifestyle tiles (white) and trust 
     "secure": cdn("icon-secure.png", 200).split("?")[0],
 }
 ICON_TILE_H = 232
-BTN_FG = "#0A4D38"  # dark green on lime keeps button text readable
+# Brand sheet palette (Snackify one-sheet): lime, green, teal, coral, mint, charcoal, amber + text inks
+B_LIME, B_GREEN, B_TEAL, B_CORAL, B_MINT, B_CHAR, B_AMBER = "#AEDE1D", "#008059", "#4DD0BA", "#FF8075", "#77D3A6", "#58595B", "#F1AF40"
+INK, INK2, MINT_TINT = "#2A2A2A", "#4B5058", "#E1F4EB"
+BTN_FG = INK  # dark text on lime buttons
 
 
 def icon_tiles(items, bg="#FFFFFF", pad="6px 22px 36px"):
@@ -277,7 +280,7 @@ def icon_tiles(items, bg="#FFFFFF", pad="6px 22px 36px"):
     return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
 
 
-def trust_strip(bg="#F4F4F4"):
+def trust_strip(bg=MINT_TINT):
     """The site's three trust icons with its own wording."""
     items = [("ship", "Ship to multiple addresses"), ("guarantee", "Satisfaction guaranteed"), ("secure", "Secure online checkout")]
     cells = "".join(
@@ -294,12 +297,12 @@ def stat_pair(a_num, a_label, b_num, b_label, bg="#FFFFFF"):
                 f'{text(num, 44, num_color, 700, lh=48, extra="font-family:" + HFONT + ";", scale=False)}'
                 f'{text(label, 16, label_color, 600, lh=24)}</td></tr></table></td>')
     inner = (f'<table width="100%" {T}><tr>' + cell(a_num, a_label, GREEN, "#FFFFFF", "#FFFFFF")
-             + cell(b_num, b_label, "#FFD731", DARK, DARK) + '</tr></table>')
+             + cell(b_num, b_label, B_AMBER, INK, INK) + '</tr></table>')
     return f'<tr><td class="px-s" style="background:{bg};padding:6px 32px 36px;">{inner}</td></tr>'
 
 
-def cta_panel(title, body, label, bg="#0A4D38"):
-    return tr(heading(title, 36, "#FFFFFF", mb=12) + text(body, 18, "#FFFFFF", 500, lh=27, mb=24) + button(label, WB_URL, LIME, BTN_FG), bg, "48px 40px 52px")
+def cta_panel(title, body, label, bg=B_GREEN, fg="#FFFFFF", btn_bg=B_LIME, btn_fg=INK):
+    return tr(heading(title, 36, fg, mb=12) + text(body, 18, fg, 500, lh=27, mb=24) + button(label, WB_URL, btn_bg, btn_fg), bg, "48px 40px 52px")
 
 
 EMAILS = [
@@ -385,15 +388,16 @@ EMAILS = [
         name="Jan 2027 - Wellness Box #1 New Year, Better Snacks",
         subject="New year, better snacks",
         preview="The Wellness Box makes the good choice the easy one.",
+        brand=True,
         body=(header()
-              + hero("#4CD0B9", "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
-                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color="#0A4D38", cta_fg=BTN_FG, eyebrow="New year, new snack drawer", inset=96)
-              + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with better-for-you in mind.", pad="44px 40px 14px")
-              + icon_tiles([(GREEN, "fitness", "High Protein", "Snacks that keep you full between meals"),
-                            ("#0A4D38", "produce", "Clean Labels", "Brands that read the label so you don't have to"),
-                            (DARK, "desk", "Desk Ready", "Easy to grab on busy days")])
-              + section_title("What's in the Box", "Fit-friendly snacks focused on clean ingredients, high protein and mindful energy.", bg="#F4F4F4", pad="44px 40px 14px")
-              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
+              + hero(B_GREEN, "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", cta_bg=B_LIME, cta_fg=INK, eyebrow="New year, new snack drawer", inset=96, img_radius=20)
+              + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with better-for-you in mind.", color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + icon_tiles([(B_GREEN, "fitness", "High Protein", "Snacks that keep you full between meals"),
+                            (B_CHAR, "produce", "Clean Labels", "Brands that read the label so you don't have to"),
+                            (B_GREEN, "desk", "Desk Ready", "Easy to grab on busy days")])
+              + section_title("What's in the Box", "Fit-friendly snacks focused on clean ingredients, high protein and mindful energy.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg=MINT_TINT)
               + cta_panel("Make January Easier", "One box, $39.99, and a snack drawer you can feel good about all month.", "Shop the Wellness Box")
               + trust_strip()
               + footer(None))),
@@ -402,37 +406,45 @@ EMAILS = [
         name="Jan 2027 - Wellness Box #2 Snacks Don't Have to Be Boring",
         subject="Healthy snacks that aren't boring",
         preview="Real flavor, clean ingredients and mindful energy in one box.",
+        brand=True,
         body=(header()
-              + hero("#0A4D38", "Snacks Don't Have to Be Boring", "Clean ingredients and real flavor can share a snack drawer. Meet the box that proves it.",
-                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", cta_fg=BTN_FG, eyebrow="Better for you, not boring", inset=96, img_radius=20)
-              + section_title("Boring Snacks, Retired", "Better-for-you picks with personality, from brands you haven't tried yet.", pad="44px 40px 14px")
-              + icon_tiles([("#D1002E", "produce", "Real Food", "Short labels and food you recognize"),
-                            (GREEN, "fitness", "Mindful Energy", "Fuel that lasts well past 3 pm")], pad="6px 22px 12px")
-              + section_title("Discover Something New", "Every snack comes from an emerging brand, so you taste what the usual shelf never stocks.", bg="#F4F4F4", pad="44px 40px 14px")
-              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
-              + cta_panel("Give Your Snack Drawer a Glow-Up", "Flavor-first, fit-friendly and ready to ship for $39.99.", "Shop the Wellness Box", bg="#D1002E")
+              + hero(B_LIME, "Snacks Don't Have to Be Boring", "Clean ingredients and real flavor can share a snack drawer. Meet the box that proves it.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="Better for you, not boring", inset=96, img_radius=20)
+              + section_title("Boring Snacks, Retired", "Better-for-you picks with personality, from brands you haven't tried yet.", color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + icon_tiles([(B_GREEN, "produce", "Real Food", "Short labels and food you recognize"),
+                            (B_CHAR, "fitness", "Mindful Energy", "Fuel that lasts well past 3 pm")], pad="6px 22px 12px")
+              + section_title("Discover Something New", "Every snack comes from an emerging brand, so you taste what the usual shelf never stocks.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg=MINT_TINT)
+              + cta_panel("Give Your Snack Drawer a Glow-Up", "Flavor-first, fit-friendly and ready to ship for $39.99.", "Shop the Wellness Box", bg=B_TEAL, fg=INK, btn_bg=B_GREEN, btn_fg="#FFFFFF")
               + trust_strip()
               + footer(None))),
-    dict(  # 8 - Wellness Box: gift of feeling good / team
+    dict(  # 8 - Wellness Box: the office
         file="8-wellness-box-feel-good-gift.html",
-        name="Jan 2027 - Wellness Box #3 Give the Gift of Feeling Good",
-        subject="Give your team a healthier start to the year",
-        preview="A thoughtful way to say you care about their wellbeing.",
+        name="Jan 2027 - Wellness Box #3 Office Wellness",
+        subject="A healthier start to the year for your office",
+        preview="Keep the whole office fueled with snacks that feel good.",
+        brand=True,
         body=(header()
-              + hero("#D1002E", "Give the Gift of Feeling Good", "Wellness programs, employee appreciation or a simple thank-you: the Wellness Box shows you care about the whole person.",
-                     WB_IMG, "Snackify Wellness Box", WB_URL, "Send a Wellness Box", cta_fg=BTN_FG, eyebrow="For your people", inset=96, img_radius=20)
-              + section_title("Who Needs a Wellness Box?", pad="44px 40px 14px")
-              + icon_tiles([(GREEN, "desk", "Your Team", "A healthy start to the work year"),
-                            ("#0A4D38", "fitness", "Goal Setters", "Kick off January goals together"),
-                            (DARK, "produce", "Your Clients", "A thank-you that fits their goals")])
-              + section_title("Sending to a Whole Team?", "Ship to multiple addresses at checkout, so everyone gets a box at their own door.", bg="#F4F4F4", pad="44px 40px 14px")
-              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
-              + cta_panel("Take Care of Your People", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Send a Wellness Box", bg="#0A4D38")
+              + hero(B_CORAL, "Make the Office a Little Healthier", "Give your coworkers a better snack drawer this year. The Wellness Box is full of clean, high-protein snacks that make a long day easier.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="For the office", inset=96, img_radius=20)
+              + section_title("Built for the Workday", "From the first meeting to the 3 pm slump.", color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + icon_tiles([(B_GREEN, "desk", "Desk Ready", "Easy to grab between meetings"),
+                            (B_CHAR, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
+                            (B_GREEN, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")])
+              + section_title("Sharing With the Team?", "Most snacks are single-serve, and each box has enough for a crowd. Need more than one? Ship to multiple addresses at checkout.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to share", bg=MINT_TINT)
+              + cta_panel("Stock the Office Snack Drawer", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Shop the Wellness Box")
               + trust_strip()
               + footer(None))),
+
 ]
 
 if __name__ == "__main__":
     for e in EMAILS:
-        (OUT / e["file"]).write_text(page(e["subject"], e["preview"], e["body"]))
+        html_out = page(e["subject"], e["preview"], e["body"])
+        if e.get("brand"):  # brand sheet fonts: Museo Slab headlines, Proxima Nova body (web-safe stand-ins follow)
+            html_out = html_out.replace("'Rokkitt',Rockwell,'Roboto Slab','Courier New',Georgia,serif", "'Museo Slab','Rokkitt',Rockwell,'Roboto Slab',Georgia,serif")
+            html_out = html_out.replace("'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif", "'Proxima Nova','Mulish','Helvetica Neue',Helvetica,Arial,sans-serif")
+            html_out = html_out.replace("family=Instrument+Sans:wght@400;500;600;700", "family=Mulish:wght@400;500;600;700;800")
+        (OUT / e["file"]).write_text(html_out)
         print(e["file"])
