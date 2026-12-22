@@ -403,6 +403,7 @@ EMAILS = [
               + footer(None))),
     dict(  # 7 - Wellness Box: snacks don't have to be boring
         file="7-wellness-box-not-boring.html",
+        grey_text=True,
         name="Jan 2027 - Wellness Box #2 Snacks Don't Have to Be Boring",
         subject="Healthy snacks that aren't boring",
         preview="Real flavor, clean ingredients and mindful energy in one box.",
@@ -442,6 +443,8 @@ EMAILS = [
 if __name__ == "__main__":
     for e in EMAILS:
         html_out = page(e["subject"], e["preview"], e["body"])
+        if e.get("grey_text"):  # brand sheet dark grey (H3 #4B5058) in place of near-black
+            html_out = html_out.replace("color:#2A2A2A", "color:#4B5058")
         if e.get("brand"):  # brand sheet fonts: Museo Slab headlines, Proxima Nova body (web-safe stand-ins follow)
             html_out = html_out.replace("'Rokkitt',Rockwell,'Roboto Slab','Courier New',Georgia,serif", "'Museo Slab','Rokkitt',Rockwell,'Roboto Slab',Georgia,serif")
             html_out = html_out.replace("'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif", "'Proxima Nova','Mulish','Helvetica Neue',Helvetica,Arial,sans-serif")
