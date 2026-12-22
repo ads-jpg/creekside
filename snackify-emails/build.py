@@ -468,7 +468,6 @@ EMAILS = [
                             (B_AMBER, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
                             (B_MINT, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")], disc=True, ink=TILE_INK)
               + bulk_section()
-              + cta_panel("Stock the Office Snack Drawer", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Shop the Wellness Box")
               + trust_strip()
               + footer(None))),
 
@@ -477,6 +476,8 @@ EMAILS = [
 if __name__ == "__main__":
     for e in EMAILS:
         html_out = page(e["subject"], e["preview"], e["body"])
+        if e["file"].startswith("8-"):  # keep the three tiles the same height when stacked on phones
+            html_out = html_out.replace(".tile{height:auto!important}", ".tile{height:210px!important}")
         if e.get("grey_text"):  # brand sheet dark grey (H3 #4B5058) in place of near-black
             html_out = html_out.replace("color:#2A2A2A", "color:#4B5058")
         if e.get("brand"):  # brand sheet fonts: Museo Slab headlines, Proxima Nova body (web-safe stand-ins follow)
