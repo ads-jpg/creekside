@@ -335,8 +335,8 @@ def bulk_section(bg=MINT_TINT, card=B_LIME, ink=TILE_INK, btn_bg=B_GREEN, btn_fg
              + heading("Ordering for a Bigger Office?", 34, ink, mb=12)
              + text("Stocking a large office or gifting a whole team? Order in bulk and ship to multiple addresses in one transaction. Contact us to place an order.", 18, ink, 500, lh=27, mb=24)
              + button("Contact Us to Order", OFFICE_URL, btn_bg, btn_fg))
-    box = f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{card};border-radius:20px;padding:36px 28px 40px;">{inner}</td></tr></table>'
-    return f'<tr><td class="px-s" style="background:{bg};padding:40px 32px 40px;">{box}</td></tr>'
+    box = f'<table width="100%" {T}><tr><td style="padding:0 6px;"><table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{card};border-radius:20px;padding:36px 28px 40px;">{inner}</td></tr></table></td></tr></table>'
+    return f'<tr><td class="px-s" style="background:{bg};padding:40px 22px 40px;">{box}</td></tr>'
 
 
 EMAILS = [
