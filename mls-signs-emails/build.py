@@ -23,6 +23,8 @@ P = {
  "hanger": ("Lock Box Billboard", "products/lock-box-billboard-for-supra-custom-branded", "LBBBC-104-KellerWilliamsSnipit400x400.jpg", "Custom branded, made for SUPRA."),
  "bag": ("Sign Bag", "products/sign-bag", "2pics400x400.jpg", "Keep signs protected in your trunk."),
  "brochure": ("Brochure Box", "products/lightweight-brochure-box", "BB-901.webp?width=480", "Leave flyers at the curb."),
+ "guards": ("Door Guards", "products/door-guards-assorted-xl-5-pack-copy", "DG-110_5-Pack_JPG.jpg", "Assorted colors, 5-pack."),
+ "lock": ("Master Lock&reg; 5400", "products/master-lock-5400", "5400PhotofromMAsterLock.jpg", "A dependable lockbox for showings."),
  "bundle": ("Yard Sign Bundle", "products/yard-sign-bundle", "CS-YardSignBundle.jpg", "10 custom yard signs and 10 lawn stakes, $99."),
 }
 
@@ -46,9 +48,9 @@ def proof():
 
 def text(t): return row(f"<div>{t}</div>", "26px 32px 18px")
 
-def code():
+def code(word="WELCOME10", lead="Take 10% off your first order with code"):
     return row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="border:2px dashed {BLUE};border-radius:8px;padding:16px">'
-               f'Take 10% off your first order with code<br><span style="font-size:28px;font-weight:bold;letter-spacing:3px;color:{BLUE}">WELCOME10</span></td></tr></table>')
+               f'{lead}<br><span style="font-size:28px;font-weight:bold;letter-spacing:3px;color:{BLUE}">{word}</span></td></tr></table>')
 
 def grid(keys):
     out = []
@@ -64,6 +66,13 @@ def grid(keys):
                       f'<a href="{url}" style="font-size:14px;font-weight:bold;color:{BLUE}">Shop now &rarr;</a></td>')
         out.append(row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>{cells}</tr></table>', "0 22px 8px"))
     return "".join(out)
+
+def cart_item():
+    """The product from the Shopify "Added to Cart" event. Hidden if the trigger carries no product."""
+    return ('{% if event.URL %}' + row('<a href="{{ event.URL }}"><img src="{{ event.ImageURL }}" width="260" alt="Item in your cart" style="display:block;width:100%;max-width:260px;height:auto;margin:0 auto"></a>'
+            '<div style="font-weight:bold;font-size:18px;padding-top:12px">{{ event|lookup:\'Product Name\' }}</div>'
+            f'<div style="color:{GRAY};padding-bottom:8px">${{{{ event.Price|floatformat:2 }}}}</div>'
+            f'<a href="{{{{ event.URL }}}}" style="font-weight:bold;color:{BLUE}">View item &rarr;</a>', "24px 32px 8px") + '{% endif %}')
 
 def cta(label, path="", note=""):
     return row(button(label, SITE + path) + (f'<div style="font-size:13px;color:{GRAY};padding-top:12px">{note}</div>' if note else ""), "14px 32px 32px")
@@ -110,6 +119,34 @@ EMAILS = {
    hero("The agent toolkit", "Stocked for success", "Every tool you reach for, before you need it."),
    text("Don't go hunting for a rider the morning of an open house. Run through your kit and fill the gaps."),
    grid(["lbb", "rider", "yard", "aframe", "stock", "hanger", "brochure", "bag"]), cta("Stock your toolkit", "pages/accessories"), proof()]),
+ "cart-1": ("\U0001F449 You\u2019re almost ready for your next listing", "Everything you selected is still waiting in your cart.", [
+   hero("Still in your cart", "You're almost ready for your next listing", "Pick up right where you left off."),
+   text("Looks like you were getting everything ready but didn't finish checking out. Whether it's signs, riders or frames, you're one step away."),
+   cart_item(), cta("Return to my cart", "cart"), proof()]),
+ "cart-2": ("Take 10% off what's in your cart", "Use CART10 at checkout.", [
+   hero("A little extra incentive", "Take 10% off your cart", "Put your saved items to work."),
+   text("Whether you're getting ready for your next listing, prepping an open house or refreshing your brand, having the right materials makes the difference."),
+   code("CART10", "Take 10% off at checkout with code"), cart_item(), cta("Return to my cart", "cart"), proof()]),
+ "post-1": ("Thank you for choosing MLS Signs", "Premium quality products coming your way.", [
+   hero("Order received", "Thank you for your order", "We're excited to be part of your success."),
+   text("<b>What happens next:</b><br>&#10003; Custom orders go into production<br>&#10003; We use premium materials and high-grade UV inks<br>&#10003; You'll get a shipping confirmation as soon as your order is on the way<br><br>Questions about your order? Just reply to this email."),
+   cta("Gear up for your next listing", "pages/accessories")]),
+ "post-2": ("Our most popular products for your next listing", "Stay ready for every listing with our most trusted essentials.", [
+   hero("Agent favorites", "The products agents come back for", "Stay prepared and polished on every listing."),
+   text("While your order is in progress, here are the essentials that keep you one step ahead."),
+   grid(["yard", "aframe", "rider", "stock", "lbb", "hanger"]), cta("Shop all products", SIGNS)]),
+ "post-3": ("We\u2019re here if you need us.", "Questions about products, designs, or reorders? Just reply.", [
+   hero("Checking in", "How is everything going?", "We're here if you need us."),
+   text("If you have questions about reordering, custom designs, matching your brokerage branding or choosing the right signs and accessories, <b>just reply to this email.</b>"),
+   grid(["stock", "guards", "aframe", "brochure"]), cta("Shop accessories", "pages/accessories")]),
+ "post-4": ("Streamline your team\u2019s signage (and protect your brand)", "Control your branding, simplify ordering, and scale with ease.", [
+   hero("Sign Panel Programs", "Protect your brand, simplify ordering", "For franchise and independent brokerages."),
+   text("We build a portal for your brokerage or team with your approved sign templates:<br><br>&#10003; Every sign matches your brand guidelines<br>&#10003; Agents log in, customize and order in minutes<br>&#10003; No more sending artwork files to each agent"),
+   cta("See the Sign Panel Programs", "pages/protect-your-brand")]),
+ "post-5": ("Ready for your next listing?", "Restock so you're always prepared.", [
+   hero("Time to restock", "Ready for your next listing?", "Refresh your signage before it goes live."),
+   text("If you have listings coming up, now is a good time to replace worn signs and restock the trunk."),
+   grid(["yard", "frame", "aframe", "stock", "lock", "hanger"]), cta("Restock now", SIGNS, "Reply to this email and we'll help you choose."), proof()]),
 }
 
 if __name__ == "__main__":
