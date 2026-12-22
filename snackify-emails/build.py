@@ -87,7 +87,7 @@ def text(s, size=16, color=TEXT, weight=400, align="center", mb=0, lh=None, extr
     lh = lh or round(size * 1.5)
     if scale and size < 30:
         size, lh = round(size * SCALE), round(lh * SCALE)
-    if scale and glue:
+    if glue:
         s = nb(s)
     return (f'<p style="margin:0 0 {mb}px;font-family:{FONT};font-size:{size}px;line-height:{lh}px;'
             f'font-weight:{weight};color:{color};text-align:{align};{extra}">{s}</p>')
@@ -132,12 +132,12 @@ def header():
               f'<table align="center" {T} style="margin-top:16px;"><tr>{nav}</tr></table>', GREEN, "26px 16px 20px")
 
 
-def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0, heading_color=None, sub_color=None):
+def hero(bg, title, sub, img, alt, href, cta, title_color="#FFFFFF", cta_bg=LIME, cta_fg="#FFFFFF", eyebrow=None, crop=None, crop_bottom=0, inset=0, heading_color=None, sub_color=None, img_radius=0):
     top = ""
     if eyebrow:
         top = text(eyebrow, 13, title_color, 700, mb=12, extra="letter-spacing:2px;text-transform:uppercase;")
-    return (tr(top + heading(title, 52, heading_color or title_color, mb=14, cls="h1") + text(sub, 18, sub_color or title_color, 500, lh=27), bg, "44px 40px 6px")
-            + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href), bg, f"0 {inset}px" if inset else "0", cls="px" if inset else "")
+    return (tr(top + heading(title, 52, heading_color or title_color, mb=14, cls="h1") + text(sub, 18, sub_color or title_color, 500, lh=27), bg, "44px 40px 24px" if img_radius else "44px 40px 6px")
+            + tr(cropped_image(img, alt, href, crop, bottom_pct=crop_bottom) if crop else image(img, alt, href, 600, img_radius), bg, f"0 {inset}px" if inset else "0", cls="px" if inset else "")
             + tr(button(cta, href, cta_bg, cta_fg), bg, "28px 40px 40px"))
 
 
@@ -249,6 +249,59 @@ H_FINE = "10% off the Holiday Celebration Box with code HOLIDAYSNACKS. Limited t
 F_FINE = "10% off the Family Care Package with code FAMILYSNACKS. Limited time."
 HOL, FAM = P["holiday"], P["family"]
 
+# ---------- Wellness Box helpers (site iconography, no emojis) ----------
+WB_URL = f"{SITE}/collections/snack-boxes/products/wellness-box?variant=41809823989847"
+WB_IMG = cdn("WellnessBox.png", 1200)
+ICON = {  # line-art icons used on the site's lifestyle tiles (white) and trust row (green)
+    "fitness": cdn("snackify_fitness_047ae860-80e8-4ee7-9f18-5e57309120cc.png", 200).split("?")[0],
+    "produce": cdn("snackify_carrot_apple_719a842b-d606-493d-a793-8ad152b64c29.png", 200).split("?")[0],
+    "desk": cdn("snackify_Office_snacks.png", 200).split("?")[0],
+    "ship": cdn("icon-shipping.png", 200).split("?")[0],
+    "guarantee": cdn("icon-guaranteed.png", 200).split("?")[0],
+    "secure": cdn("icon-secure.png", 200).split("?")[0],
+}
+ICON_TILE_H = 232
+BTN_FG = "#0A4D38"  # dark green on lime keeps button text readable
+
+
+def icon_tiles(items, bg="#FFFFFF", pad="6px 22px 36px"):
+    """Site-style tiles: white line icon over title and text. Colors are dark enough for white text."""
+    n = len(items)
+    cells = ""
+    for color, icon, title, body in items:
+        cells += (f'<td class="stack" valign="top" width="{100 // n}%" style="padding:6px;">'
+                  f'<table width="100%" {T} style="border-collapse:separate;"><tr><td class="tile" align="center" valign="top" style="background:{color};border-radius:20px;padding:28px 10px 20px;height:{ICON_TILE_H - 48}px;">'
+                  f'<img src="{ICON[icon]}" alt="" width="52" style="display:block;width:52px;height:auto;border:0;margin:0 auto 12px;"/>'
+                  f'{text(title, 19, "#FFFFFF", 700, mb=6, lh=25, extra="font-family:" + HFONT + ";", glue=False, scale=False)}'
+                  f'{text(body, 16, "#FFFFFF", 500, lh=22)}</td></tr></table></td>')
+    return f'<tr><td class="px-s" style="background:{bg};padding:{pad};"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
+
+
+def trust_strip(bg="#F4F4F4"):
+    """The site's three trust icons with its own wording."""
+    items = [("ship", "Ship to multiple addresses"), ("guarantee", "Satisfaction guaranteed"), ("secure", "Secure online checkout")]
+    cells = "".join(
+        f'<td class="stack" valign="top" width="33%" align="center" style="padding:8px 6px;">'
+        f'<img src="{ICON[k]}" alt="" width="44" style="display:block;width:44px;height:auto;border:0;margin:0 auto 8px;"/>'
+        f'{text(label, 16, GREEN, 700, lh=22, scale=False)}</td>' for k, label in items)
+    return f'<tr><td class="px-s" style="background:{bg};padding:30px 22px;"><table width="100%" {T}><tr>{cells}</tr></table></td></tr>'
+
+
+def stat_pair(a_num, a_label, b_num, b_label, bg="#FFFFFF"):
+    def cell(num, label, tile_bg, num_color, label_color):
+        return (f'<td class="stack" width="50%" style="padding:6px;"><table width="100%" {T} style="border-collapse:separate;"><tr>'
+                f'<td align="center" style="background:{tile_bg};border-radius:20px;padding:22px 12px;">'
+                f'{text(num, 44, num_color, 700, lh=48, extra="font-family:" + HFONT + ";", scale=False)}'
+                f'{text(label, 16, label_color, 600, lh=24)}</td></tr></table></td>')
+    inner = (f'<table width="100%" {T}><tr>' + cell(a_num, a_label, GREEN, "#FFFFFF", "#FFFFFF")
+             + cell(b_num, b_label, "#FFD731", DARK, DARK) + '</tr></table>')
+    return f'<tr><td class="px-s" style="background:{bg};padding:6px 32px 36px;">{inner}</td></tr>'
+
+
+def cta_panel(title, body, label, bg="#0A4D38"):
+    return tr(heading(title, 36, "#FFFFFF", mb=12) + text(body, 18, "#FFFFFF", 500, lh=27, mb=24) + button(label, WB_URL, LIME, BTN_FG), bg, "48px 40px 52px")
+
+
 EMAILS = [
     dict(  # 1 — Wed 12/16
         file="1-chocolate-covered-anything-day.html",
@@ -327,6 +380,56 @@ EMAILS = [
               + tiles([("#19AC80", "College Kids", "Finals-week fuel from home", "🎓"), ("#FF8075", "Grandparents", "A sweet doorstep surprise", "💛"), ("#FCC103", "Remote Teams", "Care that reaches every home", "💻")])
               + bulk_block()
               + footer(F_FINE))),
+    dict(  # 6 - Wellness Box: new year, better snacks
+        file="6-wellness-box-new-year-better-snacks.html",
+        name="Jan 2027 - Wellness Box #1 New Year, Better Snacks",
+        subject="New year, better snacks",
+        preview="The Wellness Box makes the good choice the easy one.",
+        body=(header()
+              + hero("#4CD0B9", "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color="#0A4D38", cta_fg=BTN_FG, eyebrow="New year, new snack drawer", inset=96)
+              + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with better-for-you in mind.", pad="44px 40px 14px")
+              + icon_tiles([(GREEN, "fitness", "High Protein", "Snacks that keep you full between meals"),
+                            ("#0A4D38", "produce", "Clean Labels", "Brands that read the label so you don't have to"),
+                            (DARK, "desk", "Desk Ready", "Easy to grab on busy days")])
+              + section_title("What's in the Box", "Fit-friendly snacks focused on clean ingredients, high protein and mindful energy.", bg="#F4F4F4", pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
+              + cta_panel("Make January Easier", "One box, $39.99, and a snack drawer you can feel good about all month.", "Shop the Wellness Box")
+              + trust_strip()
+              + footer(None))),
+    dict(  # 7 - Wellness Box: snacks don't have to be boring
+        file="7-wellness-box-not-boring.html",
+        name="Jan 2027 - Wellness Box #2 Snacks Don't Have to Be Boring",
+        subject="Healthy snacks that aren't boring",
+        preview="Real flavor, clean ingredients and mindful energy in one box.",
+        body=(header()
+              + hero("#0A4D38", "Snacks Don't Have to Be Boring", "Clean ingredients and real flavor can share a snack drawer. Meet the box that proves it.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", cta_fg=BTN_FG, eyebrow="Better for you, not boring", inset=96, img_radius=20)
+              + section_title("Boring Snacks, Retired", "Better-for-you picks with personality, from brands you haven't tried yet.", pad="44px 40px 14px")
+              + icon_tiles([("#D1002E", "produce", "Real Food", "Short labels and food you recognize"),
+                            (GREEN, "fitness", "Mindful Energy", "Fuel that lasts well past 3 pm")], pad="6px 22px 12px")
+              + section_title("Discover Something New", "Every snack comes from an emerging brand, so you taste what the usual shelf never stocks.", bg="#F4F4F4", pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
+              + cta_panel("Give Your Snack Drawer a Glow-Up", "Flavor-first, fit-friendly and ready to ship for $39.99.", "Shop the Wellness Box", bg="#D1002E")
+              + trust_strip()
+              + footer(None))),
+    dict(  # 8 - Wellness Box: gift of feeling good / team
+        file="8-wellness-box-feel-good-gift.html",
+        name="Jan 2027 - Wellness Box #3 Give the Gift of Feeling Good",
+        subject="Give your team a healthier start to the year",
+        preview="A thoughtful way to say you care about their wellbeing.",
+        body=(header()
+              + hero("#D1002E", "Give the Gift of Feeling Good", "Wellness programs, employee appreciation or a simple thank-you: the Wellness Box shows you care about the whole person.",
+                     WB_IMG, "Snackify Wellness Box", WB_URL, "Send a Wellness Box", cta_fg=BTN_FG, eyebrow="For your people", inset=96, img_radius=20)
+              + section_title("Who Needs a Wellness Box?", pad="44px 40px 14px")
+              + icon_tiles([(GREEN, "desk", "Your Team", "A healthy start to the work year"),
+                            ("#0A4D38", "fitness", "Goal Setters", "Kick off January goals together"),
+                            (DARK, "produce", "Your Clients", "A thank-you that fits their goals")])
+              + section_title("Sending to a Whole Team?", "Ship to multiple addresses at checkout, so everyone gets a box at their own door.", bg="#F4F4F4", pad="44px 40px 14px")
+              + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg="#F4F4F4")
+              + cta_panel("Take Care of Your People", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Send a Wellness Box", bg="#0A4D38")
+              + trust_strip()
+              + footer(None))),
 ]
 
 if __name__ == "__main__":
