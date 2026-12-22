@@ -210,6 +210,19 @@ def bulk_block():
             + tr(button("Shop Bulk Snacks", BULK_URL, GREEN), "#FFFFFF", "20px 40px 44px"))
 
 
+def footer_mint():
+    """Alternative footer in the style of the stat tiles: mint tint background, rounded white icon tiles, dark grey text."""
+    def icon(href, src, alt):
+        return (f'<td style="padding:0 6px;"><table {T} style="border-collapse:separate;"><tr><td align="center" style="background:#FFFFFF;border-radius:16px;padding:10px;">'
+                f'<a href="{href}" style="text-decoration:none;"><img src="{src}" alt="{alt}" width="32" style="display:block;width:32px;height:auto;border:0;"/></a></td></tr></table></td>')
+    icons = (f'<table align="center" {T}><tr>'
+             + icon("https://www.linkedin.com/company/snackifycollective/home/", "https://cdn.klaviyomail.com/company/Lxwg3D/images/5497051a-d222-4dde-9577-5f516d3402cd.png", "LinkedIn")
+             + icon("https://www.instagram.com/snackifycollective/", "https://d3k81ch9hvuctc.cloudfront.net/company/Lxwg3D/images/1bd4a4e9-592c-4cbb-ad69-d59342c288fc.png", "Instagram")
+             + '</tr></table>')
+    return (tr(text("Follow along", 18, "#4B5058", 700, mb=12, glue=False) + icons, "#E1F4EB", "32px 18px 12px")
+            + tr(text("No longer want to receive these emails? {% unsubscribe %}.<br/>{{ organization.name }} {{ organization.full_address }}", 12, "#4B5058", lh=18, scale=False), "#E1F4EB", "6px 18px 28px"))
+
+
 def footer(fine_print):
     """Matches the Black Friday campaign footer: lime-green strip, social icons, unsubscribe."""
     G = "#90C01D"
@@ -421,6 +434,7 @@ EMAILS = [
               + footer(None))),
     dict(  # 8 - Wellness Box: the office
         file="8-wellness-box-feel-good-gift.html",
+        grey_text=True,
         name="Jan 2027 - Wellness Box #3 Office Wellness",
         subject="A healthier start to the year for your office",
         preview="Keep the whole office fueled with snacks that feel good.",
@@ -436,7 +450,7 @@ EMAILS = [
               + stat_pair("11-13", "snacks in every box", "13-16", "servings to share", bg=MINT_TINT)
               + cta_panel("Stock the Office Snack Drawer", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Shop the Wellness Box")
               + trust_strip()
-              + footer(None))),
+              + footer_mint())),
 
 ]
 
