@@ -318,6 +318,19 @@ def cta_panel(title, body, label, bg=B_GREEN, fg="#FFFFFF", btn_bg=B_LIME, btn_f
     return tr(heading(title, 36, fg, mb=12) + text(body, 18, fg, 500, lh=27, mb=24) + button(label, WB_URL, btn_bg, btn_fg), bg, "48px 40px 52px")
 
 
+OFFICE_URL = f"{SITE}/pages/office-box"
+
+
+def bulk_section(bg=MINT_TINT):
+    """Bulk and gifting card for larger offices (links to the Office Box page)."""
+    inner = (f'<img src="{ICON["desk"]}" alt="" width="56" style="display:block;width:56px;height:auto;border:0;margin:0 auto 14px;"/>'
+             + heading("Ordering for a Bigger Office?", 34, "#FFFFFF", mb=12)
+             + text("Stocking a large office or gifting a whole team? Order in bulk and ship to multiple addresses in one transaction. Contact us to place an order.", 18, "#FFFFFF", 500, lh=27, mb=24)
+             + button("Contact Us to Order", OFFICE_URL, B_LIME, INK2))
+    card = f'<table width="100%" {T} style="border-collapse:separate;"><tr><td align="center" style="background:{B_CHAR};border-radius:20px;padding:36px 28px 40px;">{inner}</td></tr></table>'
+    return f'<tr><td class="px-s" style="background:{bg};padding:40px 32px 40px;">{card}</td></tr>'
+
+
 EMAILS = [
     dict(  # 1 — Wed 12/16
         file="1-chocolate-covered-anything-day.html",
@@ -446,11 +459,10 @@ EMAILS = [
               + icon_tiles([(B_GREEN, "desk", "Desk Ready", "Easy to grab between meetings"),
                             (B_CHAR, "fitness", "Steady Energy", "Protein-forward fuel that lasts"),
                             (B_GREEN, "produce", "Clean Ingredients", "Snacks the whole team can feel good about")])
-              + section_title("Sharing With the Team?", "Most snacks are single-serve, and each box has enough for a crowd. Need more than one? Ship to multiple addresses at checkout.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
-              + stat_pair("11-13", "snacks in every box", "13-16", "servings to share", bg=MINT_TINT)
+              + bulk_section()
               + cta_panel("Stock the Office Snack Drawer", "The Wellness Box is $39.99 and packed with clean, high-protein snacks.", "Shop the Wellness Box")
               + trust_strip()
-              + footer_mint())),
+              + footer(None))),
 
 ]
 
