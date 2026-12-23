@@ -426,11 +426,11 @@ EMAILS = [
         body=(header(menu=False)
               + hero(B_TEAL, "New Year, Better Snacks", "Skip the willpower. The Wellness Box stocks your pantry with clean, high-protein snacks that make the good choice the easy one.",
                      WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="New year, new snack drawer", inset=96)
-              + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with better-for-you in mind.", color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + section_title("A Fresh Start, Already Packed", "Every box is curated from emerging brands with<br/>better-for-you in mind.", color=INK, sub_color=INK2, pad="44px 40px 14px")
               + icon_tiles([(B_GREEN, "fitness", "High Protein", "Snacks that keep you full between meals"),
                             (B_CHAR, "produce", "Clean Labels", "Brands that read the label so you don't have to"),
                             (B_GREEN, "desk", "Desk Ready", "Easy to grab on busy days")])
-              + section_title("What's in the Box", "Fit-friendly snacks focused on clean ingredients, high protein and mindful energy.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
+              + section_title("What's in the Box", "Fit-friendly snacks focused on clean ingredients,<br/>high protein and mindful energy.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
               + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg=MINT_TINT)
               + cta_panel("Make January Easier", "One box, $39.99, and a snack drawer you can feel good about all month.", "Shop the Wellness Box")
               + trust_strip()
@@ -447,7 +447,7 @@ EMAILS = [
                      WB_IMG, "Snackify Wellness Box", WB_URL, "Shop the Wellness Box", title_color=INK, cta_bg=B_GREEN, cta_fg="#FFFFFF", eyebrow="Better for you, not boring", inset=96, img_radius=20)
               + section_title("Boring Snacks, Retired", "Better-for-you picks with personality, from brands you haven't tried yet.", color=INK, sub_color=INK2, pad="44px 40px 14px")
               + icon_tiles([(B_GREEN, "produce", "Real Food", "Short labels and food you recognize"),
-                            (B_CHAR, "fitness", "Mindful Energy", "Fuel that lasts well past 3 pm")], pad="6px 22px 12px")
+                            (B_CHAR, "fitness", "Mindful Energy", "Fuel that lasts well<br/>past 3 pm")], pad="6px 22px 12px")
               + section_title("Discover Something New", "Every snack comes from an emerging brand, so you taste what the usual shelf never stocks.", bg=MINT_TINT, color=INK, sub_color=INK2, pad="44px 40px 14px")
               + stat_pair("11-13", "snacks in every box", "13-16", "servings to enjoy", bg=MINT_TINT)
               + cta_panel("Give Your Snack Drawer a Glow-Up", "Flavor-first, fit-friendly and ready to ship for $39.99.", "Shop the Wellness Box", bg=B_TEAL, fg=INK, btn_bg=B_GREEN, btn_fg="#FFFFFF")
