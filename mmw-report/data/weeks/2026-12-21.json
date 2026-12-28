@@ -1,0 +1,32 @@
+{
+  "week": {
+    "start": "2026-12-21",
+    "end": "2026-12-27"
+  },
+  "source": "AdKit (Meta Ads)",
+  "accountId": "act_1228742844209195",
+  "updatedAt": "2026-12-28T12:45:47Z",
+  "ads": [],
+  "daily": [],
+  "notes": {
+    "date": "2026-12-28",
+    "performanceSnapshot": [
+      "No ads ran from Dec 21 to Dec 27. All campaigns were paused, so there was no spend and no form fills, leads or appointments.",
+      "The prior week (Dec 14 to 20) was 10 form fills, 13 leads and 1 appointment on $784 spent: $78.38 per form fill, $60.29 per lead and $783.81 per appointment."
+    ],
+    "whatWeChanged": [
+      "All campaigns are paused: Leads | Print Shop | 11/4 (the Exhibit ads), the retargeting campaign and the testimonial video views campaign. The original Print Shop campaign was already paused on Dec 17.",
+      "Budgets and targeting are unchanged, so the campaigns can be turned back on as they were."
+    ],
+    "workingNotWorking": [
+      "Nothing ran this week. Going into the pause, the Print Shop Exhibit ad set was the strongest lead source: 11 of the 13 leads in the week of Dec 14, at $39.62 each."
+    ],
+    "nextSteps": [
+      "When ads restart, turn on the Print Shop Exhibit campaign first, with both Exhibit ads, since it has brought in most of the leads since mid-November.",
+      "Restart the retargeting campaign with Video Testimonial 2, which brought in its lead last week, rather than Video Testimonial 1."
+    ],
+    "clientNeeds": [
+      "Please confirm whether the ads should stay paused over the holidays, and the date you'd like them turned back on."
+    ]
+  }
+}
